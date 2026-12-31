@@ -1,314 +1,181 @@
 <!doctype html>
 <html lang="nl">
-
 <head>
   <meta charset="utf-8" />
-  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
   <meta name="theme-color" content="#0f1220" />
-  <meta name="description" content="SipArena: de quizbattle voor spelers en teams." />
+  <meta name="description" content="SipArena: het quizspel waarbij je slokken uitdeelt. Eén telefoon, 2 tot 20 spelers." />
   <title>SipArena</title>
   <link rel="stylesheet" href="style.css" />
   <link rel="icon" href="assets/icon.svg" type="image/svg+xml" />
+  <link rel="apple-touch-icon" href="assets/icon-180.png" />
   <link rel="manifest" href="manifest.webmanifest" />
-
-  <!-- Open Graph -->
   <meta property="og:title" content="SipArena">
-  <meta property="og:description" content="De quizbattle voor spelers en teams. Speel op jullie manier.">
+  <meta property="og:description" content="Het quizspel waarbij je slokken uitdeelt. Eén telefoon, 2 tot 20 spelers.">
   <meta property="og:url" content="https://siparena.io">
   <meta property="og:type" content="website" />
   <meta property="og:image" content="https://siparena.io/assets/og.png" />
   <meta name="twitter:card" content="summary_large_image" />
 </head>
-
 <body>
-  <div class="container">
-    <canvas id="confettiCanvas" class="confetti hidden"></canvas>
+  <canvas id="confetti" class="confetti" aria-hidden="true" hidden></canvas>
 
-    <header class="site-header">
-      <div class="brand"><span class="brand-mark" aria-hidden="true">S</span> SipArena</div>
-      <p class="subtitle">Eén telefoon bestuurt. Iedereen speelt mee.</p>
-    </header>
+  <header class="site-header" id="siteHeader">
+    <div class="brand"><span class="brand-mark" aria-hidden="true">S</span>SipArena</div>
+    <div id="countdownChip" class="countdown" hidden></div>
+  </header>
 
-    <section id="screen-home" class="card hero-card">
-      <div class="hero-content">
-        <span class="eyebrow">Quizbattle voor groepen</span>
-        <h1>Samen strijden.<br><span>Fout is feest.</span></h1>
-        <p>Speel individueel of in teams, kies jullie categorieën en bepaal zelf wat een fout antwoord betekent.</p>
-        <div class="hero-facts" aria-label="Spelkenmerken">
-          <span>2–25 spelers</span><span>5–30 minuten</span><span>1 telefoon</span>
-        </div>
-        <div class="hero-actions">
-          <button id="homeStartBtn" class="primary">Nieuw spel starten →</button>
-          <button id="resumeGameBtn" class="ghost hidden">Spel hervatten</button>
-          <button id="homeRulesBtn" class="ghost">Hoe werkt het?</button>
-        </div>
+  <main id="main">
+    <!-- START -->
+    <section id="screen-home" class="screen home">
+      <div class="home-copy">
+        <h1>Weet je het?<br><span>Deel uit.</span></h1>
+        <p>Weet je het niet, dan ben je zelf de klos. Eén telefoon gaat de kring rond, de rest doet mee.</p>
       </div>
+      <div class="stack">
+        <button id="resumeBtn" class="btn primary big" hidden>Verder spelen</button>
+        <button id="homeStartBtn" class="btn primary big">Nieuw spel</button>
+        <button id="homeRulesBtn" class="btn">Hoe werkt het?</button>
+      </div>
+      <footer class="footer">
+        <p>Alcohol is nooit verplicht: een slok is een slok, ook van fris of water. Onder de 18 drink je geen alcohol.</p>
+        <button id="privacyBtn" class="link">Privacy</button>
+        <a class="link" href="https://github.com/RaaFkOnIjN/doe-een-sip/issues" target="_blank" rel="noreferrer">Feedback</a>
+      </footer>
     </section>
 
-    <section id="screen-rules" class="card hidden">
-      <div class="page-heading page-heading-with-action">
-        <div><span class="eyebrow">Spelregels</span><h1>Zo speel je SipArena</h1></div>
-        <button id="rulesBackBtn" class="ghost">← Terug</button>
-      </div>
-      <div class="rules-grid">
-        <article><span>1</span><h2>Stel het spel in</h2><p>Kies solo of teams, de spelduur en jullie favoriete categorieën.</p></article>
-        <article><span>2</span><h2>Geef antwoord</h2><p>Geef de telefoon door. Een goed antwoord levert punten op; een fout antwoord geeft de gekozen consequentie.</p></article>
-        <article><span>3</span><h2>Win de Arena</h2><p>Na de laatste vraag wint de speler of het team met de meeste punten.</p></article>
-      </div>
-      <div class="rules-note"><strong>Speel op jullie manier.</strong><p>Kies slokken, strafpunten of een eigen opdracht. Alcohol is nooit verplicht. Drink met mate.</p></div>
-    </section>
-
-    <!-- ================= MODE SCREEN ================= -->
-    <section id="screen-mode" class="card hidden">
-      <div class="page-heading">
-        <span class="eyebrow">Spel instellen</span>
-        <h1 id="modeTitle">Kies hoe jullie spelen</h1>
-        <p>Selecteer een spelmodus, timer en de categorieën die jullie leuk vinden.</p>
-      </div>
-
-      <div class="mode-buttons">
-        <button id="modePvpBtn" class="mode-btn" data-mode="solo" aria-pressed="false">
-          <strong>Speler vs speler</strong>
-          <span>Iedereen speelt voor zichzelf</span>
-        </button>
-        <button id="modeTvTBtn" class="mode-btn" data-mode="team" aria-pressed="false">
-          <strong>Team vs team</strong>
-          <span>Werk samen voor de hoogste score</span>
-        </button>
-      </div>
-
-      <!-- Timer keuze -->
-      <div class="setting-block">
-        <h2 id="timerLabel" class="setting-title">Timer per vraag</h2>
-        <p class="setting-description">Kies hoeveel bedenktijd iedere speler of ieder team krijgt.</p>
-        <div class="timer-pills" id="timerPills">
-          <button type="button" class="pillbtn" data-timer="10" aria-pressed="false">Snel (10s)</button>
-          <button type="button" class="pillbtn" data-timer="20" aria-pressed="false">Rustig (20s)</button>
-          <button type="button" class="pillbtn" data-timer="0" aria-pressed="false">Geen timer</button>
-        </div>
-      </div>
-
-      <div class="setting-block">
-        <h2 class="setting-title">Categorieën</h2>
-        <p class="setting-description">Tik op een categorie om deze aan of uit te zetten.</p>
-        <div id="categoryWrap" class="category-pills"></div>
-      </div>
-
-      <div class="setting-block">
-        <h2 class="setting-title">Spelduur</h2>
-        <p class="setting-description">Het aantal vragen geldt voor het hele spel.</p>
-        <div class="timer-pills" id="lengthPills">
-          <button type="button" class="pillbtn" data-length="10" aria-pressed="false">Kort · 10 vragen</button>
-          <button type="button" class="pillbtn active" data-length="20" aria-pressed="true">Normaal · 20</button>
-          <button type="button" class="pillbtn" data-length="30" aria-pressed="false">Lang · 30</button>
-        </div>
-      </div>
-
-      <div class="setting-block">
-        <h2 class="setting-title">Bij een fout antwoord</h2>
-        <p class="setting-description">SipArena werkt ook volledig zonder alcohol.</p>
-        <div class="timer-pills" id="penaltyPills">
-          <button type="button" class="pillbtn active" data-penalty="sips" aria-pressed="true">Slokken</button>
-          <button type="button" class="pillbtn" data-penalty="points" aria-pressed="false">Strafpunten</button>
-          <button type="button" class="pillbtn" data-penalty="custom" aria-pressed="false">Eigen opdracht</button>
-        </div>
-        <div id="customPenaltyWrap" class="custom-penalty hidden">
-          <label for="customPenaltyInput">Eigen opdracht bij een fout antwoord</label>
-          <input id="customPenaltyInput" maxlength="60" placeholder="Bijvoorbeeld: doe 10 seconden een imitatie" />
-        </div>
-      </div>
-
-      <div class="setting-block">
-        <h2 class="setting-title">Extra spelopties</h2>
-        <div class="game-settings" aria-label="Spelopties">
-        <label class="toggle">
-          <input type="checkbox" id="enableChaos" />
-          <span>Chaos-events</span>
-        </label>
-        <label class="toggle">
-          <input type="checkbox" id="enableSound" />
-          <span>Geluidseffecten</span>
-        </label>
-        </div>
-      </div>
-
-      <div class="action-bar action-bar-end">
-        <button id="modeNextBtn" class="primary">
-          Spelers instellen →
-        </button>
-      </div>
-    </section>
-
-
-    <!-- ================= PVP SETUP ================= -->
-    <section id="screen-setup" class="card hidden">
-      <div class="page-heading page-heading-with-action">
-        <div>
-          <span class="eyebrow">Speler vs speler</span>
-          <h1>Wie spelen er mee?</h1>
-          <p>Voeg 2 tot 5 spelers toe. De beurten worden eerlijk verdeeld.</p>
-        </div>
-        <button id="backToModeBtnPvp" class="ghost">← Instellingen</button>
-      </div>
-
-      <div class="input-action">
-        <label class="sr-only" for="playerNameInput">Naam speler</label>
-        <input id="playerNameInput" type="text" placeholder="Naam speler…" maxlength="18" />
-        <button id="addPlayerBtn">Toevoegen</button>
-      </div>
-
-      <ul id="playersList" class="list"></ul>
-
-      <div class="action-bar action-bar-end">
-        <button id="startGameBtn" class="primary" disabled>Start spel →</button>
-      </div>
-    </section>
-
-
-    <!-- ================= TEAM ENTRY ================= -->
-    <section id="screen-teamentry" class="card hidden">
-      <div class="page-heading page-heading-with-action">
-        <div>
-          <span class="eyebrow">Team vs team</span>
-          <h1>Stel de teams samen</h1>
-          <p>Maak 2 tot 5 teams met minimaal 2 spelers per team.</p>
-        </div>
-        <button id="backToModeBtn" class="ghost">← Instellingen</button>
-      </div>
-
-      <div id="teamsWrap" style="margin-top:12px;"></div>
-
-      <div class="action-bar">
-        <button id="addTeamBtn" class="ghost">+ Team toevoegen</button>
-        <button id="startTeamGameBtn" class="primary">Start teamspel →</button>
-      </div>
-
-      <div id="teamEntryError" class="help hidden" style="margin-top:12px;"></div>
-    </section>
-
-
-    <!-- ================= GAME ================= -->
-    <section id="screen-game" class="card hidden">
-      <div class="game-toolbar">
-        <div>
-          <div id="turnLabel" class="turn"></div>
-        </div>
-        <button id="endGameBtn" class="danger-outline">Spel beëindigen</button>
-      </div>
-
-      <div class="game-progress" aria-label="Spelvoortgang">
-        <div class="progress-copy"><span id="progressText">Vraag 1 van 20</span><span id="progressPercent">0%</span></div>
-        <div class="progress-track"><div id="progressFill" class="progress-fill"></div></div>
-      </div>
-
-      <div id="helpBanner" class="help hidden" role="status" aria-live="polite"></div>
-
-      <!-- Timer UI -->
-      <div id="timerWrap" class="timer-wrap hidden">
-        <div class="timer-row">
-          <div class="timer-bar">
-            <div id="timerFill" class="timer-fill"></div>
-          </div>
-          <span id="timerText" class="timer-text">10</span>
-        </div>
-      </div>
-
-      <div id="categoryChooser" class="comeback hidden">
-        <div class="comeback-title">⚠️ Comeback Mode</div>
-        <div class="comeback-sub">Je hebt 3× fout geantwoord. Kies je categorie:</div>
-        <div id="categoryButtons" class="comeback-buttons"></div>
-      </div>
-
-      <div id="questionBox" class="qbox">
-        <div class="meta">
-          <span id="categoryLabel" class="pill"></span>
-          <div class="badge-row">
-            <div id="difficultyLabel" class="pill"></div>
-            <div id="chaosBadge" class="pill chaos-pill hidden"></div>
-          </div>
-          </div>
-
-        <h2 id="questionText" class="question">Vraag…</h2>
-        <div id="options" class="options"></div>
-      </div>
-
-      <div id="resultBox" class="result hidden" role="status" aria-live="polite"></div>
-
-      <div class="action-bar game-actions">
-        <button id="scoreBtn" class="ghost">Bekijk score</button>
-        <button id="nextBtn" class="primary" disabled>Volgende vraag →</button>
-      </div>
-    </section>
-
-
-    <!-- ================= SCORE ================= -->
-    <section id="screen-score" class="card hidden">
-      <div class="page-heading page-heading-with-action">
-        <div>
-          <span class="eyebrow">Tussenstand</span>
-          <h1>Scorebord</h1>
-          <p>Bekijk hoe iedereen ervoor staat.</p>
-        </div>
-        <button id="backToGameBtn" class="ghost">← Terug</button>
-      </div>
-      <div id="scoreTable"></div>
-      <div class="danger-zone">
-        <div>
-          <strong>Opnieuw beginnen</strong>
-          <p>Alle spelers, teams en scores worden gewist.</p>
-        </div>
-        <button id="resetBtn" class="danger">Nieuw spel starten</button>
-      </div>
-    </section>
-
-    <!-- ================= END SCREEN ================= -->
-    <section id="screen-end" class="card hidden">
-      <div class="page-heading">
-        <span class="eyebrow">Game over</span>
-        <h1>Eindresultaat</h1>
-        <p>Dit zijn de highlights van deze pot.</p>
-      </div>
-
-      <div id="endHighlights" style="display:grid; gap:10px;"></div>
-
-      <div class="action-bar end-actions">
-        <button id="endBackBtn" class="ghost">← Naar beginscherm</button>
-        <button id="endScoreBtn" class="ghost">Bekijk alle scores</button>
-        <button id="endRematchBtn" class="primary">Nog een potje →</button>
-        <button id="shareResultBtn" class="ghost">Deel resultaat</button>
-      </div>
-    </section>
-
-    <dialog id="confirmDialog" class="confirm-dialog" aria-labelledby="confirmTitle" aria-describedby="confirmMessage">
-      <form method="dialog">
-        <div class="confirm-icon" aria-hidden="true">!</div>
-        <h2 id="confirmTitle">Weet je het zeker?</h2>
-        <p id="confirmMessage"></p>
-        <div class="confirm-actions">
-          <button id="confirmCancelBtn" value="cancel" class="ghost">Annuleren</button>
-          <button id="confirmAcceptBtn" value="confirm" class="danger">Bevestigen</button>
-        </div>
+    <!-- SPELERS EN OPTIES -->
+    <section id="screen-setup" class="screen setup" hidden>
+      <div class="bar"><button id="setupBackBtn" class="btn small">← Terug</button></div>
+      <h1 tabindex="-1">Wie doen er mee?</h1>
+      <form id="playerForm" class="add-row" autocomplete="off">
+        <label class="sr-only" for="playerInput">Naam van een speler</label>
+        <input id="playerInput" type="text" placeholder="Naam" maxlength="40" enterkeyhint="done" autocapitalize="words" />
+        <button class="btn" type="submit">Voeg toe</button>
       </form>
-    </dialog>
+      <ul id="playerList" class="chips" aria-label="Spelers"></ul>
+      <p id="playerHint" class="hint"></p>
 
-    <div id="toast" class="toast hidden" role="status" aria-live="polite"></div>
+      <div class="segment" role="group" aria-label="Spelvorm" id="modeSeg">
+        <button type="button" data-v="solo">Ieder voor zich</button>
+        <button type="button" data-v="team">Teams</button>
+      </div>
 
-    <footer class="footer">
-      <small>Drink met mate. Alcohol is nooit verplicht.</small>
-      <div><button id="footerRulesBtn" class="link-button">Spelregels</button><span>·</span><button id="privacyBtn" class="link-button">Privacy</button><span>·</span><a href="https://github.com/RaaFkOnIjN/doe-een-sip/issues" target="_blank" rel="noreferrer">Feedback</a></div>
-    </footer>
+      <div id="teamBlock" hidden>
+        <div class="team-tools">
+          <div class="segment compact" role="group" aria-label="Aantal teams" id="teamCountSeg"></div>
+          <button id="shuffleTeamsBtn" type="button" class="btn small">🎲 Husselen</button>
+        </div>
+        <div id="teamCards" class="team-cards"></div>
+        <p class="hint">Tik op een naam om die speler naar het volgende team te zetten.</p>
+      </div>
 
-    <dialog id="privacyDialog" class="confirm-dialog" aria-labelledby="privacyTitle">
-      <form method="dialog">
-        <h2 id="privacyTitle">Privacy</h2>
-        <p>SipArena gebruikt geen advertentietrackers en verstuurt geen spelersnamen of scores. Een lopend spel wordt alleen lokaal in jouw browser bewaard, zodat je het na verversen kunt hervatten.</p>
-        <div class="confirm-actions"><button value="close" class="primary">Sluiten</button></div>
-      </form>
-    </dialog>
+      <details id="options" class="options-box">
+        <summary><span>Spelopties</span><small id="optionSummary"></small></summary>
+        <div class="opt-group">
+          <h2>Speelduur</h2>
+          <div class="segment wrap" role="group" aria-label="Speelduur" data-setting="duur">
+            <button type="button" data-v="10">Kort</button><button type="button" data-v="20">Normaal</button>
+            <button type="button" data-v="35">Lang</button><button type="button" data-v="0">Eindeloos</button>
+          </div>
+          <p class="hint" id="lengthHint"></p>
+        </div>
+        <div class="opt-group">
+          <h2>Bedenktijd</h2>
+          <div class="segment" role="group" aria-label="Bedenktijd" data-setting="tijd">
+            <button type="button" data-v="12">12 sec</button><button type="button" data-v="20">20 sec</button><button type="button" data-v="0">Geen klok</button>
+          </div>
+        </div>
+        <div class="opt-group">
+          <h2>Moeilijkheid</h2>
+          <div class="segment" role="group" aria-label="Moeilijkheid" data-setting="niveau">
+            <button type="button" data-v="kies">Speler kiest</button><button type="button" data-v="verras">Loopt op</button>
+          </div>
+        </div>
+        <div class="opt-group">
+          <h2>Groepsmomenten</h2>
+          <div class="segment" role="group" aria-label="Groepsmomenten" data-setting="events">
+            <button type="button" data-v="uit">Uit</button><button type="button" data-v="soms">Af en toe</button><button type="button" data-v="vaak">Vaak</button>
+          </div>
+        </div>
+        <div class="opt-group">
+          <h2>Waar speel je om?</h2>
+          <div class="segment" role="group" aria-label="Straf" data-setting="straf">
+            <button type="button" data-v="sips">Slokken</button><button type="button" data-v="points">Strafpunten</button><button type="button" data-v="custom">Opdracht</button>
+          </div>
+          <div id="customWrap" hidden>
+            <label for="customInput">Wat moet de klos doen?</label>
+            <input id="customInput" type="text" maxlength="60" placeholder="Bijvoorbeeld: vijf kniebuigingen" />
+          </div>
+        </div>
+        <div class="opt-group">
+          <h2>Categorieën <button id="allCatsBtn" type="button" class="link">Alles aan</button></h2>
+          <div id="catList" class="chips cats"></div>
+        </div>
+        <label class="check"><input type="checkbox" id="soundToggle" /> Geluid en trillen</label>
+      </details>
 
-  </div>
+      <div class="dock"><button id="startBtn" class="btn primary big">Start</button></div>
+    </section>
 
+    <!-- SPEL: inhoud komt uit app.js -->
+    <section id="screen-game" class="screen game" hidden>
+      <div class="game-top">
+        <div class="game-meta"><span id="progressText"></span><span id="gameClock" class="countdown" hidden></span></div>
+        <button id="menuBtn" class="btn small" aria-haspopup="dialog">Menu</button>
+      </div>
+      <div class="track" aria-hidden="true"><div id="progressFill"></div></div>
+      <button id="ruleChip" class="rule-chip" hidden></button>
+      <div id="stage" class="stage"></div>
+    </section>
+
+    <!-- UITSLAG -->
+    <section id="screen-end" class="screen end" hidden>
+      <div id="endContent"></div>
+      <div class="stack">
+        <button id="rematchBtn" class="btn primary big">Nog een potje</button>
+        <button id="shareBtn" class="btn">Deel de uitslag</button>
+        <button id="endSetupBtn" class="btn">Spelers of opties wijzigen</button>
+      </div>
+    </section>
+  </main>
+
+  <dialog id="sheet" class="sheet" aria-labelledby="sheetTitle">
+    <div class="sheet-head"><h2 id="sheetTitle" tabindex="-1"></h2><button id="sheetClose" class="btn small">Sluiten</button></div>
+    <div id="sheetBody"></div>
+  </dialog>
+
+  <dialog id="newYear" class="newyear" aria-labelledby="nyText">
+    <p id="nyKicker"></p>
+    <div id="nyText" role="timer"></div>
+    <p id="nySub"></p>
+    <button id="nyBtn" class="btn big">Verder spelen</button>
+  </dialog>
+
+  <div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
+
+  <template id="rulesTemplate">
+    <ol class="rules">
+      <li><strong>Geef de telefoon door.</strong> Wie aan de beurt is kiest hoe moeilijk de vraag wordt. De klok loopt pas als jij kiest.</li>
+      <li><strong>Goed?</strong> Je krijgt punten en deelt slokken uit aan wie je maar wilt.</li>
+      <li><strong>Fout?</strong> Dan drink je zelf. Hoe brutaler je koos, hoe hoger de rekening. Een makkelijke vraag missen kost er ook twee.</li>
+      <li><strong>Drie goed op rij</strong> levert één extra slok op om uit te delen. <strong>Drie fout op rij</strong>? Dan mag je de categorie kiezen.</li>
+      <li><strong>Eén joker per spel.</strong> Die streept twee foute antwoorden weg.</li>
+      <li><strong>Tussendoor</strong> komen er groepsmomenten: duels, schattingen, huisregels en meer.</li>
+    </ol>
+    <table class="stakes">
+      <thead><tr><th scope="col">Niveau</th><th scope="col">Punten</th><th scope="col">Uitdelen</th><th scope="col">Zelf</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">Makkelijk</th><td>1</td><td>1</td><td>2</td></tr>
+        <tr><th scope="row">Gemiddeld</th><td>2</td><td>1</td><td>1</td></tr>
+        <tr><th scope="row">Pittig</th><td>3</td><td>2</td><td>2</td></tr>
+        <tr><th scope="row">Brutaal</th><td>5</td><td>3</td><td>3</td></tr>
+      </tbody>
+    </table>
+    <p class="hint">Eén keer pakken is nooit meer dan vier slokken. Een slok mag altijd fris of water zijn, en overslaan mag ook.</p>
+  </template>
+
+  <script src="events.js"></script>
   <script src="app.js"></script>
 </body>
-
 </html>

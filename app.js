@@ -1,1966 +1,1101 @@
-const setupScreen = document.getElementById("screen-setup");
-const gameScreen = document.getElementById("screen-game");
-const scoreScreen = document.getElementById("screen-score");
-const homeScreen = document.getElementById("screen-home");
-const rulesScreen = document.getElementById("screen-rules");
+"use strict";
 
-const categoryChooser = document.getElementById("categoryChooser");
-const categoryButtons = document.getElementById("categoryButtons");
+/* ========== instellingen van het spel ========== */
 
-const playerNameInput = document.getElementById("playerNameInput");
-const addPlayerBtn = document.getElementById("addPlayerBtn");
-const playersList = document.getElementById("playersList");
-const startGameBtn = document.getElementById("startGameBtn");
-const enableChaos = document.getElementById("enableChaos");
-const enableSound = document.getElementById("enableSound");
+const LEVELS = {
+  Easy:   { naam: "Makkelijk", punten: 1, deel: 1, zelf: 2 },
+  Medium: { naam: "Gemiddeld", punten: 2, deel: 1, zelf: 1 },
+  Hard:   { naam: "Pittig",    punten: 3, deel: 2, zelf: 2 },
+  Brutal: { naam: "Brutaal",   punten: 5, deel: 3, zelf: 3 }
+};
+const CATEGORY_ICONS = {
+  "Algemene kennis": "💡", "Muziek": "🎵", "Film & Series": "🎬", "Sport": "⚽", "Geschiedenis": "🏛️",
+  "Geografie": "🌍", "Wetenschap": "🔬", "Games": "🎮", "Nerd / Techniek": "🤓", "Oud & Nieuw": "🎆",
+  "Het jaar 2026": "📅", "Eten & Drinken": "🍻", "Nederland": "🌷", "Raar maar waar": "🤯"
+};
+const CATEGORY_ORDER = Object.keys(CATEGORY_ICONS);
+const OFF_BY_DEFAULT = ["Nerd / Techniek", "Games"];
+const SEASONAL = ["Oud & Nieuw", "Het jaar 2026"];
+const TEAM_NAMES = ["Team Paars", "Team Groen", "Team Geel", "Team Roze", "Team Blauw"];
 
-const turnLabel = document.getElementById("turnLabel");
-const helpBanner = document.getElementById("helpBanner");
+const MIN_PLAYERS = 2;
+const MAX_PLAYERS = 20;
+const MAX_NAME = 14;
+const MAX_SIPS = 4;            // nooit meer dan dit in één keer
+const WATER_EVERY = 14;        // na zoveel vragen volgt een waterpauze
+const TAP_GUARD_MS = 350;      // voorkomt dat een dubbele tik meteen een antwoord kiest
 
-const questionBox = document.getElementById("questionBox");
-const categoryLabel = document.getElementById("categoryLabel");
-const difficultyLabel = document.getElementById("difficultyLabel");
-const questionText = document.getElementById("questionText");
-const optionsEl = document.getElementById("options");
+const SETUP_KEY = "siparena-setup-v1";
+const GAME_KEY = "siparena-game-v3";
+const SEEN_KEY = "siparena-gezien-v1";
+const PROMPT_KEY = "siparena-opdrachten-v1";
 
-const resultBox = document.getElementById("resultBox");
-const nextBtn = document.getElementById("nextBtn");
+/* ========== hulpjes ========== */
 
-const scoreBtn = document.getElementById("scoreBtn");
-const backToGameBtn = document.getElementById("backToGameBtn");
-const scoreTable = document.getElementById("scoreTable");
-const resetBtn = document.getElementById("resetBtn");
-const endGameBtn = document.getElementById("endGameBtn");
+const $ = id => document.getElementById(id);
 
-const modeNextBtn = document.getElementById("modeNextBtn");
-
-/* nieuwe mode + team entry */
-const modeScreen = document.getElementById("screen-mode");
-const modePvpBtn = document.getElementById("modePvpBtn");
-const modeTvTBtn = document.getElementById("modeTvTBtn");
-
-const teamEntryScreen = document.getElementById("screen-teamentry");
-const backToModeBtn = document.getElementById("backToModeBtn");
-const backToModeBtnPvp = document.getElementById("backToModeBtnPvp");
-const teamsWrap = document.getElementById("teamsWrap");
-const addTeamBtn = document.getElementById("addTeamBtn");
-const startTeamGameBtn = document.getElementById("startTeamGameBtn");
-const teamEntryError = document.getElementById("teamEntryError");
-
-const endScreen = document.getElementById("screen-end");
-const endHighlights = document.getElementById("endHighlights");
-const endScoreBtn = document.getElementById("endScoreBtn");
-const endRematchBtn = document.getElementById("endRematchBtn");
-const endBackBtn = document.getElementById("endBackBtn");
-const confirmDialog = document.getElementById("confirmDialog");
-const confirmTitle = document.getElementById("confirmTitle");
-const confirmMessage = document.getElementById("confirmMessage");
-const confirmAcceptBtn = document.getElementById("confirmAcceptBtn");
-const homeStartBtn = document.getElementById("homeStartBtn");
-const resumeGameBtn = document.getElementById("resumeGameBtn");
-const homeRulesBtn = document.getElementById("homeRulesBtn");
-const rulesBackBtn = document.getElementById("rulesBackBtn");
-const footerRulesBtn = document.getElementById("footerRulesBtn");
-const privacyBtn = document.getElementById("privacyBtn");
-const privacyDialog = document.getElementById("privacyDialog");
-const lengthPills = document.getElementById("lengthPills");
-const penaltyPills = document.getElementById("penaltyPills");
-const customPenaltyWrap = document.getElementById("customPenaltyWrap");
-const customPenaltyInput = document.getElementById("customPenaltyInput");
-const progressText = document.getElementById("progressText");
-const progressPercent = document.getElementById("progressPercent");
-const progressFill = document.getElementById("progressFill");
-const shareResultBtn = document.getElementById("shareResultBtn");
-const toast = document.getElementById("toast");
-
-const SAVE_KEY = "siparena-game-v2";
-
-const POINTS_BY_DIFFICULTY = { Easy: 1, Medium: 2, Hard: 3, Brutal: 4 };
-
-let questions = [];
-let activeQuestions = [];
-let totalQuestions = 20;
-let selectedGameLength = 20;
-let penaltyMode = "sips";
-let customPenalty = "";
-let soundEnabled = false;
-let answeredTotal = 0;
-let tieBreakerQueue = [];
-let tieBreakerOffset = 0;
-
-let players = []; // [{name}]
-let mode = "solo"; // solo | team
-let teams = []; // [[name,name,...], ...]
-let teamNames = {}; // index => team name
-
-let turnIndex = 0;
-let selectedMode = null; // "pvp" | "tvt"
-
-let stats = {};     // name => {correct, wrong, sips, wrongStreak}
-let teamStats = {}; // label => {correct, wrong, sips, wrongStreak}
-
-let current = null;
-let usedQuestionIds = new Set();
-let chaosEnabled = false;
-let pending = { sipMultiplier: 1 };
-
-let askedCountPlayer = {}; // { [playerName]: number }
-let askedCountTeam = {};   // { [teamLabel]: number }  // label zoals "A" / "Team 1" etc.
-
-let pendingChaosEvent = null;
-let awaitingChaosConfirm = false;
-
-let activeChaosBadge = null; // bv. "Double Sips"
-
-let scoreReturnScreen = null;
-let currentScreen = null;
-let rulesReturnScreen = null;
-
-let selectedCategories = new Set();
-const categoryWrap = document.getElementById("categoryWrap");
-
-// categorieën die standaard UIT staan
-const nicheCategories = ["Nerd / Techniek", "Games"]; // uitbreidbaar
-
-const MAX_PLAYERS_PVP = 5;
-const MAX_TEAMS = 5;
-const DEFAULT_TEAMS = 2;
-
-// ------- timer -------
-let timerSeconds = null;
-let timerTotalMs = 10 * 1000;
-let timerRemainingMs = 10 * 1000;
-let timerInterval = null;
-let timerPaused = false;
-
-const timerPills = document.getElementById("timerPills");
-const timerWrap = document.getElementById("timerWrap");
-const timerText = document.getElementById("timerText");
-const timerFill = document.getElementById("timerFill");
-const chaosBadge = document.getElementById("chaosBadge");
-
-// ------- helpers -------
-function show(screen) {
-  const all = [
-    modeScreen,
-    homeScreen,
-    rulesScreen,
-    setupScreen,
-    teamEntryScreen,
-    gameScreen,
-    scoreScreen,
-    endScreen
-  ];
-
-  all.forEach(s => s && s.classList.add("hidden"));
-
-  // extra veiligheid (voorkomt crash als screen null is)
-  if (!screen) return;
-
-  screen.classList.remove("hidden");
-  currentScreen = screen;
+function h(tag, props = {}, ...children) {
+  const el = document.createElement(tag);
+  for (const [key, value] of Object.entries(props || {})) {
+    if (value === undefined || value === null || value === false) continue;
+    if (key === "class") el.className = value;
+    else if (key === "onclick") el.addEventListener("click", guard(value));
+    else if (key in el && key !== "list") el[key] = value;
+    else el.setAttribute(key, value === true ? "" : value);
+  }
+  el.append(...children.flat(Infinity).filter(c => c !== null && c !== undefined && c !== false));
+  return el;
 }
 
-function shuffle(arr) {
-  const a = [...arr];
-  for (let i = a.length - 1; i > 0; i--) {
-    const j = Math.floor(Math.random() * (i + 1));
-    [a[i], a[j]] = [a[j], a[i]];
-  }
+let renderedAt = 0;
+const guard = fn => event => { if (performance.now() - renderedAt >= TAP_GUARD_MS) fn(event); };
+
+const rand = n => Math.floor(Math.random() * n);
+const pickOne = list => list[rand(list.length)];
+function shuffle(list) {
+  const a = [...list];
+  for (let i = a.length - 1; i > 0; i--) { const j = rand(i + 1); [a[i], a[j]] = [a[j], a[i]]; }
   return a;
 }
+const joinNames = names => names.length < 2 ? (names[0] || "") : `${names.slice(0, -1).join(", ")} en ${names.at(-1)}`;
 
-function escapeHtml(value) {
-  return String(value).replace(/[&<>'"]/g, char => ({
-    "&": "&amp;", "<": "&lt;", ">": "&gt;",
-    "'": "&#39;", '"': "&quot;"
-  })[char]);
-}
+const store = {
+  get(key, fallback) { try { return JSON.parse(localStorage.getItem(key)) ?? fallback; } catch { return fallback; } },
+  set(key, value) { try { localStorage.setItem(key, JSON.stringify(value)); } catch { /* privémodus of vol */ } },
+  del(key) { try { localStorage.removeItem(key); } catch { /* idem */ } }
+};
 
-function questionKey(q) {
-  return JSON.stringify([q.question, q.options, q.correctIndex]);
-}
-
-function isCategoryEnabled(category) {
-  return selectedCategories.has(category);
-}
-
-function confirmAction({ title, message, confirmLabel }) {
-  if (!confirmDialog || typeof confirmDialog.showModal !== "function") {
-    return Promise.resolve(window.confirm(`${title}\n\n${message}`));
-  }
-
-  confirmTitle.textContent = title;
-  confirmMessage.textContent = message;
-  confirmAcceptBtn.textContent = confirmLabel;
-  confirmDialog.returnValue = "cancel";
-  confirmDialog.showModal();
-
-  return new Promise(resolve => {
-    confirmDialog.addEventListener("close", () => {
-      resolve(confirmDialog.returnValue === "confirm");
-    }, { once: true });
-  });
-}
-
-let toastTimer = null;
-function showToast(message) {
-  if (!toast) return;
-  toast.textContent = message;
-  toast.classList.remove("hidden");
+let toastTimer;
+function toast(text) {
+  const el = $("toast");
+  el.textContent = text;
+  el.hidden = false;
+  // een open dialoog ligt bovenop alles, dus dan hoort de melding daarin
+  (document.querySelector("dialog[open]") || document.body).append(el);
   clearTimeout(toastTimer);
-  toastTimer = setTimeout(() => toast.classList.add("hidden"), 3200);
+  toastTimer = setTimeout(() => { el.hidden = true; }, 2800);
 }
 
-function playTone(kind) {
-  if (!soundEnabled || !window.AudioContext) return;
-  const ctx = new AudioContext();
-  const oscillator = ctx.createOscillator();
-  const gain = ctx.createGain();
-  oscillator.connect(gain);
-  gain.connect(ctx.destination);
-  oscillator.frequency.value = kind === "correct" ? 660 : 180;
-  oscillator.type = kind === "correct" ? "sine" : "triangle";
-  gain.gain.setValueAtTime(.08, ctx.currentTime);
-  gain.gain.exponentialRampToValueAtTime(.001, ctx.currentTime + .25);
-  oscillator.start();
-  oscillator.stop(ctx.currentTime + .25);
-}
+/* ?nu=2026-12-31T23:58:50 zet de klok van het spel vooruit, handig om de jaarwisseling te testen */
+const clockOffset = (() => {
+  const test = Date.parse(new URLSearchParams(location.search).get("nu") || "");
+  return Number.isNaN(test) ? 0 : test - Date.now();
+})();
+const now = () => Date.now() + clockOffset;
 
-function updateProgress() {
-  const currentNumber = Math.min(answeredTotal + 1, totalQuestions);
-  const pct = Math.round((answeredTotal / totalQuestions) * 100);
-  progressText.textContent = `Vraag ${currentNumber} van ${totalQuestions}`;
-  progressPercent.textContent = `${pct}%`;
-  progressFill.style.width = `${pct}%`;
-}
+/* ========== geluid, trillen, scherm aan ========== */
 
-function saveGame() {
-  if (!players.length || !Object.keys(stats).length) return;
-  const snapshot = {
-    version: 2, savedAt: Date.now(), players, mode, teams, teamNames, turnIndex,
-    stats, teamStats, askedCountPlayer, askedCountTeam, answeredTotal, totalQuestions, selectedGameLength,
-    timerSeconds, penaltyMode, customPenalty, soundEnabled, chaosEnabled,
-    selectedCategories: [...selectedCategories], tieBreakerQueue, tieBreakerOffset
-  };
-  localStorage.setItem(SAVE_KEY, JSON.stringify(snapshot));
-  resumeGameBtn?.classList.remove("hidden");
-}
-
-function clearSavedGame() {
-  localStorage.removeItem(SAVE_KEY);
-  resumeGameBtn?.classList.add("hidden");
-}
-
-function getSavedGame() {
+let audio;
+function tones(notes) {
+  if (!setup.settings.geluid) return;
   try {
-    const data = JSON.parse(localStorage.getItem(SAVE_KEY));
-    return data?.version === 2 && Array.isArray(data.players) && data.players.length ? data : null;
-  } catch {
-    clearSavedGame();
-    return null;
-  }
-}
-
-function restoreGame() {
-  const data = getSavedGame();
-  if (!data) return showToast("Er is geen opgeslagen spel gevonden.");
-  ({ players, mode, teams, teamNames, turnIndex, stats, teamStats,
-    askedCountPlayer, askedCountTeam, answeredTotal, totalQuestions, selectedGameLength = 20,
-    timerSeconds, penaltyMode, customPenalty, soundEnabled, chaosEnabled,
-    tieBreakerQueue = [], tieBreakerOffset = 0 } = data);
-  selectedCategories = new Set(data.selectedCategories || []);
-  timerTotalMs = (timerSeconds || 0) * 1000;
-  timerRemainingMs = timerTotalMs;
-  rebuildActiveQuestions();
-  usedQuestionIds.clear();
-  show(gameScreen);
-  updateProgress();
-  startNextTurnFlow();
-  showToast("Spel hervat");
-}
-
-const timerLabel = document.getElementById("timerLabel");
-
-function requireTimerSelection() {
-  if (timerSeconds === null) {
-    if (timerLabel) {
-      timerLabel.classList.remove("timer-shake");
-      void timerLabel.offsetWidth; // force reflow om animatie te herstarten
-      timerLabel.classList.add("timer-shake");
+    audio ||= new (window.AudioContext || window.webkitAudioContext)();
+    if (audio.state === "suspended") audio.resume();
+    let t = audio.currentTime;
+    for (const [freq, length, type = "sine"] of notes) {
+      const osc = audio.createOscillator();
+      const gain = audio.createGain();
+      osc.type = type;
+      osc.frequency.value = freq;
+      gain.gain.setValueAtTime(.12, t);
+      gain.gain.exponentialRampToValueAtTime(.001, t + length);
+      osc.connect(gain).connect(audio.destination);
+      osc.start(t);
+      osc.stop(t + length);
+      t += length * .7;
     }
-    return false;
-  }
-  return true;
+  } catch { /* geen geluid is geen ramp */ }
 }
+const buzz = pattern => { if (setup.settings.geluid) navigator.vibrate?.(pattern); };
+const sound = {
+  good: () => { tones([[523, .12], [659, .12], [784, .25]]); buzz(40); },
+  bad: () => { tones([[220, .18, "triangle"], [155, .35, "triangle"]]); buzz([80, 60, 160]); },
+  tick: () => tones([[880, .06, "square"]]),
+  event: () => { tones([[392, .1], [523, .1], [392, .1], [659, .22]]); buzz([30, 40, 30]); },
+  buzzer: () => { tones([[330, .2, "square"]]); buzz(90); },
+  party: () => { tones([[523, .15], [659, .15], [784, .15], [1047, .5]]); buzz([80, 40, 80, 40, 200]); }
+};
 
-function renderCategorySelector() {
-  if (!questions.length || !categoryWrap) return;
+let wakeLock = null;
+async function keepAwake() {
+  if (!game || wakeLock || document.hidden) return;
+  try {
+    wakeLock = await navigator.wakeLock?.request("screen") ?? null;
+    wakeLock?.addEventListener("release", () => { wakeLock = null; });
+  } catch { wakeLock = null; }
+}
+function letSleep() { wakeLock?.release(); wakeLock = null; }
 
-  const uniqueCategories = [...new Set(
-    questions
-      .map(q => q.category)
-  )];
+/* ========== confetti ========== */
 
-  categoryWrap.innerHTML = "";
-  selectedCategories.clear();
-
-  uniqueCategories.forEach(cat => {
-    const btn = document.createElement("button");
-    btn.type = "button";
-    btn.className = "category-pill";
-    btn.textContent = cat;
-
-    // standaard aan tenzij niche
-    const isActive = !nicheCategories.includes(cat);
-    if (isActive) {
-      btn.classList.add("active");
-      selectedCategories.add(cat);
+const confetti = { parts: [], raf: 0, until: 0 };
+function launchConfetti(ms = 3500, count = 140) {
+  if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  const canvas = $("confetti");
+  const ctx = canvas.getContext("2d");
+  const dpr = window.devicePixelRatio || 1;
+  const W = innerWidth, H = innerHeight;
+  canvas.width = W * dpr; canvas.height = H * dpr;
+  ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  canvas.hidden = false;
+  // boven een open dialoog tekenen kan alleen van binnenuit
+  (document.querySelector("dialog[open]") || document.body).prepend(canvas);
+  const colors = ["#8c75f5", "#4fc780", "#ff6b88", "#fbbf24", "#f2f4ff"];
+  confetti.parts = Array.from({ length: count }, () => ({
+    x: Math.random() * W, y: -20 - Math.random() * H * .6, vx: Math.random() * 2 - 1, vy: 2 + Math.random() * 3,
+    w: 6 + Math.random() * 6, l: 8 + Math.random() * 10, r: Math.random() * 3, vr: Math.random() * .2 - .1, c: pickOne(colors)
+  }));
+  confetti.until = performance.now() + ms;
+  cancelAnimationFrame(confetti.raf);
+  const step = t => {
+    ctx.clearRect(0, 0, W, H);
+    for (const p of confetti.parts) {
+      p.vy += .03; p.x += p.vx; p.y += p.vy; p.r += p.vr;
+      if (p.y > H + 30 && t < confetti.until) { p.y = -20; p.vy = 2 + Math.random() * 2; }
+      ctx.save(); ctx.translate(p.x, p.y); ctx.rotate(p.r); ctx.fillStyle = p.c;
+      ctx.fillRect(-p.w / 2, -p.l / 2, p.w, p.l); ctx.restore();
     }
-    btn.setAttribute("aria-pressed", String(isActive));
-
-    btn.onclick = () => {
-      btn.classList.toggle("active");
-      btn.setAttribute("aria-pressed", String(btn.classList.contains("active")));
-
-      if (selectedCategories.has(cat)) {
-        selectedCategories.delete(cat);
-      } else {
-        selectedCategories.add(cat);
-      }
-    };
-
-    categoryWrap.appendChild(btn);
-  });
+    if (confetti.parts.some(p => p.y <= H + 30)) confetti.raf = requestAnimationFrame(step);
+    else canvas.hidden = true;
+  };
+  confetti.raf = requestAnimationFrame(step);
 }
 
-// ------- confetti -------
-const confettiCanvas = document.getElementById("confettiCanvas");
-let confettiCtx = null;
-let confettiParts = [];
-let confettiAnim = null;
-let confettiStopAt = 0;
+/* ========== schermen ========== */
 
-function resizeConfetti() {
-  if (!confettiCanvas) return;
-  const dpr = Math.max(1, window.devicePixelRatio || 1);
-  confettiCanvas.width = Math.floor(window.innerWidth * dpr);
-  confettiCanvas.height = Math.floor(window.innerHeight * dpr);
-  confettiCanvas.style.width = "100vw";
-  confettiCanvas.style.height = "100vh";
-  confettiCtx = confettiCanvas.getContext("2d");
-  confettiCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
+const SCREENS = ["home", "setup", "game", "end"];
+let currentScreen = "home";
+function show(name) {
+  for (const s of SCREENS) $(`screen-${s}`).hidden = s !== name;
+  currentScreen = name;
+  document.body.dataset.screen = name;
+  scrollTo(0, 0);
 }
 
-window.addEventListener("resize", resizeConfetti);
-
-function launchConfetti(durationMs = 4000, count = 200) {
-  if (!confettiCanvas) return;
-
-  resizeConfetti();
-  confettiCanvas.classList.remove("hidden");
-
-  const W = window.innerWidth;
-  const H = window.innerHeight;
-
-  confettiParts = Array.from({ length: count }).map(() => {
-    return {
-      x: Math.random() * W,
-      y: -20 - Math.random() * H * 0.5, // start boven scherm
-      vx: -1 + Math.random() * 2,       // lichte zijwaartse drift
-      vy: 1 + Math.random() * 2.5,      // naar beneden
-      g: 0.02 + Math.random() * 0.03,   // lichte gravity
-      w: 6 + Math.random() * 8,
-      h: 8 + Math.random() * 12,
-      rot: Math.random() * Math.PI,
-      vr: (-0.05 + Math.random() * 0.1),
-      color: ["#7c5cff", "#22c55e", "#ff4d6d", "#fbbf24", "#aab0d6"]
-      [Math.floor(Math.random() * 5)],
-      alpha: 0.9
-    };
-  });
-
-  confettiStopAt = performance.now() + durationMs;
-
-  if (confettiAnim) cancelAnimationFrame(confettiAnim);
-  confettiAnim = requestAnimationFrame(tickConfetti);
+/* onderblad voor menu, scorebord en dergelijke; het spel staat dan stil */
+function openSheet(title, ...content) {
+  timer.pause();
+  $("sheetTitle").textContent = title;
+  $("sheetBody").replaceChildren(...content.flat());
+  const sheet = $("sheet");
+  if (!sheet.open) sheet.showModal();
+  sheet.scrollTop = 0;
+  $("sheetTitle").focus();
 }
+const closeSheet = () => $("sheet").close();
 
-function tickConfetti(t) {
-  if (!confettiCanvas || !confettiCtx) return;
+/* ========== klok per vraag ========== */
 
-  const W = window.innerWidth;
-  const H = window.innerHeight;
-
-  confettiCtx.clearRect(0, 0, W, H);
-
-  confettiParts.forEach(p => {
-    p.vy += p.g;
-    p.x += p.vx;
-    p.y += p.vy;
-    p.rot += p.vr;
-
-    confettiCtx.globalAlpha = p.alpha;
-    confettiCtx.save();
-    confettiCtx.translate(p.x, p.y);
-    confettiCtx.rotate(p.rot);
-    confettiCtx.fillStyle = p.color;
-    confettiCtx.fillRect(-p.w / 2, -p.h / 2, p.w, p.h);
-    confettiCtx.restore();
-  });
-
-  // filter uit beeld
-  confettiParts = confettiParts.filter(p => p.y < H + 40);
-
-  if (t < confettiStopAt && confettiParts.length) {
-    confettiAnim = requestAnimationFrame(tickConfetti);
-  } else {
-    stopConfetti();
-  }
-}
-
-function stopConfetti() {
-  if (confettiAnim) cancelAnimationFrame(confettiAnim);
-  confettiAnim = null;
-  confettiParts = [];
-  if (confettiCanvas) confettiCanvas.classList.add("hidden");
-}
-
-function setTimerSeconds(sec) {
-  timerSeconds = sec;
-
-  // ⛔ Geen timer
-  if (sec === 0) {
-    timerTotalMs = 0;
-    timerRemainingMs = 0;
-    stopTimer();
-    if (timerWrap) timerWrap.classList.add("hidden");
-    return;
-  }
-
-  // ✅ Wel timer
-  timerTotalMs = sec * 1000;
-  timerRemainingMs = timerTotalMs;
-
-  if (timerText) timerText.textContent = String(sec);
-  if (timerFill) timerFill.style.width = "100%";
-  if (timerWrap) timerWrap.classList.remove("panic");
-}
-
-function stopTimer() {
-  if (timerInterval) clearInterval(timerInterval);
-  timerInterval = null;
-  timerPaused = false;
-  if (timerWrap) {
-    timerWrap.classList.remove("panic");
-    timerWrap.classList.add("hidden");
-  }
-}
-
-function pauseTimer() {
-  if (!timerInterval) return;
-  clearInterval(timerInterval);
-  timerInterval = null;
-  timerPaused = true;
-}
-
-function resumeTimer() {
-  if (!timerPaused) return;
-  timerPaused = false;
-  startTimer(false); // resume met remaining
-}
-
-function startTimer(reset = true) {
-  stopTimer();
-  // Timer uit
-  if (timerSeconds === 0) {
-    if (timerWrap) timerWrap.classList.add("hidden");
-    return;
-  }
-
-  if (!timerWrap || !timerText || !timerFill) return;
-
-  timerWrap.classList.remove("hidden");
-
-  if (reset) {
-    timerRemainingMs = timerTotalMs;
-    timerFill.style.width = "100%";
-    timerWrap.classList.remove("panic");
-    timerText.textContent = String(Math.ceil(timerRemainingMs / 1000));
-  }
-
-  const tickMs = 100;
-  timerInterval = setInterval(() => {
-    timerRemainingMs -= tickMs;
-    if (timerRemainingMs < 0) timerRemainingMs = 0;
-
-    const secsLeft = Math.ceil(timerRemainingMs / 1000);
-    timerText.textContent = String(secsLeft);
-
-    const pct = (timerRemainingMs / timerTotalMs) * 100;
-    timerFill.style.width = `${pct}%`;
-
-    // panic mode laatste 3 seconden
-    if (secsLeft <= 3 && secsLeft > 0) timerWrap.classList.add("panic");
-    else timerWrap.classList.remove("panic");
-
-    if (timerRemainingMs <= 0) {
-      stopTimer();
-      timeoutAnswer();
+const timer = {
+  total: 0, left: 0, end: 0, id: 0, onEnd: null, lastTick: 0,
+  start(seconds, onEnd) {
+    this.stop();
+    if (!seconds) return;
+    this.total = this.left = seconds * 1000;
+    this.onEnd = onEnd;
+    this.lastTick = 0;
+    this.run();
+    if (document.hidden || document.querySelector("dialog[open]")) this.pause();
+  },
+  run() {
+    this.end = performance.now() + this.left;
+    clearInterval(this.id);
+    this.id = setInterval(() => this.draw(), 100);
+    this.draw();
+  },
+  draw() {
+    this.left = Math.max(0, this.end - performance.now());
+    const box = document.querySelector(".clock");
+    const secs = Math.ceil(this.left / 1000);
+    if (box) {
+      box.style.setProperty("--part", this.left / this.total);
+      box.querySelector("b").textContent = secs;
+      box.classList.toggle("urgent", secs <= 5);
     }
-  }, tickMs);
-}
+    if (secs <= 3 && secs > 0 && secs !== this.lastTick) { this.lastTick = secs; sound.tick(); }
+    if (this.left <= 0) { const done = this.onEnd; this.stop(); done?.(); }
+  },
+  pause() { if (this.id) { clearInterval(this.id); this.id = 0; this.left = Math.max(0, this.end - performance.now()); } },
+  resume() { if (!this.id && this.onEnd && this.left > 0 && !document.hidden && !document.querySelector("dialog[open]")) this.run(); },
+  stop() { clearInterval(this.id); this.id = 0; this.onEnd = null; this.left = 0; }
+};
+const clockEl = () => h("div", { class: "clock", role: "timer", "aria-label": "Resterende tijd" }, h("i"), h("b"));
 
-function timeoutAnswer() {
-  // Alleen als er een actieve vraag is
-  if (!current) return;
+/* ========== vragen ========== */
 
-  const buttons = Array.from(optionsEl.querySelectorAll("button"));
-  if (buttons.length === 0) return;
-
-  // ✅ Als alles al disabled is, is de vraag al beantwoord/afgelopen → voorkom dubbel straffen
-  const anyEnabled = buttons.some(b => !b.disabled);
-  if (!anyEnabled) return;
-
-  // Disable knoppen en highlight correct
-  buttons.forEach((b, idx) => {
-    b.disabled = true;
-    if (idx === current.q.correctIndex) b.classList.add("correct");
-  });
-
-  // Forceer fout-afhandeling zonder "gekozen" antwoord
-  applyWrongForActor(current.a, current.q, true);
-
-  nextBtn.disabled = false;
-}
+let questions = [];
+let seen = new Set(store.get(SEEN_KEY, []));
 
 async function loadQuestions() {
   const res = await fetch("questions.json");
   if (!res.ok) throw new Error(`Vragen laden mislukt (${res.status})`);
   const data = await res.json();
-  if (!Array.isArray(data) || data.length === 0) throw new Error("De vragenlijst is leeg of ongeldig.");
-
-  questions = data.filter(q => q && typeof q.question === "string" &&
-    typeof q.category === "string" && Array.isArray(q.options) && q.options.length >= 2 &&
-    Number.isInteger(q.correctIndex) && q.correctIndex >= 0 && q.correctIndex < q.options.length);
-
+  questions = data.filter(q => q && q.question && q.category && LEVELS[q.difficulty] &&
+    Array.isArray(q.options) && q.options.length >= 2 && q.options[q.correctIndex] !== undefined);
   if (!questions.length) throw new Error("Er zijn geen geldige vragen gevonden.");
 }
 
-function rebuildActiveQuestions() {
-  activeQuestions = questions;
-}
-
-function renderPlayers() {
-  playersList.innerHTML = "";
-  players.forEach((p, idx) => {
-    const li = document.createElement("li");
-    const name = document.createElement("span");
-    name.textContent = p.name;
-    li.appendChild(name);
-    const btn = document.createElement("button");
-    btn.textContent = "Verwijder";
-    btn.className = "smallbtn";
-    btn.onclick = () => {
-      players.splice(idx, 1);
-      renderPlayers();
-      startGameBtn.disabled = players.length < 2;
-      addPlayerBtn.disabled = players.length >= MAX_PLAYERS_PVP;
-    };
-    li.appendChild(btn);
-    playersList.appendChild(li);
-  });
-
-  startGameBtn.disabled = players.length < 2;
-  addPlayerBtn.disabled = players.length >= MAX_PLAYERS_PVP;
-}
-
-function initStats() {
-  stats = {};
-  players.forEach(p => {
-    stats[p.name] = { points: 0, correct: 0, wrong: 0, sips: 0, wrongStreak: 0 };
-  });
-}
-
-function teamLabel(team) {
-  const idx = teams.indexOf(team);
-  if (idx >= 0 && teamNames[idx]) return teamNames[idx];
-  // fallback: toon leden
-  return team.join(" + ");
-}
-
-function initTeamStats() {
-  teamStats = {};
-  teams.forEach(t => {
-    teamStats[teamLabel(t)] = { points: 0, correct: 0, wrong: 0, sips: 0, wrongStreak: 0 };
-  });
-}
-
-function categories() {
-  return Array.from(new Set(activeQuestions.map(q => q.category).filter(isCategoryEnabled))).sort();
-}
-
-function pickQuestion(category) {
-
-  // Eerst filteren op geselecteerde categorieën
-  let poolBase = activeQuestions;
-
-  poolBase = poolBase.filter(q => isCategoryEnabled(q.category));
-
-  // Daarna eventueel specifieke categorie (comeback keuze)
-  const enabledCategories = [...new Set(poolBase.map(q => q.category))];
-  const selectedCategory = category || enabledCategories[Math.floor(Math.random() * enabledCategories.length)];
-  const poolAll = poolBase.filter(q => q.category === selectedCategory);
-
-  const progress = answeredTotal / Math.max(1, totalQuestions);
-  const allowedDifficulties = progress < .25
-    ? ["Easy", "Medium"]
-    : progress < .65
-      ? ["Medium", "Hard"]
-      : ["Hard", "Brutal"];
-  const leveledPool = poolAll.filter(q => allowedDifficulties.includes(q.difficulty));
-  const sourcePool = leveledPool.length ? leveledPool : poolAll;
-  let pool = sourcePool.filter(q => !usedQuestionIds.has(questionKey(q)));
-
-  if (pool.length === 0) {
-    usedQuestionIds.clear();
-    pool = sourcePool;
-  }
-
-  if (!pool.length) return null;
-  const q = pool[Math.floor(Math.random() * pool.length)];
-  usedQuestionIds.add(questionKey(q));
-  return q;
-}
-
-function actor() {
-  if (tieBreakerQueue.length) {
-    const label = tieBreakerQueue[(answeredTotal - tieBreakerOffset) % tieBreakerQueue.length];
-    if (mode === "solo") return { type: "player", name: label };
-    const team = teams.find(candidate => teamLabel(candidate) === label) || teams[0];
-    return { type: "team", team, label: teamLabel(team) };
-  }
-  if (mode === "solo") {
-    return { type: "player", name: players[turnIndex % players.length].name };
-  }
-  const t = teams[turnIndex % teams.length];
-  return { type: "team", team: t, label: teamLabel(t) };
-}
-
-function needsHelp(a) {
-  if (a.type === "player") return stats[a.name].wrongStreak >= 3;
-  return teamStats[a.label].wrongStreak >= 3;
-}
-
-function maybeChaos() {
-  if (turnIndex === 0) return null;
-  if (!chaosEnabled) return null;
-  if (Math.random() > 0.1) return null;
-
-  return { text: "⚡ Chaos! De volgende straf telt dubbel.", badge: "Dubbele straf", mult: 2 };
-}
-
-function applyChaos(evt) {
-  helpBanner.classList.add("hidden");
-  helpBanner.textContent = "";
-
-  // reset default elke ronde
-  pending.sipMultiplier = 1;
-  activeChaosBadge = null;
-
-  if (chaosBadge) {
-    chaosBadge.textContent = "";
-    chaosBadge.classList.add("hidden");
-  }
-
-  if (!evt) return;
-
-  if (evt.mult) pending.sipMultiplier = evt.mult;
-  activeChaosBadge = evt.badge || "Chaos"; // 👈 NEW
-
-  helpBanner.textContent = evt.text;
-
-  // reset animatie
-  helpBanner.classList.remove("chaos-banner");
-  void helpBanner.offsetWidth; // force reflow
-
-  helpBanner.classList.remove("hidden");
-  helpBanner.classList.add("chaos-banner");
-}
-
-// ------- render question -------
-function renderQuestion() {
-  // ⏱️ altijd eerst timer stoppen (belangrijk bij Next/Score/Stop etc.)
-  stopTimer();
-
-  nextBtn.disabled = true;
-  resultBox.classList.add("hidden");
-  resultBox.textContent = "";
-  optionsEl.innerHTML = "";
-
-  const a = actor();
-  const help = needsHelp(a);
-
-  let chosenCategory = null;
-
-  if (help) {
-    turnLabel.textContent =
-      a.type === "player" ? `Aan de beurt: ${a.name}` : `Team aan de beurt: ${a.label}`;
-
-    questionBox.classList.add("hidden");
-
-    const cats = categories();
-    categoryButtons.innerHTML = "";
-    categoryChooser.classList.remove("hidden");
-
-    // ⏱️ hier géén timer starten (want je kiest nog een categorie)
-    cats.forEach(cat => {
-      const b = document.createElement("button");
-      b.className = "smallbtn";
-      b.textContent = cat;
-      b.onclick = () => {
-        // comeback used: reset streak
-        if (a.type === "player") stats[a.name].wrongStreak = 0;
-        else teamStats[a.label].wrongStreak = 0;
-
-        categoryChooser.classList.add("hidden");
-        renderQuestionWithCategory(cat); // deze start straks z'n eigen timer
-      };
-      categoryButtons.appendChild(b);
-    });
-
-    return;
-  } else {
-    categoryChooser.classList.add("hidden");
-    questionBox.classList.remove("hidden");
-  }
-
-  const q = pickQuestion(chosenCategory);
-  if (!q) {
-    resultBox.textContent = "Geen vragen beschikbaar voor deze categorieën.";
-    resultBox.classList.remove("hidden");
-    return;
-  }
-  current = { a, q };
-
-  turnLabel.textContent =
-    a.type === "player" ? `Aan de beurt: ${a.name}` : `Team aan de beurt: ${a.label}`;
-
-  categoryLabel.textContent = `📚 ${q.category}`;
-  const questionPoints = POINTS_BY_DIFFICULTY[q.difficulty] ?? 1;
-  const mult = pending.sipMultiplier ?? 1;
-
-  const diffText = `${q.difficulty} • ${questionPoints} punt${questionPoints === 1 ? "" : "en"}${mult > 1 ? " • dubbele straf" : ""}`;
-
-  difficultyLabel.textContent = diffText;
-
-  if (activeChaosBadge) {
-    chaosBadge.textContent = `⚡ ${activeChaosBadge}`;
-    chaosBadge.classList.remove("hidden");
-  } else {
-    chaosBadge.textContent = "";
-    chaosBadge.classList.add("hidden");
-  }
-
-  questionText.textContent = q.question;
-
-  // Shuffle antwoorden maar behoud correctIndex
-  const shuffled = q.options
-    .map((text, index) => ({
-      text,
-      isCorrect: index === q.correctIndex
-    }));
-
-  // gebruik je bestaande shuffle helper
-  const shuffledOptions = shuffle(shuffled);
-
-  // bepaal nieuwe correctIndex
-  const newCorrectIndex = shuffledOptions.findIndex(o => o.isCorrect);
-
-  // update current.q tijdelijk met nieuwe correctIndex
-  current.q = {
-    ...q,
-    options: shuffledOptions.map(o => o.text),
-    correctIndex: newCorrectIndex
-  };
-
-  // render buttons
-  current.q.options.forEach((opt, idx) => {
-    const b = document.createElement("button");
-    b.className = "opt";
-    b.textContent = opt;
-    b.onclick = () => answer(idx);
-    optionsEl.appendChild(b);
-  });
-
-  // ⏱️ timer pas starten als de vraag + antwoorden er echt staan
-  startTimer(true);
-}
-
-function renderQuestionNoChaos() {
-  // zelfde als renderQuestion(), maar:
-  // - GEEN applyChaos(maybeChaos())
-  // - GEEN nieuwe chaos bepalen
-  // - wél startTimer(true) op het einde
-
-  stopTimer();
-
-  nextBtn.disabled = true;
-  resultBox.classList.add("hidden");
-  resultBox.textContent = "";
-  optionsEl.innerHTML = "";
-
-  const a = actor();
-  const help = needsHelp(a);
-
-  let chosenCategory = null;
-
-  if (help) {
-    turnLabel.textContent =
-      a.type === "player" ? `Aan de beurt: ${a.name}` : `Team aan de beurt: ${a.label}`;
-
-    questionBox.classList.add("hidden");
-
-    const cats = categories();
-    categoryButtons.innerHTML = "";
-    categoryChooser.classList.remove("hidden");
-
-    cats.forEach(cat => {
-      const b = document.createElement("button");
-      b.className = "smallbtn";
-      b.textContent = cat;
-      b.onclick = () => {
-        if (a.type === "player") stats[a.name].wrongStreak = 0;
-        else teamStats[a.label].wrongStreak = 0;
-
-        categoryChooser.classList.add("hidden");
-        renderQuestionWithCategoryNoChaos(cat);
-      };
-      categoryButtons.appendChild(b);
-    });
-
-    return;
-  } else {
-    categoryChooser.classList.add("hidden");
-    questionBox.classList.remove("hidden");
-  }
-
-  const q = pickQuestion(chosenCategory);
-  current = { a, q };
-
-  turnLabel.textContent =
-    a.type === "player" ? `Aan de beurt: ${a.name}` : `Team aan de beurt: ${a.label}`;
-
-  categoryLabel.textContent = `📚 ${q.category}`;
-
-  const questionPoints = POINTS_BY_DIFFICULTY[q.difficulty] ?? 1;
-  const mult = pending.sipMultiplier ?? 1;
-
-  const diffText = `${q.difficulty} • ${questionPoints} punt${questionPoints === 1 ? "" : "en"}${mult > 1 ? " • dubbele straf" : ""}`;
-  const chaosHtml = activeChaosBadge ? ` <span class="pill chaos-pill">⚡ ${activeChaosBadge}</span>` : "";
-
-  difficultyLabel.textContent = diffText;
-
-  if (activeChaosBadge) {
-    chaosBadge.textContent = `⚡ ${activeChaosBadge}`;
-    chaosBadge.classList.remove("hidden");
-  } else {
-    chaosBadge.textContent = "";
-    chaosBadge.classList.add("hidden");
-  }
-
-  questionText.textContent = q.question;
-
-  const shuffled = q.options.map((text, index) => ({ text, isCorrect: index === q.correctIndex }));
-  const shuffledOptions = shuffle(shuffled);
-  const newCorrectIndex = shuffledOptions.findIndex(o => o.isCorrect);
-
-  current.q = {
-    ...q,
-    options: shuffledOptions.map(o => o.text),
-    correctIndex: newCorrectIndex
-  };
-
-  current.q.options.forEach((opt, idx) => {
-    const b = document.createElement("button");
-    b.className = "opt";
-    b.textContent = opt;
-    b.onclick = () => answer(idx);
-    optionsEl.appendChild(b);
-  });
-
-  startTimer(true);
-}
-
-function renderQuestionWithCategoryNoChaos(cat) {
-  stopTimer();
-
-  nextBtn.disabled = true;
-  resultBox.classList.add("hidden");
-  resultBox.textContent = "";
-  optionsEl.innerHTML = "";
-  questionBox.classList.remove("hidden");
-
-  const a = actor();
-
-  const q = pickQuestion(cat);
-  if (!q) { renderQuestionNoChaos(); return; }
-
-  current = { a, q };
-
-  turnLabel.textContent =
-    a.type === "player" ? `Aan de beurt: ${a.name}` : `Team aan de beurt: ${a.label}`;
-
-  categoryLabel.textContent = `📚 ${q.category}`;
-
-  const questionPoints = POINTS_BY_DIFFICULTY[q.difficulty] ?? 1;
-  const mult = pending.sipMultiplier ?? 1;
-
-  const diffText = `${q.difficulty} • ${questionPoints} punt${questionPoints === 1 ? "" : "en"}${mult > 1 ? " • dubbele straf" : ""}`;
-  const chaosHtml = activeChaosBadge ? ` <span class="pill chaos-pill">⚡ ${activeChaosBadge}</span>` : "";
-
-  difficultyLabel.textContent = diffText;
-
-  if (activeChaosBadge) {
-    chaosBadge.textContent = `⚡ ${activeChaosBadge}`;
-    chaosBadge.classList.remove("hidden");
-  } else {
-    chaosBadge.textContent = "";
-    chaosBadge.classList.add("hidden");
-  }
-
-  questionText.textContent = q.question;
-
-  const shuffled = q.options.map((text, index) => ({ text, isCorrect: index === q.correctIndex }));
-  const shuffledOptions = shuffle(shuffled);
-  const newCorrectIndex = shuffledOptions.findIndex(o => o.isCorrect);
-
-  current.q = {
-    ...q,
-    options: shuffledOptions.map(o => o.text),
-    correctIndex: newCorrectIndex
-  };
-
-  current.q.options.forEach((opt, idx) => {
-    const b = document.createElement("button");
-    b.className = "opt";
-    b.textContent = opt;
-    b.onclick = () => answer(idx);
-    optionsEl.appendChild(b);
-  });
-
-  startTimer(true);
-}
-
-function announceChaosThenWait() {
-  // reset banner altijd
-  helpBanner.classList.add("hidden");
-  helpBanner.textContent = "";
-
-  // 🔥 Reset oude resultaat tekst volledig
-  resultBox.classList.add("hidden");
-  resultBox.classList.remove("good", "bad");
-  resultBox.textContent = "";
-
-  // reset multiplier standaard
-  pending.sipMultiplier = 1;
-
-  pendingChaosEvent = maybeChaos();
-  if (!pendingChaosEvent) {
-    activeChaosBadge = null;
-    if (chaosBadge) {
-      chaosBadge.textContent = "";
-      chaosBadge.classList.add("hidden");
-    }
-    return false;
-  }
-
-  // 🔥 Verberg turn label ALLEEN tijdens chaos aankondiging
-  turnLabel.classList.add("hidden");
-
-  // effect alvast klaarzetten, maar nog geen vraag starten
-  applyChaos(pendingChaosEvent);
-
-  // verberg vraag UI zodat niemand alvast leest / timer-pressured is
-  questionBox.classList.add("hidden");
-  categoryChooser.classList.add("hidden");
-  stopTimer();
-
-  awaitingChaosConfirm = true;
-
-  nextBtn.disabled = false;
-  nextBtn.textContent = "Start vraag →";
-  return true;
-}
-
-function renderQuestionWithCategory(cat) {
-  // ⏱️ altijd eerst timer stoppen/resetten
-  stopTimer();
-
-  nextBtn.disabled = true;
-  resultBox.classList.add("hidden");
-  resultBox.textContent = "";
-  optionsEl.innerHTML = "";
-
-  questionBox.classList.remove("hidden");
-
-  const a = actor();
-
-  const q = pickQuestion(cat);
-  // 🔒 Safety: als er geen vraag is (lege pool)
-  if (!q) {
-    renderQuestion(); // fallback naar normale vraag
-    return;
-  }
-  current = { a, q };
-
-  turnLabel.textContent =
-    a.type === "player" ? `Aan de beurt: ${a.name}` : `Team aan de beurt: ${a.label}`;
-
-  categoryLabel.textContent = `📚 ${q.category}`;
-  const questionPoints = POINTS_BY_DIFFICULTY[q.difficulty] ?? 1;
-  const mult = pending.sipMultiplier ?? 1;
-
-  const diffText = `${q.difficulty} • ${questionPoints} punt${questionPoints === 1 ? "" : "en"}${mult > 1 ? " • dubbele straf" : ""}`;
-  const chaosHtml = activeChaosBadge ? ` <span class="pill chaos-pill">⚡ ${activeChaosBadge}</span>` : "";
-
-  difficultyLabel.textContent = diffText;
-
-  if (activeChaosBadge) {
-    chaosBadge.textContent = `⚡ ${activeChaosBadge}`;
-    chaosBadge.classList.remove("hidden");
-  } else {
-    chaosBadge.textContent = "";
-    chaosBadge.classList.add("hidden");
-  }
-
-  questionText.textContent = q.question;
-
-  // Shuffle antwoorden maar behoud correctIndex
-  const shuffled = q.options
-    .map((text, index) => ({
-      text,
-      isCorrect: index === q.correctIndex
-    }));
-
-  // gebruik je bestaande shuffle helper
-  const shuffledOptions = shuffle(shuffled);
-
-  // bepaal nieuwe correctIndex
-  const newCorrectIndex = shuffledOptions.findIndex(o => o.isCorrect);
-
-  // update current.q tijdelijk met nieuwe correctIndex
-  current.q = {
-    ...q,
-    options: shuffledOptions.map(o => o.text),
-    correctIndex: newCorrectIndex
-  };
-
-  // render buttons
-  current.q.options.forEach((opt, idx) => {
-    const b = document.createElement("button");
-    b.className = "opt";
-    b.textContent = opt;
-    b.onclick = () => answer(idx);
-    optionsEl.appendChild(b);
-  });
-
-  // ⏱️ timer pas starten als alles gerenderd is
-  startTimer(true);
-}
-
-function applyWrongForActor(a, q, isTimeout = false) {
-  const penalty = pending.sipMultiplier ?? 1;
-
-  // reset na gebruik
-  pending.sipMultiplier = 1;
-
-
-  if (a.type === "player") {
-    stats[a.name].wrong++;
-    stats[a.name].wrongStreak++;
-    if (penaltyMode === "sips") stats[a.name].sips += penalty;
-    if (penaltyMode === "points") stats[a.name].points -= penalty;
-  } else {
-    teamStats[a.label].wrong++;
-    teamStats[a.label].wrongStreak++;
-    if (penaltyMode === "sips") {
-      teamStats[a.label].sips += penalty;
-      a.team.forEach(n => stats[n].sips += penalty);
-    }
-    if (penaltyMode === "points") teamStats[a.label].points -= penalty;
-  }
-
-  resultBox.classList.remove("hidden");
-  resultBox.classList.remove("good");
-  resultBox.classList.add("bad");
-  const actorName = a.type === "player" ? a.name : `Team ${a.label}`;
-  const consequence = penaltyMode === "sips"
-    ? `${penalty} slok${penalty === 1 ? "" : "ken"}`
-    : penaltyMode === "points"
-      ? `${penalty} strafpunt${penalty === 1 ? "" : "en"}`
-      : `${customPenalty}${penalty > 1 ? " (2×)" : ""}`;
-  const correctAnswer = q.options[q.correctIndex];
-  resultBox.textContent = `${isTimeout ? "⏱️ Tijd op!" : "❌ Fout!"} ${actorName}: ${consequence}. Het juiste antwoord was: ${correctAnswer}.`;
-  playTone("wrong");
-}
-
-function answer(choiceIdx) {
-  stopTimer();
-
-  const { a, q } = current;
-  const correct = choiceIdx === q.correctIndex;
-
-  const buttons = Array.from(optionsEl.querySelectorAll("button"));
-  buttons.forEach((b, idx) => {
-    b.disabled = true;
-    if (idx === q.correctIndex) b.classList.add("correct");
-    if (choiceIdx !== null && choiceIdx !== undefined && idx === choiceIdx && !correct) {
-      b.classList.add("wrong");
-    }
-  });
-
-  if (correct) {
-    const earned = POINTS_BY_DIFFICULTY[q.difficulty] ?? 1;
-
-    if (a.type === "player") {
-      stats[a.name].correct++;
-      stats[a.name].points += earned;
-      stats[a.name].wrongStreak = 0;
-    } else {
-      teamStats[a.label].correct++;
-      teamStats[a.label].points += earned;
-      teamStats[a.label].wrongStreak = 0;
-    }
-
-    resultBox.classList.remove("hidden");
-    resultBox.classList.add("good");
-    resultBox.classList.remove("bad");
-    resultBox.textContent = `✅ Correct! +${earned} punt${earned === 1 ? "" : "en"}.${q.explanation ? ` ${q.explanation}` : ""}`;
-    playTone("correct");
-
-    nextBtn.disabled = false;
-    return;
-  }
-
-  // fout pad
-  applyWrongForActor(a, q, false);
-  nextBtn.disabled = false;
-}
-
-nextBtn.onclick = () => {
-  // 1) Als we in chaos-confirm fase zitten → start nu pas de vraag
-  if (awaitingChaosConfirm) {
-    awaitingChaosConfirm = false;
-
-    helpBanner.classList.remove("chaos-banner");
-    helpBanner.classList.add("hidden");
-
-    turnLabel.classList.remove("hidden");
-
-    nextBtn.textContent = "Volgende →";
-    renderQuestionNoChaos();
-    return;
-  }
-
-  // 2) Normale flow: tel beurt, check end, turnIndex++, en dan:
-  if (current?.a) {
-    if (current.a.type === "player") {
-      askedCountPlayer[current.a.name] = (askedCountPlayer[current.a.name] ?? 0) + 1;
-    } else {
-      askedCountTeam[current.a.label] = (askedCountTeam[current.a.label] ?? 0) + 1;
-    }
-    answeredTotal++;
-    updateProgress();
-    saveGame();
-  }
-
-  if (isGameComplete()) {
-    if (!prepareTieBreaker()) {
-      stopTimer();
-      showEndScreen();
-      return;
-    }
-  }
-
-  turnIndex++;
-  saveGame();
-
-  // 👇 Eerst chaos aankondigen (zonder timer), anders direct vraag
-  const announced = announceChaosThenWait();
-  if (!announced) {
-    renderQuestionNoChaos();
-  }
+const allCategories = () => {
+  const rank = c => { const i = CATEGORY_ORDER.indexOf(c); return i < 0 ? 99 : i; };
+  return [...new Set(questions.map(q => q.category))].sort((a, b) => rank(a) - rank(b));
 };
 
-// ------- score -------
-function openScoreboard(returnTo) {
-  scoreReturnScreen = returnTo || gameScreen; // fallback
-  pauseTimer();
-
-  const ranking = mode === "team" ? teamStats : stats;
-  const rows = Object.entries(ranking).map(([name, s]) => ({ name, ...s }))
-    .sort((a, b) => b.points - a.points || b.correct - a.correct);
-
-  scoreTable.innerHTML = `
-    <div style="overflow:auto">
-      <table class="score-table">
-        <thead>
-          <tr>
-            <th>${mode === "team" ? "Team" : "Speler"}</th>
-            <th>Punten</th><th>Goed</th><th>Fout</th>
-            ${penaltyMode === "sips" ? "<th>Slokken</th>" : ""}
-          </tr>
-        </thead>
-        <tbody>
-          ${rows.map((r, index) => `
-            <tr>
-              <td><span class="rank">${index + 1}</span>${escapeHtml(r.name)}</td>
-              <td><strong>${r.points}</strong></td><td>${r.correct}</td><td>${r.wrong}</td>
-              ${penaltyMode === "sips" ? `<td>${r.sips}</td>` : ""}
-            </tr>
-          `).join("")}
-        </tbody>
-      </table>
-    </div>
-  `;
-
-  show(scoreScreen);
+function drawQuestion(levels, category) {
+  const cats = category ? [category] : game.settings.cats;
+  const fits = q => levels.includes(q.difficulty) && cats.includes(q.category);
+  let pool = questions.filter(q => fits(q) && !seen.has(q.id));
+  if (!pool.length) {
+    // alles van dit niveau is geweest: begin dit stapeltje opnieuw
+    questions.filter(fits).forEach(q => seen.delete(q.id));
+    pool = questions.filter(fits);
+  }
+  if (!pool.length) pool = questions.filter(q => cats.includes(q.category));
+  const available = [...new Set(pool.map(q => q.category))];
+  const fresh = available.filter(c => c !== game.lastCat);
+  const cat = pickOne(fresh.length ? fresh : available);
+  const q = pickOne(pool.filter(x => x.category === cat));
+  game.lastCat = cat;
+  seen.add(q.id);
+  store.set(SEEN_KEY, [...seen]);
+  const options = shuffle(q.options.map((text, i) => ({ text, ok: i === q.correctIndex })));
+  return { ...q, options };
 }
 
-scoreBtn.onclick = () => openScoreboard(gameScreen);
-
-function topBy(obj, key, dir = "max") {
-  const entries = Object.entries(obj);
-  if (!entries.length) return null;
-
-  let best = entries[0];
-  for (const e of entries) {
-    const v = e[1][key] ?? 0;
-    const bestV = best[1][key] ?? 0;
-    if (dir === "max" ? v > bestV : v < bestV) best = e;
-  }
-  return { name: best[0], ...best[1] };
+let seenPrompts = store.get(PROMPT_KEY, {});
+function drawPrompt(list) {
+  const all = PROMPTS[list];
+  let used = seenPrompts[list] || [];
+  if (used.length >= all.length) used = used.slice(-1);
+  const free = all.map((_, i) => i).filter(i => !used.includes(i));
+  const index = pickOne(free);
+  seenPrompts[list] = [...used, index];
+  store.set(PROMPT_KEY, seenPrompts);
+  return all[index];
 }
 
-function renderEndHighlights() {
-  if (!endHighlights) return;
+/* ========== spelers en opties ========== */
 
-  endHighlights.innerHTML = "";
-
-  const ranking = mode === "team" ? teamStats : stats;
-  const mostSips = topBy(ranking, "sips", "max");
-  const mostCorrect = topBy(ranking, "correct", "max");
-  const mostWrong = topBy(ranking, "wrong", "max");
-  const winner = topBy(ranking, "points", "max");
-  const winners = winner
-    ? Object.entries(ranking).filter(([, value]) => value.points === winner.points).map(([name]) => name)
-    : [];
-
-  const lines = [];
-  if (winners.length === 1) lines.push(`🏆 <b>${escapeHtml(winners[0])}</b> wint met <b>${winner.points} punten</b>`);
-  else if (winners.length > 1) lines.push(`🤝 Gedeelde winst voor <b>${winners.map(escapeHtml).join(" en ")}</b> met <b>${winner.points} punten</b>`);
-  if (penaltyMode === "sips" && mostSips) lines.push(`🍺 <b>${escapeHtml(mostSips.name)}</b> heeft de meeste slokken: <b>${mostSips.sips}</b>`);
-  if (mostCorrect) lines.push(`✅ <b>${escapeHtml(mostCorrect.name)}</b> had de meeste goed: <b>${mostCorrect.correct}</b>`);
-  if (mostWrong) lines.push(`❌ <b>${escapeHtml(mostWrong.name)}</b> had de meeste fout: <b>${mostWrong.wrong}</b>`);
-
-  lines.forEach(html => {
-    const div = document.createElement("div");
-    div.className = "help";
-    div.innerHTML = html;
-    endHighlights.appendChild(div);
-  });
+function isPartySeason() {
+  const d = new Date(now());
+  return (d.getMonth() === 11 && d.getDate() >= 26) || (d.getMonth() === 0 && d.getDate() <= 2);
 }
 
-function showEndScreen() {
-  renderEndHighlights();
-  clearSavedGame();
+const setup = Object.assign({ names: [], mode: "solo", teamCount: 2, teams: [], settings: {} }, store.get(SETUP_KEY, {}));
+setup.settings = Object.assign(
+  { duur: "20", tijd: "20", niveau: "kies", events: "soms", straf: "sips", opdracht: "", geluid: true, cats: null },
+  setup.settings
+);
+const saveSetup = () => store.set(SETUP_KEY, setup);
 
-  if (!endScreen) {
-    console.error('End screen ontbreekt: id="screen-end" niet gevonden in index.html');
-    show(homeScreen);
-    return;
-  }
-
-  show(endScreen);
-  launchConfetti(); // 🎉
+function defaultCategories() {
+  return allCategories().filter(c => !OFF_BY_DEFAULT.includes(c) && (!SEASONAL.includes(c) || isPartySeason()));
 }
 
-if (endScoreBtn) {
-  endScoreBtn.onclick = () => openScoreboard(endScreen);
+function addNames(text) {
+  let added = 0;
+  for (const raw of text.split(/[,;\n]+/)) {
+    const name = raw.trim().replace(/\s+/g, " ").slice(0, MAX_NAME);
+    if (!name) continue;
+    if (setup.names.some(n => n.toLowerCase() === name.toLowerCase())) { toast(`${name} staat er al bij.`); continue; }
+    if (setup.names.length >= MAX_PLAYERS) { toast(`Er passen maximaal ${MAX_PLAYERS} spelers in één spel.`); break; }
+    setup.names.push(name);
+    if (setup.teams.length) [...setup.teams].sort((a, b) => a.length - b.length)[0].push(name);
+    added++;
+  }
+  return added;
 }
 
-if (endBackBtn) {
-  endBackBtn.onclick = () => {
-    stopConfetti();
-    stopTimer();
-    show(homeScreen);
-  };
-};
-
-if (endRematchBtn) {
-  endRematchBtn.onclick = async () => {
-    stopConfetti();
-    stopTimer();
-
-    // nieuwe pot met dezelfde spelers/teams (setup blijft)
-    usedQuestionIds.clear();
-
-    if (!questions.length) await loadQuestions();
-    rebuildActiveQuestions();
-
-    initStats();
-    if (mode === "team") initTeamStats();
-
-    turnIndex = 0;
-    answeredTotal = 0;
-    totalQuestions = selectedGameLength;
-    tieBreakerQueue = [];
-    tieBreakerOffset = 0;
-
-    askedCountPlayer = {};
-    Object.keys(stats).forEach(name => askedCountPlayer[name] = 0);
-
-    askedCountTeam = {};
-    if (mode === "team") Object.keys(teamStats).forEach(label => askedCountTeam[label] = 0);
-
-    show(gameScreen);
-    updateProgress();
-    saveGame();
-    startNextTurnFlow();
-  };
-};
-
-backToGameBtn.onclick = () => {
-  const target = scoreReturnScreen || gameScreen;
-  scoreReturnScreen = null;
-
-  if (target === endScreen) {
-    show(endScreen);
-    // geen resumeTimer hier, want game is voorbij
-  } else {
-    show(gameScreen);
-    resumeTimer();
-  }
-};
-
-// ------- reset / end -------
-resetBtn.onclick = async () => {
-  const confirmed = await confirmAction({
-    title: "Nieuw spel starten?",
-    message: "Alle spelers, teams, scores en de huidige voortgang worden definitief gewist.",
-    confirmLabel: "Ja, nieuw spel"
-  });
-  if (!confirmed) return;
-
-  stopConfetti();
-  stopTimer();
-  players = [];
-  teams = [];
-  teamNames = {};
-  stats = {};
-  teamStats = {};
-  turnIndex = 0;
-  answeredTotal = 0;
-  totalQuestions = selectedGameLength;
-  tieBreakerQueue = [];
-  tieBreakerOffset = 0;
-  clearSavedGame();
-
-  playerNameInput.value = "";
-  renderPlayers();
-  startGameBtn.disabled = true;
-  addPlayerBtn.disabled = false;
-
-  show(modeScreen);
-};
-
-endGameBtn.onclick = async () => {
-  pauseTimer();
-  const confirmed = await confirmAction({
-    title: "Spel beëindigen?",
-    message: "De huidige ronde en scores worden niet bewaard. Je gaat terug naar het beginscherm.",
-    confirmLabel: "Ja, beëindigen"
-  });
-
-  if (!confirmed) {
-    resumeTimer();
-    return;
-  }
-
-  stopTimer();
-  clearSavedGame();
-  show(homeScreen);
-};
-
-// ------- setup: add players (PvP) -------
-addPlayerBtn.onclick = () => {
-  const name = playerNameInput.value.trim();
-  if (!name) return;
-
-  if (players.length >= MAX_PLAYERS_PVP) {
-    showToast(`Je kunt maximaal ${MAX_PLAYERS_PVP} spelers toevoegen.`);
-    return;
-  }
-
-  if (players.some(p => p.name.toLowerCase() === name.toLowerCase())) {
-    showToast("Deze naam is al toegevoegd.");
-    return;
-  }
-
-  players.push({ name });
-  playerNameInput.value = "";
-  renderPlayers();
-  playerNameInput.focus();
-};
-
-playerNameInput.addEventListener("keydown", (e) => {
-  if (e.key === "Enter") addPlayerBtn.click();
-});
-
-function startNextTurnFlow() {
-  // reset knoptekst standaard
-  if (nextBtn) nextBtn.textContent = "Volgende →";
-
-  const announced = announceChaosThenWait();
-  if (!announced) renderQuestionNoChaos();
+function makeTeams() {
+  const count = Math.max(2, Math.min(setup.teamCount, Math.floor(setup.names.length / 2) || 2));
+  setup.teamCount = count;
+  setup.teams = Array.from({ length: count }, () => []);
+  shuffle(setup.names).forEach((n, i) => setup.teams[i % count].push(n));
 }
 
-// ------- start Player/Team setup -------
-startGameBtn.onclick = async () => {
-  usedQuestionIds.clear();
-  chaosEnabled = !!enableChaos?.checked;
-  soundEnabled = !!enableSound?.checked;
-  customPenalty = customPenaltyInput?.value.trim() || "Voer de afgesproken opdracht uit";
+function plannedRounds(entities, target) { return target ? Math.max(2, Math.round(target / entities)) : 0; }
 
-  if (!questions.length) await loadQuestions();
-  rebuildActiveQuestions();
+function renderSetup() {
+  const s = setup.settings;
+  if (!s.cats) s.cats = defaultCategories();
+  s.cats = s.cats.filter(c => allCategories().includes(c));
 
-  initStats();
-  teams = [];
-  teamNames = {};
-  mode = "solo";
-  turnIndex = 0;
-  answeredTotal = 0;
-  totalQuestions = selectedGameLength;
-  tieBreakerQueue = [];
-  tieBreakerOffset = 0;
-  askedCountPlayer = {};
-  players.forEach(p => askedCountPlayer[p.name] = 0);
-  askedCountTeam = {};
-
-  show(gameScreen);
-  updateProgress();
-  saveGame();
-  startNextTurnFlow();
-};
-
-modeNextBtn.onclick = () => {
-  if (!selectedMode || timerSeconds === null) {
-    if (!selectedMode) {
-      // kleine shake op Kies een mode
-      const modeTitle = document.getElementById("modeTitle");
-
-      if (modeTitle) {
-        modeTitle.classList.remove("timer-shake");
-        void modeTitle.offsetWidth;
-        modeTitle.classList.add("timer-shake");
+  $("playerList").replaceChildren(...setup.names.map(name =>
+    h("li", {}, h("button", {
+      class: "chip removable", type: "button", "aria-label": `Verwijder ${name}`,
+      onclick: () => {
+        setup.names = setup.names.filter(n => n !== name);
+        setup.teams = setup.teams.map(t => t.filter(n => n !== name));
+        renderSetup();
       }
+    }, name, h("span", { "aria-hidden": "true" }, "×")))));
+
+  const n = setup.names.length;
+  const teamPossible = n >= 4;
+  if (setup.mode === "team" && !teamPossible) setup.teams = [];
+  $("playerHint").textContent =
+    n === 0 ? "Vul namen in. Meerdere tegelijk kan ook, met komma's ertussen."
+    : n === 1 ? "Nog minstens één speler."
+    : setup.mode === "team" && !teamPossible ? "Voor teams heb je minstens vier spelers nodig."
+    : setup.mode === "solo" && n > 9 ? `${n} spelers. Met zo'n grote groep speelt het vlotter in teams.`
+    : `${n} spelers`;
+
+  for (const b of $("modeSeg").children) b.setAttribute("aria-pressed", b.dataset.v === setup.mode);
+
+  const showTeams = setup.mode === "team" && teamPossible;
+  $("teamBlock").hidden = !showTeams;
+  if (showTeams) {
+    const max = Math.min(TEAM_NAMES.length, Math.floor(n / 2));
+    if (setup.teamCount > max) setup.teamCount = max;
+    if (setup.teams.length !== setup.teamCount || setup.teams.flat().length !== n) makeTeams();
+    $("teamCountSeg").hidden = max < 3;
+    $("teamCountSeg").replaceChildren(...Array.from({ length: max - 1 }, (_, i) => i + 2).map(c =>
+      h("button", { type: "button", "aria-pressed": String(c === setup.teamCount), "aria-label": `${c} teams`,
+        onclick: () => { setup.teamCount = c; makeTeams(); renderSetup(); } }, `${c}`)));
+    $("teamCards").replaceChildren(...setup.teams.map((team, i) =>
+      h("div", { class: `team-card t${i}` }, h("h3", {}, TEAM_NAMES[i]),
+        h("div", { class: "chips" }, team.map(name => h("button", {
+          class: "chip", type: "button", "aria-label": `Zet ${name} in ${TEAM_NAMES[(i + 1) % setup.teams.length]}`,
+          onclick: () => {
+            setup.teams[i] = team.filter(x => x !== name);
+            setup.teams[(i + 1) % setup.teams.length].push(name);
+            renderSetup();
+          }
+        }, name))))));
+  }
+
+  for (const seg of document.querySelectorAll("[data-setting]")) {
+    for (const b of seg.children) b.setAttribute("aria-pressed", b.dataset.v === String(s[seg.dataset.setting]));
+  }
+  $("customWrap").hidden = s.straf !== "custom";
+  if ($("customInput").value !== s.opdracht) $("customInput").value = s.opdracht;
+  $("soundToggle").checked = s.geluid;
+
+  const all = allCategories();
+  $("allCatsBtn").textContent = s.cats.length === all.length ? "Alles uit" : "Alles aan";
+  $("catList").replaceChildren(...all.map(c => h("button", {
+    class: "chip", type: "button", "aria-pressed": String(s.cats.includes(c)),
+    onclick: () => { s.cats = s.cats.includes(c) ? s.cats.filter(x => x !== c) : [...s.cats, c]; renderSetup(); }
+  }, `${CATEGORY_ICONS[c] || "❓"} ${c}`)));
+
+  const entities = showTeams ? setup.teams.length : Math.max(2, n);
+  const rounds = plannedRounds(entities, Number(s.duur));
+  const total = rounds * entities;
+  const minutes = Math.max(5, Math.round(total * .8 / 5) * 5);
+  $("lengthHint").textContent = rounds
+    ? `${rounds} rondes, ${total} vragen, ongeveer ${minutes} minuten. Iedereen krijgt evenveel beurten.`
+    : "Speel tot je stopt. De uitslag krijg je dan alsnog.";
+  $("optionSummary").textContent = [
+    rounds ? `± ${minutes} min` : "eindeloos",
+    s.tijd === "0" ? "geen klok" : `${s.tijd} sec`,
+    { sips: "slokken", points: "strafpunten", custom: "opdracht" }[s.straf],
+    `${s.cats.length} categorieën`
+  ].join(" · ");
+
+  const ready = showTeams ? setup.teams.every(t => t.length) : setup.mode === "solo" && n >= MIN_PLAYERS;
+  $("startBtn").disabled = !ready;
+  saveSetup();
+}
+
+/* ========== het spel ========== */
+
+let game = null;
+
+function newGame() {
+  const s = setup.settings;
+  if (!s.cats.length) { $("options").open = true; return toast("Kies minstens één categorie."); }
+  if (s.straf === "custom" && !s.opdracht.trim()) {
+    $("options").open = true; $("customInput").focus();
+    return toast("Bedenk eerst wat de klos moet doen.");
+  }
+  const isTeam = setup.mode === "team" && setup.teams.length > 1;
+  let id = 0;
+  const players = setup.names.map(name => ({ id: ++id, name }));
+  const pid = name => players.find(p => p.name === name).id;
+  const units = isTeam
+    ? setup.teams.map((t, i) => ({ name: TEAM_NAMES[i], members: t.map(pid) }))
+    : shuffle(players).map(p => ({ name: p.name, members: [p.id] }));
+  game = {
+    v: 3, nextId: 1000, isTeam, players,
+    units: units.map((u, i) => ({ id: i + 1, points: 0, correct: 0, wrong: 0, easyWrong: 0, dealt: 0, streak: 0, badStreak: 0, joker: true, ...u })),
+    got: Object.fromEntries(players.map(p => [p.id, 0])),
+    settings: { ...s, cats: [...s.cats] },
+    rounds: plannedRounds(units.length, Number(s.duur)),
+    round: 0, turn: 0, answered: 0, quiet: 0, sinceWater: 0, mod: null, rule: null, tie: null, used: [], lastEvent: "", lastCat: ""
+  };
+  startPlaying();
+}
+
+function startPlaying() {
+  show("game");
+  if (!history.state?.game) history.pushState({ game: true }, "");
+  keepAwake();
+  handover();
+}
+
+const player = id => game.players.find(p => p.id === id);
+const unitOf = id => game.units.find(u => u.members.includes(id));
+const currentUnit = () => game.tie ? game.units.find(u => u.id === game.tie.queue[game.tie.i]) : game.units[game.turn];
+const ranking = () => [...game.units].sort((a, b) => b.points - a.points || b.correct - a.correct);
+const others = unit => game.players.filter(p => !unit.members.includes(p.id));
+
+/* hoeveel, afgetopt; bij een eigen opdracht telt alleen dát je de klos bent */
+const amount = n => game.settings.straf === "custom" ? 1 : Math.min(MAX_SIPS, n);
+const unitText = n => ({
+  sips: `${n} ${n === 1 ? "slok" : "slokken"}`,
+  points: `${n} ${n === 1 ? "strafpunt" : "strafpunten"}`,
+  custom: "de opdracht"
+})[game.settings.straf];
+
+function penaltyText(names, n) {
+  const who = joinNames(names), many = names.length > 1;
+  if (game.settings.straf === "custom") return `${who} ${many ? "zijn" : "is"} de klos: ${game.settings.opdracht}`;
+  if (game.settings.straf === "points") return `${who} ${many ? "krijgen elk" : "krijgt"} ${unitText(n)}`;
+  return `${who} ${many ? "drinken elk" : "drinkt"} ${unitText(n)}`;
+}
+
+function punishPlayers(ids, n) {
+  for (const id of ids) {
+    game.got[id] += n;
+    if (game.settings.straf === "points") unitOf(id).points -= n;
+  }
+}
+function punishUnit(unit, n) {
+  if (game.settings.straf === "points") { unit.points -= n; unit.members.forEach(id => { game.got[id] += n; }); }
+  else punishPlayers(unit.members, n);
+}
+
+/* --- weergave --- */
+
+function stage(kind, ...nodes) {
+  timer.stop();
+  const el = $("stage");
+  el.dataset.kind = kind;
+  el.replaceChildren(...nodes.flat(Infinity).filter(Boolean));
+  renderedAt = performance.now();
+  scrollTo(0, 0);
+  const title = el.querySelector("h1, h2");
+  if (title) { title.tabIndex = -1; title.focus({ preventScroll: true }); }
+  updateTop();
+}
+
+function updateTop() {
+  const total = game.rounds * game.units.length;
+  $("progressText").textContent = game.tie ? "Beslissingsvraag"
+    : game.rounds ? `Ronde ${Math.min(game.round + 1, game.rounds)} van ${game.rounds}` : `Ronde ${game.round + 1}`;
+  $("progressFill").style.width = game.tie ? "100%" : game.rounds ? `${(game.round * game.units.length + game.turn) / total * 100}%` : "0%";
+  const chip = $("ruleChip");
+  chip.hidden = !game.rule;
+  if (game.rule) chip.textContent = `📜 ${game.rule.tekst} Betrapt? Tik hier.`;
+}
+
+const dock = (...children) => h("div", { class: "dock" }, children);
+const primary = (label, onclick, props = {}) => h("button", { class: "btn primary big", type: "button", onclick, ...props }, label);
+
+/* --- beurt: telefoon doorgeven en niveau kiezen --- */
+
+function handover() {
+  store.set(GAME_KEY, { ...game, savedAt: Date.now() });
+  const unit = currentUnit();
+  const reader = game.isTeam ? player(unit.members[game.round % unit.members.length]) : null;
+  const comeback = !game.tie && unit.badStreak >= 3;
+  const mod = game.mod;
+
+  const badges = [
+    mod?.dubbel && "✖️2 Telt dubbel", mod?.tijd && "⚡ 8 seconden", mod?.buddy && `🤝 Samen met ${player(mod.buddy)?.name}`,
+    mod?.publiek && "📣 Het publiek mag helpen", !game.tie && unit.streak === 2 && "🔥 Nog één goed voor een extra slok"
+  ].filter(Boolean);
+
+  const head = h("div", { class: "pass" },
+    h("p", { class: "pass-label" }, "Geef de telefoon aan"),
+    h("h1", { class: "pass-name" }, unit.name),
+    reader && h("p", { class: "pass-sub" }, `${reader.name} leest voor`),
+    badges.length > 0 && h("ul", { class: "badges" }, badges.map(b => h("li", {}, b))));
+
+  if (game.tie) {
+    return stage("pass", head, h("p", { class: "lead" }, "Gelijke stand. Eén vraag, wie het weet wint."),
+      dock(primary("Toon de vraag", () => askQuestion("Hard"))));
+  }
+  if (game.settings.niveau === "verras") {
+    const level = risingLevel();
+    return stage("pass", head, h("p", { class: "lead" }, comeback ? "Drie keer mis. Kies zelf je categorie." : `De volgende vraag is ${LEVELS[level].naam.toLowerCase()}.`),
+      dock(primary(comeback ? "Kies een categorie" : "Toon de vraag", () => comeback ? chooseCategory(level) : askQuestion(level))));
+  }
+  const f = mod?.dubbel ? 2 : 1;
+  stage("pass", head,
+    h("div", { class: "levels", role: "group", "aria-label": "Kies hoe moeilijk" },
+      h("p", { class: "lead" }, comeback ? "Drie keer mis, dus je mag straks je categorie kiezen. Hoeveel durf je?" : "Hoeveel durf je?"),
+      Object.entries(LEVELS).map(([key, l]) => h("button", {
+        class: `level ${key.toLowerCase()}`, type: "button", onclick: () => comeback ? chooseCategory(key) : askQuestion(key)
+      },
+        h("strong", {}, l.naam),
+        h("span", { class: "level-points" }, `+${l.punten * f}`),
+        h("small", {}, game.settings.straf === "custom" ? "goed: jij wijst iemand aan" : [`Goed: deel er ${amount(l.deel * f + (mod?.extra || 0))} uit`, h("br"), `Fout: pak er zelf ${amount(l.zelf * f)}`])))));
+}
+
+function risingLevel() {
+  const p = game.rounds ? game.round / game.rounds : Math.random();
+  return pickOne(p < .3 ? ["Easy", "Medium"] : p < .7 ? ["Medium", "Hard"] : ["Hard", "Hard", "Brutal"]);
+}
+
+function chooseCategory(level) {
+  stage("choose", h("h2", {}, "Kies je categorie"),
+    h("div", { class: "options two" }, game.settings.cats.map(c =>
+      h("button", { class: "option", type: "button", onclick: () => askQuestion(level, c) }, `${CATEGORY_ICONS[c] || ""} ${c}`))));
+}
+
+/* --- de vraag --- */
+
+function askQuestion(level, category) {
+  const unit = currentUnit();
+  const q = drawQuestion([level], category);
+  let answered = false;
+
+  const buttons = q.options.map((o, i) => h("button", { class: "option", type: "button", onclick: () => finish(i) },
+    h("span", { class: "mark", "aria-hidden": "true" }, "ABCDEF"[i]), h("span", {}, o.text)));
+  const joker = h("button", {
+    class: "btn small joker", type: "button",
+    onclick: () => {
+      if (answered) return;
+      unit.joker = false;
+      joker.remove();
+      shuffle(q.options.map((o, i) => i).filter(i => !q.options[i].ok)).slice(0, q.options.length - 2)
+        .forEach(i => { buttons[i].disabled = true; buttons[i].classList.add("gone"); });
     }
+  }, "🃏 Joker: 50/50");
 
-    if (timerSeconds === null) {
-      requireTimerSelection();
-    }
+  const seconds = game.mod?.tijd || Number(game.settings.tijd);
+  const finish = index => {
+    if (answered) return;
+    answered = true;
+    timer.stop();
+    resolve(unit, q, level, index);
+  };
 
-    return;
-  }
+  stage("question",
+    h("div", { class: "q-head" },
+      h("p", { class: "q-meta" }, h("strong", {}, unit.name), ` ${CATEGORY_ICONS[q.category] || ""} ${q.category}`, h("br"), LEVELS[level].naam),
+      seconds > 0 && clockEl()),
+    h("h2", { class: "q-text" }, q.question),
+    h("div", { class: "options" }, buttons),
+    unit.joker && !game.tie && q.options.length > 2 && h("div", { class: "center" }, joker));
+  // lange vragen krijgen wat leestijd extra
+  if (seconds) timer.start(seconds + Math.floor(q.question.length / 40), () => finish(-1));
+}
 
-  if (selectedCategories.size === 0) {
-    showToast("Kies minimaal één categorie.");
-    return;
-  }
+function resolve(unit, q, level, index) {
+  const l = LEVELS[level], mod = game.mod || {}, tie = !!game.tie;
+  const right = index >= 0 && q.options[index].ok;
+  const answer = q.options.find(o => o.ok).text;
+  const f = mod.dubbel ? 2 : 1;
+  const nodes = [];
+  let deal = 0;
 
-  if (penaltyMode === "custom" && !customPenaltyInput.value.trim()) {
-    customPenaltyInput.focus();
-    showToast("Vul eerst jullie eigen opdracht in.");
-    return;
-  }
-
-  mode = selectedMode;
-
-  if (mode === "solo") {
-    show(setupScreen);
+  if (right) {
+    const points = tie ? 1 : l.punten * f;
+    unit.points += points;
+    unit.correct++;
+    unit.streak++;
+    unit.badStreak = 0;
+    const onFire = !tie && unit.streak % 3 === 0;
+    if (!tie) deal = amount(l.deel * f + (mod.extra || 0) + (onFire ? 1 : 0));
+    sound.good();
+    nodes.push(h("h2", {}, pickOne(["Goed!", "Klopt!", "Raak!", "Netjes!"])),
+      h("p", { class: "gain" }, `+${points} ${points === 1 ? "punt" : "punten"}`),
+      onFire && h("p", { class: "note" }, "🔥 Drie op rij! Eén extra om uit te delen."));
   } else {
-    show(teamEntryScreen);
-    initTeamEntryUI(); // ✅ standaard 2 teams laden
+    const n = amount(tie ? 1 : l.zelf * f);
+    unit.wrong++;
+    unit.badStreak = unit.badStreak >= 3 ? 1 : unit.badStreak + 1;
+    unit.streak = 0;
+    if (level === "Easy") unit.easyWrong++;
+    const names = game.isTeam ? (game.settings.straf === "points" ? [unit.name] : unit.members.map(id => player(id).name)) : [unit.name];
+    punishUnit(unit, n);
+    const buddy = mod.buddy && player(mod.buddy);
+    if (buddy) { punishPlayers([buddy.id], n); names.push(buddy.name); }
+    sound.bad();
+    nodes.push(h("h2", {}, index < 0 ? "Tijd is op!" : level === "Easy" ? "En dat was een makkelijke…" : pickOne(["Fout!", "Helaas!", "Mis!", "Nee, joh!"])),
+      h("p", { class: "penalty" }, penaltyText(names, n)));
   }
-};
+  game.mod = null;
 
-// ------- MODE SCREEN -------
-[modePvpBtn, modeTvTBtn].forEach(btn => {
-  btn.onclick = () => {
-    selectedMode = btn.getAttribute("data-mode");
-    modeNextBtn.textContent = selectedMode === "solo"
-      ? "Spelers instellen →"
-      : "Teams instellen →";
+  const recap = h("div", { class: "recap" }, h("p", { class: "recap-q" }, q.question),
+    h("p", { class: "recap-a" }, h("span", { "aria-hidden": "true" }, "✓ "), answer),
+    !right && index >= 0 && h("p", { class: "recap-x" }, h("span", { "aria-hidden": "true" }, "✗ "), q.options[index].text),
+    q.explanation && h("p", { class: "recap-e" }, q.explanation));
 
-    document.querySelectorAll(".mode-btn")
-      .forEach(b => {
-        b.classList.remove("active");
-        b.setAttribute("aria-pressed", "false");
-      });
-
-    btn.classList.add("active");
-    btn.setAttribute("aria-pressed", "true");
-  };
-});
-
-backToModeBtn.onclick = () => show(modeScreen);
-
-if (backToModeBtnPvp) {
-  backToModeBtnPvp.onclick = () => show(modeScreen);
+  const targets = others(unit);
+  if (deal && targets.length) {
+    const box = dealer(deal, targets, unit);
+    stage("result good", nodes, recap, box.el, dock(box.button));
+  } else stage(right ? "result good" : "result bad", nodes, recap, dock(primary("Volgende", nextTurn)));
 }
 
-// ------- TEAM ENTRY UI (Team vs Team) -------
-let teamCardCount = 0;
-
-function initTeamEntryUI() {
-  teamEntryError.classList.add("hidden");
-  teamEntryError.textContent = "";
-  teamsWrap.innerHTML = "";
-  teamCardCount = 0;
-
-  for (let i = 0; i < DEFAULT_TEAMS; i++) addTeamCard();
-  refreshAddTeamBtn();
-
-  startTeamGameBtn.disabled = true;
-  validateTeamEntryLive();
-}
-
-function refreshAddTeamBtn() {
-  addTeamBtn.disabled = teamCardCount >= MAX_TEAMS;
-}
-
-function addTeamCard() {
-  if (teamCardCount >= MAX_TEAMS) return;
-
-  const i = teamCardCount;
-  teamCardCount++;
-
-  const card = document.createElement("div");
-  card.className = "card";
-  card.setAttribute("data-team-card", "1");
-  card.setAttribute("data-team-id", String(i));
-
-  card.innerHTML = `
-    <div class="row row-between" style="margin-bottom:10px;">
-      <div style="font-weight:700;">Team ${i + 1}</div>
-      ${i >= 2 ? `<button class="ghost" type="button" data-remove-team="${i}">Verwijder team</button>` : ``}
-    </div>
-
-    <label style="display:block; font-size:13px; opacity:.85; margin-bottom:4px;">Teamnaam</label>
-    <input class="input" id="teamName_${i}" value="" placeholder="Teamnaam..." autocomplete="off" />
-
-    <div style="height:12px;"></div>
-
-    <label style="display:block; font-size:13px; opacity:.85; margin-bottom:4px;">Spelers</label>
-    <div id="team_${i}_players" style="display:grid; gap:8px;"></div>
-
-    <div style="margin-top:8px;">
-      <button class="ghost" type="button" data-add-player="${i}">+ Speler</button>
-    </div>
-  `;
-
-  teamsWrap.appendChild(card);
-
-  const playersContainer = card.querySelector(`#team_${i}_players`);
-
-  // standaard 2 spelers
-  addPlayerField(i, playersContainer);
-  addPlayerField(i, playersContainer);
-
-  // teamnaam input -> placeholder + live validate
-  const teamNameEl = card.querySelector(`#teamName_${i}`);
-  teamNameEl.maxLength = 24;
-  teamNameEl.addEventListener("input", validateTeamEntryLive);
-
-  // UX: focus meteen op teamnaam (alleen bij nieuwe teams)
-  teamNameEl.focus();
-
-  // remove team
-  const removeBtn = card.querySelector(`[data-remove-team="${i}"]`);
-  if (removeBtn) {
-    removeBtn.onclick = () => {
-      card.remove();
-      refreshAddTeamBtn();
-      validateTeamEntryLive();
-    };
-  }
-
-  // add player button + disable bij 5
-  const addBtn = card.querySelector(`[data-add-player="${i}"]`);
-  addBtn.onclick = () => {
-    if (playersContainer.children.length >= 5) return;
-
-    addPlayerField(i, playersContainer);
-
-    if (playersContainer.children.length >= 5) addBtn.disabled = true;
-    validateTeamEntryLive();
-  };
-
-  // initial state
-  if (playersContainer.children.length >= 5) addBtn.disabled = true;
-
-  refreshAddTeamBtn();
-  validateTeamEntryLive();
-}
-
-function addPlayerField(teamIndex, container) {
-  const count = container.children.length + 1;
-
-  const row = document.createElement("div");
-  row.className = "row";
-  row.style.gap = "6px";
-
-  const input = document.createElement("input");
-  input.type = "text";
-  input.className = "input";
-  input.placeholder = `Speler ${count}`;
-  input.maxLength = 18;
-
-  // BELANGRIJK: expliciet attribute zetten (super betrouwbaar)
-  input.setAttribute("data-team-player", "1");
-  input.setAttribute("data-team-id", String(teamIndex));
-
-  // live validate bij typen
-  input.addEventListener("input", validateTeamEntryLive);
-
-  const removeBtn = document.createElement("button");
-  removeBtn.type = "button";
-  removeBtn.className = "ghost";
-  removeBtn.textContent = "✕";
-
-  removeBtn.onclick = () => {
-    if (container.children.length <= 2) return; // minimaal 2 spelers
-    row.remove();
-
-    // + Speler knop weer activeren
-    const addBtn = container.parentElement.querySelector(`[data-add-player="${teamIndex}"]`);
-    if (addBtn) addBtn.disabled = false;
-
-    validateTeamEntryLive();
-  };
-
-  row.appendChild(input);
-  row.appendChild(removeBtn);
-  container.appendChild(row);
-
-  validateTeamEntryLive();
-}
-
-addTeamBtn.onclick = () => addTeamCard();
-
-function validateTeamEntryLive() {
-  // guards (voorkomt stille crashes)
-  if (!teamsWrap || !startTeamGameBtn) return;
-
-  const teamCards = Array.from(teamsWrap.querySelectorAll("[data-team-card]"));
-  let valid = true;
-  const allNames = [];
-
-  // als er minder dan 2 teams zichtbaar zijn: niet starten
-  if (teamCards.length < 2) valid = false;
-
-  teamCards.forEach(card => {
-    // reset visuals
-    card.style.outline = "";
-    card.style.outlineOffset = "";
-
-    const idx = Number(card.getAttribute("data-team-id"));
-    const teamNameEl = document.getElementById(`teamName_${idx}`);
-    const teamName = (teamNameEl?.value || "").trim();
-
-    // inputs binnen dit team
-    const inputs = Array.from(card.querySelectorAll('input[data-team-player][data-team-id]'));
-
-    // reset input styling
-    if (teamNameEl) {
-      teamNameEl.style.outline = "";
-      teamNameEl.style.outlineOffset = "";
-    }
-    inputs.forEach(inp => {
-      inp.style.outline = "";
-      inp.style.outlineOffset = "";
-    });
-
-    const names = inputs.map(inp => inp.value.trim()).filter(Boolean);
-
-    // --- per veld markeren ---
-    let teamOk = true
-
-    if (!teamName || names.length < 2) {
-      teamOk = false;
-    }
-
-    // team kaart ook rood als team niet ok is (extra duidelijk)
-    // eerst altijd resetten
-    card.classList.remove("team-error");
-
-    // als team niet ok is → kaart rood maken
-    if (!teamOk) {
-      valid = false;
-      card.classList.add("team-error");
-    }
-
-    allNames.push(...names);
+/* uitdelen: tik op namen tot alles op is */
+function dealer(n, targets, unit, onDone = nextTurn) {
+  let picks = [];
+  const label = h("p", { class: "lead", "aria-live": "polite" });
+  const chips = targets.map(p => h("button", {
+    class: "chip big", type: "button",
+    onclick: () => { if (picks.length >= n) picks = []; picks.push(p.id); draw(); }
+  }));
+  const button = primary("Volgende", () => {
+    const totals = new Map();
+    picks.forEach(id => totals.set(id, (totals.get(id) || 0) + 1));
+    totals.forEach((c, id) => punishPlayers([id], c));
+    unit.dealt += n;
+    onDone();
   });
-
-  // duplicates check (case-insensitive)
-  const lower = allNames.map(n => n.toLowerCase());
-  const hasDuplicates = new Set(lower).size !== lower.length;
-  if (hasDuplicates) valid = false;
-
-  startTeamGameBtn.disabled = !valid;
-
-  if (hasDuplicates) {
-    teamEntryError?.classList.remove("hidden");
-    if (teamEntryError) teamEntryError.textContent = "Er zijn dubbele namen. Maak alle spelersnamen uniek.";
-  } else {
-    // geen spammy errors; rood highlight is genoeg
-    teamEntryError?.classList.add("hidden");
-    if (teamEntryError) teamEntryError.textContent = "";
-  }
-}
-
-function findDuplicate(arr) {
-  const seen = new Set();
-  for (const x of arr) {
-    const key = x.toLowerCase();
-    if (seen.has(key)) return x;
-    seen.add(key);
-  }
-  return null;
-}
-
-// ------- start Team vs Team game -------
-startTeamGameBtn.onclick = async () => {
-  teamEntryError.classList.add("hidden");
-  teamEntryError.textContent = "";
-
-  usedQuestionIds.clear();
-  chaosEnabled = !!enableChaos?.checked;
-  soundEnabled = !!enableSound?.checked;
-  customPenalty = customPenaltyInput?.value.trim() || "Voer de afgesproken opdracht uit";
-
-  if (!questions.length) await loadQuestions();
-  rebuildActiveQuestions();
-
-  const teamCards = Array.from(teamsWrap.querySelectorAll("[data-team-card]"));
-
-  const builtTeams = [];
-  const allPlayers = [];
-
-  for (const card of teamCards) {
-    const idx = Number(card.getAttribute("data-team-id"));
-
-    const teamNameEl = document.getElementById(`teamName_${idx}`);
-    const teamName = (teamNameEl?.value || "").trim();
-
-    const memberNames = [];
-    const playerInputs = card.querySelectorAll("input[data-team-player][data-team-id]");
-    playerInputs.forEach(input => {
-      const nm = input.value.trim();
-      if (nm) memberNames.push(nm);
+  const draw = () => {
+    const left = n - picks.length;
+    chips.forEach((c, i) => {
+      const count = picks.filter(id => id === targets[i].id).length;
+      c.replaceChildren(targets[i].name, count ? h("b", { class: "count" }, String(count)) : "");
+      c.setAttribute("aria-pressed", String(count > 0));
     });
-
-    if (memberNames.length === 0) continue;
-    if (!teamName) {
-      teamEntryError.classList.remove("hidden");
-      teamEntryError.textContent = "Alle teams moeten een naam hebben.";
-      return;
-    }
-    if (memberNames.length === 1) {
-      teamEntryError.classList.remove("hidden");
-      teamEntryError.textContent = `Team "${teamName}" heeft maar 1 speler. Maak er minimaal 2.`;
-      return;
-    }
-
-    builtTeams.push({ teamName, members: memberNames });
-    allPlayers.push(...memberNames);
-  }
-
-  if (builtTeams.length < 2) {
-    teamEntryError.classList.remove("hidden");
-    teamEntryError.textContent = "Je hebt minimaal 2 teams nodig.";
-    return;
-  }
-  if (builtTeams.length > MAX_TEAMS) {
-    teamEntryError.classList.remove("hidden");
-    teamEntryError.textContent = `Maximaal ${MAX_TEAMS} teams.`;
-    return;
-  }
-
-  const dupe = findDuplicate(allPlayers);
-  if (dupe) {
-    teamEntryError.classList.remove("hidden");
-    teamEntryError.textContent = `Naam dubbel gevonden: "${dupe}". Maak alle namen uniek.`;
-    return;
-  }
-
-  // Set game state
-  players = allPlayers.map(n => ({ name: n }));
-  initStats();
-
-  teams = builtTeams.map(t => t.members); // [[names...], ...]
-  teamNames = {};
-  builtTeams.forEach((t, i) => (teamNames[i] = t.teamName));
-
-  mode = "team";
-  initTeamStats();
-
-  turnIndex = 0;
-  answeredTotal = 0;
-  totalQuestions = selectedGameLength;
-  tieBreakerQueue = [];
-  tieBreakerOffset = 0;
-
-  askedCountTeam = {};
-  Object.keys(teamStats).forEach(label => askedCountTeam[label] = 0); // teamStats bestaat na initTeamStats()
-  askedCountPlayer = {}; // mag leeg, of ook initialiseren als je wilt
-  show(gameScreen);
-  updateProgress();
-  saveGame();
-  startNextTurnFlow();
-};
-
-if (timerPills) {
-  timerPills.addEventListener("click", (e) => {
-    const btn = e.target.closest("button[data-timer]");
-    if (!btn) return;
-
-    const raw = btn.getAttribute("data-timer");
-    const sec = Number(raw);
-    setTimerSeconds(Number.isNaN(sec) ? 10 : sec);
-
-    Array.from(timerPills.querySelectorAll("button[data-timer]"))
-      .forEach(b => {
-        b.classList.remove("active");
-        b.setAttribute("aria-pressed", "false");
-      });
-    btn.classList.add("active");
-    btn.setAttribute("aria-pressed", "true");
-  });
+    label.textContent = game.settings.straf === "custom"
+      ? (left ? `Wie is de klos? ${game.settings.opdracht}` : "Sterkte ermee.")
+      : left ? `Deel ${picks.length ? "nog " : ""}${unitText(left)} uit` : "Uitgedeeld. Proost!";
+    button.disabled = left > 0;
+  };
+  if (targets.length === 1) picks = Array(n).fill(targets[0].id);
+  draw();
+  return {
+    button,
+    el: h("div", { class: "deal" }, label, h("div", { class: "chips" }, chips),
+      targets.length > 1 && h("button", { class: "link", type: "button", onclick: () => { picks = Array.from({ length: n }, () => pickOne(targets).id); draw(); } }, "🎲 Laat het lot beslissen"))
+  };
 }
 
-function isGameComplete() {
-  return answeredTotal >= totalQuestions;
+/* --- beurtverloop --- */
+
+function nextTurn() {
+  game.answered++;
+  game.quiet++;
+  game.sinceWater++;
+  if (game.rule && --game.rule.over <= 0) { game.rule = null; toast("De huisregel is vervallen."); }
+
+  if (game.tie) {
+    if (++game.tie.i >= game.tie.queue.length) return settle();
+    return handover();
+  }
+  if (++game.turn >= game.units.length) {
+    game.turn = 0;
+    game.round++;
+    if (game.rounds && game.round >= game.rounds) return settle();
+  }
+  const event = chooseEvent();
+  if (event) showEvent(event); else handover();
 }
 
-function prepareTieBreaker() {
-  const ranking = mode === "team" ? teamStats : stats;
-  const entries = Object.entries(ranking);
-  const best = Math.max(...entries.map(([, value]) => value.points));
-  const leaders = entries.filter(([, value]) => value.points === best).map(([name]) => name);
-  if (leaders.length < 2) {
-    tieBreakerQueue = [];
-    return false;
+/* einde: bij gelijke stand maximaal drie beslissingsrondes */
+function settle() {
+  const pool = game.tie ? game.units.filter(u => game.tie.queue.includes(u.id)) : game.units;
+  const best = Math.max(...pool.map(u => u.points));
+  const leaders = pool.filter(u => u.points === best);
+  const n = game.tie?.n || 0;
+  if (leaders.length > 1 && n < 3) {
+    game.tie = { queue: leaders.map(u => u.id), i: 0, n: n + 1 };
+    return handover();
   }
-  tieBreakerQueue = leaders;
-  tieBreakerOffset = answeredTotal;
-  totalQuestions += leaders.length;
-  updateProgress();
-  showToast(`Gelijke stand! ${leaders.length} beslissingsvragen.`);
+  finishGame();
+}
+
+function finishGame() {
+  timer.stop();
+  store.del(GAME_KEY);
+  letSleep();
+  const rank = ranking(), top = rank[0], shared = rank.filter(u => u.points === top.points);
+  $("endContent").replaceChildren(
+    h("p", { class: "pass-label" }, shared.length > 1 ? "Gedeelde winst voor" : "De winnaar is"),
+    h("h1", { class: "pass-name", tabIndex: -1 }, joinNames(shared.map(u => u.name))),
+    scoreTable(), awards());
+  show("end");
+  $("endContent").querySelector("h1").focus({ preventScroll: true });
+  launchConfetti();
+  sound.party();
+}
+
+function scoreTable() {
+  const s = game.settings.straf, gotOf = u => u.members.reduce((t, id) => t + game.got[id], 0);
+  return h("table", { class: "scores" },
+    h("thead", {}, h("tr", {}, h("th", { scope: "col" }, game.isTeam ? "Team" : "Speler"), h("th", { scope: "col" }, "Punten"), h("th", { scope: "col" }, "Goed"),
+      h("th", { scope: "col" }, s === "sips" ? "Slokken" : s === "points" ? "Straf" : "De klos"))),
+    h("tbody", {}, ranking().map((u, i) => h("tr", {}, h("th", { scope: "row" }, h("i", {}, `${i + 1}`), u.name),
+      h("td", { class: "strong" }, `${u.points}`), h("td", {}, `${u.correct}`), h("td", {}, `${gotOf(u)}`)))));
+}
+
+function awards() {
+  const best = (list, value) => {
+    const max = Math.max(...list.map(value));
+    return max > 0 ? { max, names: joinNames(list.filter(x => value(x) === max).slice(0, 3).map(x => x.name)) } : null;
+  };
+  const tried = game.units.filter(u => u.correct + u.wrong >= 2);
+  const rows = [
+    ["🎯", "Scherpschutter", tried.length ? best(tried, u => Math.round(u.correct / (u.correct + u.wrong) * 100)) : null, n => `${n}% goed`],
+    ["😇", "Gulste gever", best(game.units, u => u.dealt), n => ({ sips: `deelde ${n} ${n === 1 ? "slok" : "slokken"} uit`, points: `deelde ${n} strafpunten uit`, custom: `wees ${n} keer iemand aan` })[game.settings.straf]],
+    ["🧽", "Grootste spons", best(game.players, p => game.got[p.id]), n => ({ sips: `${n} ${n === 1 ? "slok" : "slokken"}`, points: `${n} strafpunten`, custom: `${n} keer de klos` })[game.settings.straf]],
+    ["🙃", "Koning blunder", best(game.units, u => u.easyWrong), n => `miste ${n} makkelijke ${n === 1 ? "vraag" : "vragen"}`]
+  ].filter(r => r[2]);
+  return h("ul", { class: "awards" }, rows.map(([icon, title, b, text]) =>
+    h("li", {}, h("span", { "aria-hidden": "true" }, icon), h("div", {}, h("strong", {}, title), h("p", {}, `${b.names}, ${text(b.max)}`)))));
+}
+
+/* ========== groepsmomenten ========== */
+
+function chooseEvent() {
+  const freq = game.settings.events;
+  if (freq === "uit") return null;
+  if (game.settings.straf === "sips" && game.sinceWater >= WATER_EVERY) { game.sinceWater = 0; game.quiet = 0; return WATER; }
+  const [wait, step] = freq === "vaak" ? [1, .45] : [2, .3];
+  if (Math.random() > (game.quiet - wait) * step) return null;
+  const spread = new Set(game.units.map(u => u.points)).size > 1;
+  const pool = EVENTS.filter(e => e.id !== game.lastEvent && !(e.eenmalig && game.used.includes(e.id)) &&
+    !(e.soort === "regel" && game.rule) && !(e.wie && !spread) && !(e.id === "buddy" && game.players.length < 3));
+  // wat al vaker langskwam krijgt steeds minder kans
+  const weight = e => e.gewicht / (1 + game.used.filter(id => id === e.id).length * 1.5);
+  let r = Math.random() * pool.reduce((t, e) => t + weight(e), 0);
+  const event = pool.find(e => (r -= weight(e)) <= 0) || pool[0];
+  game.quiet = 0;
+  game.lastEvent = event.id;
+  game.used.push(event.id);
+  return event;
+}
+
+function showEvent(e, revealed) {
+  const prompt = revealed ? revealed.prompt : e.lijst ? drawPrompt(e.lijst) : "";
+  const n = amount(e.n || 1);
+  const rank = ranking();
+  let a, b;
+  if (e.soort === "mod") { a = { name: currentUnit().name }; b = pickOne(others(currentUnit())); }
+  else if (revealed) a = revealed.a;
+  else if (e.wie) a = e.wie === "eerste" ? rank[0] : rank.at(-1);
+  else { a = pickOne(game.players); b = pickOne(others(unitOf(a.id))); }
+  const fill = t => t.replaceAll("{a}", a?.name ?? "").replaceAll("{b}", b?.name ?? "").replaceAll("{x}", typeof prompt === "string" ? prompt : "");
+
+  const cost = e.n && ["kies", "tweestrijd", "schat"].includes(e.soort) ? `De klos: ${unitText(n)}.` : "";
+  const head = [
+    h("div", { class: "ev-icon", "aria-hidden": "true" }, e.icoon),
+    h("h2", {}, e.titel),
+    h("p", { class: "ev-text" }, fill(e.tekst)),
+  ];
+  const skip = h("button", { class: "link", type: "button", onclick: handover }, "Overslaan");
+  const punish = (ids, amt = n) => { punishPlayers(ids, amt); handover(); };
+  const picker = (people, multi, none) => {
+    const chosen = new Set();
+    const ok = primary("Kies iemand", () => punish([...chosen]), { disabled: true });
+    const chips = people.map(p => h("button", {
+      class: "chip big", type: "button", "aria-pressed": "false",
+      onclick: () => {
+        if (chosen.has(p.id)) chosen.delete(p.id);
+        else { if (!multi) chosen.clear(); chosen.add(p.id); }
+        chips.forEach((c, i) => c.setAttribute("aria-pressed", String(chosen.has(people[i].id))));
+        ok.disabled = !chosen.size;
+        ok.textContent = chosen.size ? (game.settings.straf === "custom" ? "Voer de opdracht uit" : `${chosen.size > 1 ? "Elk " : ""}${unitText(n)}`) : "Kies iemand";
+      }
+    }, p.name));
+    return [h("div", { class: "chips" }, chips), dock(ok, none ? h("button", { class: "btn", type: "button", onclick: handover }, none) : skip)];
+  };
+  if (!revealed) sound.event();
+
+  switch (e.soort) {
+    case "mod": {
+      game.mod = { ...e.mod, ...(e.mod.buddy ? { buddy: b.id } : {}) };
+      return stage("event", head, dock(primary("Kom maar op", handover)));
+    }
+    case "alle":
+      return stage("event", head, dock(primary(e.knop || (game.settings.straf === "custom" ? "Gedaan" : "Proost!"), () => punish(e.n && game.settings.straf === "sips" ? game.players.map(p => p.id) : [], 1)), e.n ? skip : null));
+    case "kies":
+      return stage("event", head, h("p", { class: "hint" }, [e.hint, cost].filter(Boolean).join(". ").replace("..", ".")), picker(game.players, e.meer, e.geen));
+    case "tweestrijd":
+      return stage("event", head, h("p", { class: "hint" }, `Tik de verliezer aan. ${cost}`), picker([a, b], false));
+    case "proef":
+      if (e.geheim && !revealed) return stage("event", head.slice(0, 2), h("p", { class: "ev-text" }, `Geef de telefoon aan ${a.name}. De rest kijkt even weg.`),
+        dock(primary(`Ik ben ${a.name}, laat zien`, () => showEvent(e, { a, prompt })), skip));
+      return stage("event", head, dock(
+        primary(e.goed, handover),
+        h("button", { class: "btn", type: "button", onclick: () => punish([a.id]) }, `${e.fout}: ${unitText(n)}`)));
+    case "schat":
+      return stage("event", head, h("p", { class: "q-text" }, prompt.v), h("p", { class: "hint" }, cost), dock(primary("Iedereen gegokt? Onthul", () =>
+        stage("event", h("h2", {}, "Het antwoord"), h("p", { class: "reveal" }, prompt.a), h("p", { class: "hint" }, `${prompt.v} Wie zat er het verst naast?`), picker(game.players, true))), skip));
+    case "regel":
+      return stage("event", head, h("p", { class: "hint" }, "Geldt de komende rondes. Overtreders tik je bovenin het scherm aan."),
+        dock(primary("Afgesproken", () => { game.rule = { tekst: prompt, over: Math.max(6, Math.min(14, game.units.length * 2)) }; handover(); }), skip));
+    case "uitdeel": {
+      const box = dealer(n, others(a), a, handover);
+      return stage("event", head, box.el, dock(box.button));
+    }
+    case "auto":
+      return stage("event", head, h("p", { class: "penalty" }, penaltyText([a.name], n)), dock(primary("Zo hoort het", () => { punishUnit(a, n); handover(); })));
+    case "duel":
+      return stage("event", head, h("p", { class: "hint" }, `De verliezer pakt ${unitText(amount(2))}. Te vroeg slaan en het fout hebben is ook verliezen.`),
+        dock(primary("Start het duel", () => duel(a, b)), skip));
+  }
+}
+
+function duel(a, b) {
+  const q = drawQuestion(["Easy", "Medium"]);
+  const n = amount(2);
+  let done = false;
+  const end = (title, losers, amt, winner) => {
+    done = true;
+    timer.stop();
+    if (winner) { unitOf(winner.id).points += 1; sound.good(); } else sound.bad();
+    punishPlayers(losers.map(p => p.id), amt);
+    stage("event", h("h2", {}, title), winner && h("p", { class: "gain" }, "+1 punt"),
+      h("p", { class: "penalty" }, penaltyText(losers.map(p => p.name), amt)),
+      h("div", { class: "recap" }, h("p", { class: "recap-q" }, q.question), h("p", { class: "recap-a" }, `✓ ${q.options.find(o => o.ok).text}`), q.explanation && h("p", { class: "recap-e" }, q.explanation)),
+      dock(primary("Verder", handover)));
+  };
+  const hit = (who, other) => {
+    if (done) return;
+    sound.buzzer();
+    stage("question", h("div", { class: "q-head" }, h("p", { class: "q-meta" }, h("strong", {}, who.name), " was het snelst"), clockEl()),
+      h("h2", { class: "q-text" }, q.question),
+      h("div", { class: "options" }, q.options.map((o, i) => h("button", { class: "option", type: "button",
+        onclick: () => o.ok ? end(`${who.name} wint!`, [other], n, who) : end("Fout!", [who], n) },
+        h("span", { class: "mark", "aria-hidden": "true" }, "ABCDEF"[i]), h("span", {}, o.text)))));
+    timer.start(8, () => end("Te laat!", [who], n));
+  };
+  stage("duel", h("div", { class: "q-head" }, h("p", { class: "q-meta" }, h("strong", {}, "Duel"), " Weet je het? Sla toe."), clockEl()),
+    h("h2", { class: "q-text" }, q.question),
+    h("div", { class: "buzzers" },
+      h("button", { class: "buzzer one", type: "button", onclick: () => hit(a, b) }, a.name),
+      h("button", { class: "buzzer two", type: "button", onclick: () => hit(b, a) }, b.name)));
+  timer.start(25, () => end("Niemand?", [a, b], amount(1)));
+}
+
+/* ========== menu tijdens het spel ========== */
+
+function openMenu() {
+  openSheet("Menu",
+    h("div", { class: "stack" },
+      h("button", { class: "btn", type: "button", onclick: () => openSheet("Tussenstand", scoreTable()) }, "Tussenstand"),
+      h("button", { class: "btn", type: "button", onclick: managePlayers }, "Speler erbij of eraf"),
+      h("button", { class: "btn", type: "button", onclick: showRules }, "Spelregels"),
+      h("button", { class: "btn", type: "button", onclick: () => { setup.settings.geluid = !setup.settings.geluid; saveSetup(); openMenu(); } },
+        `Geluid en trillen: ${setup.settings.geluid ? "aan" : "uit"}`),
+      h("button", { class: "btn danger", type: "button", onclick: confirmStop }, "Stop en toon de uitslag")));
+}
+const showRules = () => openSheet("Zo werkt het", $("rulesTemplate").content.cloneNode(true));
+
+function confirmStop() {
+  openSheet("Nu stoppen?", h("p", {}, "Het spel is dan afgelopen en je ziet meteen de uitslag."),
+    h("div", { class: "stack" },
+      h("button", { class: "btn danger big", type: "button", onclick: () => { closeSheet(); game.answered ? finishGame() : leaveGame(); } }, "Ja, stoppen"),
+      h("button", { class: "btn", type: "button", onclick: closeSheet }, "Nee, doorspelen")));
+}
+function leaveGame() { timer.stop(); store.del(GAME_KEY); letSleep(); goHome(); }
+
+function managePlayers() {
+  const input = h("input", { type: "text", maxLength: MAX_NAME, placeholder: "Naam", "aria-label": "Naam van de nieuwe speler", autocomplete: "off" });
+  const form = h("form", { class: "add-row" }, input, h("button", { class: "btn", type: "submit" }, "Voeg toe"));
+  form.addEventListener("submit", ev => { ev.preventDefault(); if (joinGame(input.value)) managePlayers(); });
+  const min = game.isTeam ? 1 : 0;
+  openSheet("Speler erbij of eraf", form,
+    h("p", { class: "hint" }, game.isTeam ? "Nieuwe spelers komen in het kleinste team." : "Wie later instapt, begint met de punten van de nummer laatst."),
+    h("ul", { class: "chips" }, game.players.map(p => h("li", {}, h("button", {
+      class: "chip removable", type: "button", "aria-label": `Verwijder ${p.name}`,
+      onclick: () => {
+        if (game.players.length <= MIN_PLAYERS || (min && unitOf(p.id).members.length <= 1)) return toast("Dan blijven er te weinig spelers over.");
+        quitGame(p.id);
+        managePlayers();
+      }
+    }, p.name, h("span", { "aria-hidden": "true" }, "×"))))));
+}
+
+function joinGame(raw) {
+  const name = raw.trim().replace(/\s+/g, " ").slice(0, MAX_NAME);
+  if (!name) return false;
+  if (game.players.some(p => p.name.toLowerCase() === name.toLowerCase())) { toast(`${name} doet al mee.`); return false; }
+  if (game.players.length >= MAX_PLAYERS) { toast(`Er passen maximaal ${MAX_PLAYERS} spelers in één spel.`); return false; }
+  const id = game.nextId++;
+  game.players.push({ id, name });
+  game.got[id] = 0;
+  if (game.isTeam) [...game.units].sort((a, b) => a.members.length - b.members.length)[0].members.push(id);
+  else game.units.push({ id: game.nextId++, name, members: [id], points: Math.min(...game.units.map(u => u.points)), correct: 0, wrong: 0, easyWrong: 0, dealt: 0, streak: 0, badStreak: 0, joker: true });
+  if (!setup.names.some(n => n.toLowerCase() === name.toLowerCase())) { setup.names.push(name); if (setup.teams.length) setup.teams = []; }
+  saveSetup();
+  rosterChanged = true;
+  toast(`${name} doet mee.`);
   return true;
 }
 
-function activatePillGroup(container, activeButton) {
-  container.querySelectorAll("button").forEach(button => {
-    const active = button === activeButton;
-    button.classList.toggle("active", active);
-    button.setAttribute("aria-pressed", String(active));
-  });
-}
-
-lengthPills?.addEventListener("click", event => {
-  const button = event.target.closest("button[data-length]");
-  if (!button) return;
-  selectedGameLength = Number(button.dataset.length) || 20;
-  totalQuestions = selectedGameLength;
-  activatePillGroup(lengthPills, button);
-});
-
-penaltyPills?.addEventListener("click", event => {
-  const button = event.target.closest("button[data-penalty]");
-  if (!button) return;
-  penaltyMode = button.dataset.penalty;
-  activatePillGroup(penaltyPills, button);
-  customPenaltyWrap.classList.toggle("hidden", penaltyMode !== "custom");
-  if (penaltyMode === "custom") customPenaltyInput.focus();
-});
-
-function openRules(returnScreen = homeScreen) {
-  rulesReturnScreen = returnScreen;
-  if (returnScreen === gameScreen) pauseTimer();
-  show(rulesScreen);
-}
-
-homeStartBtn?.addEventListener("click", async () => {
-  if (getSavedGame()) {
-    const confirmed = await confirmAction({
-      title: "Nieuw spel starten?",
-      message: "Je opgeslagen spel wordt vervangen zodra het nieuwe spel begint.",
-      confirmLabel: "Nieuw spel"
-    });
-    if (!confirmed) return;
-    clearSavedGame();
+function quitGame(id) {
+  const p = player(id), unit = unitOf(id);
+  game.players = game.players.filter(x => x.id !== id);
+  delete game.got[id];
+  if (game.isTeam) unit.members = unit.members.filter(x => x !== id);
+  else {
+    const index = game.units.indexOf(unit);
+    game.units.splice(index, 1);
+    if (index < game.turn) game.turn--;
+    if (game.turn >= game.units.length) { game.turn = 0; game.round++; }
+    if (game.tie) game.tie.queue = game.tie.queue.filter(x => x !== unit.id);
   }
-  show(modeScreen);
-});
-resumeGameBtn?.addEventListener("click", restoreGame);
-homeRulesBtn?.addEventListener("click", () => openRules(homeScreen));
-footerRulesBtn?.addEventListener("click", () => openRules(currentScreen || homeScreen));
-rulesBackBtn?.addEventListener("click", () => {
-  const target = rulesReturnScreen || homeScreen;
-  show(target);
-  if (target === gameScreen) resumeTimer();
-});
-privacyBtn?.addEventListener("click", () => privacyDialog?.showModal());
+  if (game.mod?.buddy === id) game.mod = null;
+  setup.names = setup.names.filter(n => n !== p.name);
+  setup.teams = [];
+  saveSetup();
+  rosterChanged = true;
+}
+let rosterChanged = false;
 
-shareResultBtn?.addEventListener("click", async () => {
-  const ranking = mode === "team" ? teamStats : stats;
-  const winner = topBy(ranking, "points", "max");
-  const text = winner
-    ? `${winner.name} won SipArena met ${winner.points} punten! Speel mee op https://siparena.io/`
-    : "Speel SipArena op https://siparena.io/";
-  try {
-    if (navigator.share) await navigator.share({ title: "SipArena", text, url: "https://siparena.io/" });
-    else {
-      await navigator.clipboard.writeText(text);
-      showToast("Resultaat gekopieerd");
+/* ========== naar het nieuwe jaar ========== */
+
+const newYear = { done: false, hiddenUntil: 0, wasBefore: false };
+function newYearInfo() {
+  const d = new Date(now());
+  const target = new Date(d.getFullYear() + 1, 0, 1).getTime();
+  const left = target - d.getTime();
+  return { year: d.getFullYear() + 1, left, active: left <= 12 * 3600e3 };
+}
+function newYearTick() {
+  const { year, left, active } = newYearInfo();
+  const s = Math.ceil(left / 1000);
+  const text = active ? `🎆 ${year} over ${s >= 3600 ? `${Math.floor(s / 3600)}:${String(Math.floor(s % 3600 / 60)).padStart(2, "0")}` : Math.floor(s / 60)}:${String(s % 60).padStart(2, "0")}` : "";
+  for (const id of ["countdownChip", "gameClock"]) { $(id).hidden = !active; $(id).textContent = text; }
+
+  const dialog = $("newYear");
+  if (active) {
+    newYear.wasBefore = true;
+    if (left <= 60e3 && left > 0 && !(newYear.hiddenUntil > left)) {
+      if (!dialog.open) { timer.pause(); dialog.showModal(); $("nyBtn").textContent = "Nog even doorspelen"; }
+      $("nyKicker").textContent = `Pak je glas. ${year} begint over`;
+      if ($("nyText").textContent !== String(s)) { $("nyText").textContent = s; if (s <= 10) sound.tick(); }
+      $("nySub").textContent = "";
+      dialog.classList.toggle("final", s <= 10);
     }
-  } catch (error) {
-    if (error.name !== "AbortError") showToast("Delen is niet gelukt.");
+  } else if (newYear.wasBefore && !newYear.done) {
+    newYear.done = true;
+    if (!dialog.open) { timer.pause(); dialog.showModal(); }
+    dialog.classList.remove("final");
+    dialog.classList.add("party");
+    $("nyKicker").textContent = "Gelukkig nieuwjaar!";
+    $("nyText").textContent = new Date(now()).getFullYear();
+    $("nySub").textContent = "Leg de telefoon neer. Eerst iedereen een zoen, een hand of een knuffel.";
+    $("nyBtn").textContent = currentScreen === "game" ? "Verder spelen" : "Sluiten";
+    launchConfetti(9000, 220);
+    sound.party();
   }
+}
+$("nyBtn").addEventListener("click", () => {
+  const { left, active } = newYearInfo();
+  if (active) newYear.hiddenUntil = left > 11e3 ? 60e3 : 0;
+  $("newYear").close();
+});
+$("newYear").addEventListener("close", () => {
+  document.body.prepend($("confetti"));
+  // de laatste tien seconden komt het aftellen sowieso terug
+  const { left, active } = newYearInfo();
+  if (active && left > 11e3) { newYear.hiddenUntil = 60e3; setTimeout(() => { newYear.hiddenUntil = 0; }, left - 10e3); }
+  timer.resume();
 });
 
-// initial
+/* ========== knoppen buiten het spel ========== */
+
+function goHome() {
+  game = null;
+  $("resumeBtn").hidden = !savedGame();
+  $("homeStartBtn").classList.toggle("primary", $("resumeBtn").hidden);
+  show("home");
+}
+function savedGame() {
+  const g = store.get(GAME_KEY, null);
+  return g?.v === 3 && g.players?.length >= 2 && g.units?.length >= 2 ? g : null;
+}
+function openSetup() { show("setup"); renderSetup(); if (!setup.names.length) $("playerInput").focus(); }
+
+$("homeStartBtn").addEventListener("click", openSetup);
+$("homeRulesBtn").addEventListener("click", showRules);
+$("resumeBtn").addEventListener("click", () => { game = savedGame(); if (game) startPlaying(); else goHome(); });
+$("setupBackBtn").addEventListener("click", goHome);
+$("startBtn").addEventListener("click", newGame);
+$("menuBtn").addEventListener("click", openMenu);
+$("rematchBtn").addEventListener("click", newGame);
+$("endSetupBtn").addEventListener("click", openSetup);
+$("privacyBtn").addEventListener("click", () => openSheet("Privacy",
+  h("p", {}, "SipArena gebruikt geen advertenties of trackers en verstuurt geen namen of scores. Spelers, opties en een lopend spel worden alleen in jouw eigen browser bewaard.")));
+
+$("playerForm").addEventListener("submit", ev => {
+  ev.preventDefault();
+  if (addNames($("playerInput").value)) $("playerInput").value = "";
+  $("playerInput").focus();
+  renderSetup();
+});
+$("modeSeg").addEventListener("click", ev => { const v = ev.target.dataset.v; if (v) { setup.mode = v; renderSetup(); } });
+$("shuffleTeamsBtn").addEventListener("click", () => { makeTeams(); renderSetup(); });
+$("options").addEventListener("click", ev => {
+  const seg = ev.target.closest("[data-setting]");
+  if (!seg || !ev.target.dataset.v) return;
+  setup.settings[seg.dataset.setting] = ev.target.dataset.v;
+  renderSetup();
+  if (ev.target.dataset.v === "custom") $("customInput").focus();
+});
+$("customInput").addEventListener("input", ev => { setup.settings.opdracht = ev.target.value; saveSetup(); });
+$("soundToggle").addEventListener("change", ev => { setup.settings.geluid = ev.target.checked; saveSetup(); if (ev.target.checked) sound.good(); });
+$("allCatsBtn").addEventListener("click", () => {
+  const all = allCategories();
+  setup.settings.cats = setup.settings.cats.length === all.length ? [] : all;
+  renderSetup();
+});
+
+$("shareBtn").addEventListener("click", async () => {
+  const medals = ["🥇", "🥈", "🥉"];
+  const text = `SipArena, de uitslag:\n${ranking().slice(0, 3).map((u, i) => `${medals[i]} ${u.name}: ${u.points}`).join("\n")}`;
+  const url = "https://siparena.io/";
+  try {
+    if (navigator.share) await navigator.share({ title: "SipArena", text, url });
+    else { await navigator.clipboard.writeText(`${text}\n${url}`); toast("De uitslag staat op je klembord."); }
+  } catch (error) { if (error.name !== "AbortError") toast("Delen lukte niet."); }
+});
+
+$("ruleChip").addEventListener("click", () => {
+  if (!game?.rule) return;
+  openSheet("Wie overtrad de regel?", h("p", {}, game.rule.tekst), h("div", { class: "chips" }, game.players.map(p =>
+    h("button", { class: "chip big", type: "button", onclick: () => { punishPlayers([p.id], 1); closeSheet(); toast(penaltyText([p.name], 1)); } }, p.name))),
+    h("p", { class: "hint" }, `Kost ${unitText(1)}.`));
+});
+
+$("sheetClose").addEventListener("click", closeSheet);
+$("sheet").addEventListener("click", ev => { if (ev.target === $("sheet")) closeSheet(); });
+$("sheet").addEventListener("close", () => {
+  document.body.append($("toast"));
+  if (rosterChanged && game && currentScreen === "game") {
+    rosterChanged = false;
+    // een andere bezetting: deze beurt begint gewoon opnieuw
+    if (game.tie && !game.tie.queue.length) return finishGame();
+    if (game.tie && game.tie.i >= game.tie.queue.length) game.tie.i = 0;
+    if (game.rounds && !game.tie && game.round >= game.rounds) return settle();
+    // na een antwoord is de beurt al gespeeld, anders begint hij opnieuw
+    return $("stage").dataset.kind.startsWith("result") ? nextTurn() : handover();
+  }
+  timer.resume();
+});
+
+addEventListener("popstate", () => {
+  if (currentScreen === "game" && game) { history.pushState({ game: true }, ""); openMenu(); }
+});
+document.addEventListener("visibilitychange", () => {
+  if (document.hidden) timer.pause();
+  else { timer.resume(); keepAwake(); }
+});
+
+/* ========== start ========== */
+
 (async function init() {
+  show("home");
+  newYearTick();
+  setInterval(newYearTick, 200);
   try {
     await loadQuestions();
-    renderCategorySelector();
-    renderPlayers();
-    startGameBtn.disabled = true;
-    show(homeScreen);
-    resumeGameBtn?.classList.toggle("hidden", !getSavedGame());
+    goHome();
   } catch (error) {
     console.error(error);
-    show(homeScreen);
-    modeNextBtn.disabled = true;
-    categoryWrap.classList.add("help");
-    categoryWrap.textContent = "De vragen konden niet worden geladen. Vernieuw de pagina en probeer het opnieuw.";
+    $("homeStartBtn").disabled = true;
+    toast("De vragen konden niet worden geladen. Vernieuw de pagina.");
   }
 })();
 
 if ("serviceWorker" in navigator && location.protocol === "https:") {
-  window.addEventListener("load", () => navigator.serviceWorker.register("/sw.js").catch(console.error));
+  addEventListener("load", () => navigator.serviceWorker.register("/sw.js").catch(console.error));
 }
