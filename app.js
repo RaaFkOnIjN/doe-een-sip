@@ -29,6 +29,7 @@ const SETUP_KEY = "siparena-setup-v1";
 const GAME_KEY = "siparena-game-v3";
 const SEEN_KEY = "siparena-gezien-v1";
 const PROMPT_KEY = "siparena-opdrachten-v1";
+const FORECAST_KEY = "siparena-voorspellingen-v1";
 
 /* ========== hulpjes ========== */
 
@@ -429,8 +430,14 @@ function startPlaying() {
   show("game");
   if (!history.state?.game) history.pushState({ game: true }, "");
   keepAwake();
-  handover();
+  // was de laatste beurt al beantwoord, dan gaan we verder met de volgende
+  if (game.klaar) nextTurn(); else handover();
 }
+
+const saveGame = () => store.set(GAME_KEY, { ...game, savedAt: Date.now() });
+
+/* de laatste ronde telt dubbel, zodat iedereen nog kan winnen */
+const isFinale = () => game.rounds > 1 && !game.tie && game.round === game.rounds - 1;
 
 const player = id => game.players.find(p => p.id === id);
 const unitOf = id => game.units.find(u => u.members.includes(id));
@@ -480,7 +487,7 @@ function stage(kind, ...nodes) {
 
 function updateTop() {
   const total = game.rounds * game.units.length;
-  $("progressText").textContent = game.tie ? "Beslissingsvraag"
+  $("progressText").textContent = game.tie ? "Beslissingsvraag" : isFinale() ? "Finaleronde"
     : game.rounds ? `Ronde ${Math.min(game.round + 1, game.rounds)} van ${game.rounds}` : `Ronde ${game.round + 1}`;
   $("progressFill").style.width = game.tie ? "100%" : game.rounds ? `${(game.round * game.units.length + game.turn) / total * 100}%` : "0%";
   const chip = $("ruleChip");
@@ -494,13 +501,15 @@ const primary = (label, onclick, props = {}) => h("button", { class: "btn primar
 /* --- beurt: telefoon doorgeven en niveau kiezen --- */
 
 function handover() {
-  store.set(GAME_KEY, { ...game, savedAt: Date.now() });
+  game.klaar = false;
+  saveGame();
   const unit = currentUnit();
   const reader = game.isTeam ? player(unit.members[game.round % unit.members.length]) : null;
   const comeback = !game.tie && unit.badStreak >= 3;
   const mod = game.mod;
 
   const badges = [
+    isFinale() && "🏁 Finale: dubbele punten",
     mod?.dubbel && "✖️2 Telt dubbel", mod?.tijd && "⚡ 8 seconden", mod?.buddy && `🤝 Samen met ${player(mod.buddy)?.name}`,
     mod?.publiek && "📣 Het publiek mag helpen", !game.tie && unit.streak === 2 && "🔥 Nog één goed voor een extra slok"
   ].filter(Boolean);
@@ -520,7 +529,7 @@ function handover() {
     return stage("pass", head, h("p", { class: "lead" }, comeback ? "Drie keer mis. Kies zelf je categorie." : `De volgende vraag is ${LEVELS[level].naam.toLowerCase()}.`),
       dock(primary(comeback ? "Kies een categorie" : "Toon de vraag", () => comeback ? chooseCategory(level) : askQuestion(level))));
   }
-  const f = mod?.dubbel ? 2 : 1;
+  const f = mod?.dubbel ? 2 : 1, p = f * (isFinale() ? 2 : 1);
   stage("pass", head,
     h("div", { class: "levels", role: "group", "aria-label": "Kies hoe moeilijk" },
       h("p", { class: "lead" }, comeback ? "Drie keer mis, dus je mag straks je categorie kiezen. Hoeveel durf je?" : "Hoeveel durf je?"),
@@ -528,7 +537,7 @@ function handover() {
         class: `level ${key.toLowerCase()}`, type: "button", onclick: () => comeback ? chooseCategory(key) : askQuestion(key)
       },
         h("strong", {}, l.naam),
-        h("span", { class: "level-points" }, `+${l.punten * f}`),
+        h("span", { class: "level-points" }, `+${l.punten * p}`),
         h("small", {}, game.settings.straf === "custom" ? "goed: jij wijst iemand aan" : [`Goed: deel er ${amount(l.deel * f + (mod?.extra || 0))} uit`, h("br"), `Fout: pak er zelf ${amount(l.zelf * f)}`])))));
 }
 
@@ -591,7 +600,7 @@ function resolve(unit, q, level, index) {
   let deal = 0;
 
   if (right) {
-    const points = tie ? 1 : l.punten * f;
+    const points = tie ? 1 : l.punten * f * (isFinale() ? 2 : 1);
     unit.points += points;
     unit.correct++;
     unit.streak++;
@@ -617,6 +626,8 @@ function resolve(unit, q, level, index) {
       h("p", { class: "penalty" }, penaltyText(names, n)));
   }
   game.mod = null;
+  game.klaar = true;
+  saveGame();
 
   const recap = h("div", { class: "recap" }, h("p", { class: "recap-q" }, q.question),
     h("p", { class: "recap-a" }, h("span", { "aria-hidden": "true" }, "✓ "), answer),
@@ -682,9 +693,18 @@ function nextTurn() {
     game.turn = 0;
     game.round++;
     if (game.rounds && game.round >= game.rounds) return settle();
+    if (isFinale()) return showFinale();
   }
   const event = chooseEvent();
   if (event) showEvent(event); else handover();
+}
+
+function showFinale() {
+  game.quiet = 0;
+  sound.event();
+  stage("event", h("div", { class: "ev-icon", "aria-hidden": "true" }, "🏁"), h("h2", {}, "Finaleronde"),
+    h("p", { class: "ev-text" }, "Laatste ronde, en alle punten tellen dubbel. De slokken blijven gelijk."), scoreTable(),
+    dock(primary("Op naar de finale", handover)));
 }
 
 /* einde: bij gelijke stand maximaal drie beslissingsrondes */
@@ -702,13 +722,14 @@ function settle() {
 
 function finishGame() {
   timer.stop();
-  store.del(GAME_KEY);
+  game.done = true;
+  saveGame();
   letSleep();
   const rank = ranking(), top = rank[0], shared = rank.filter(u => u.points === top.points);
   $("endContent").replaceChildren(
     h("p", { class: "pass-label" }, shared.length > 1 ? "Gedeelde winst voor" : "De winnaar is"),
     h("h1", { class: "pass-name", tabIndex: -1 }, joinNames(shared.map(u => u.name))),
-    scoreTable(), awards());
+    scoreTable(), awards(), forecastButton() || "");
   show("end");
   $("endContent").querySelector("h1").focus({ preventScroll: true });
   launchConfetti();
@@ -750,7 +771,8 @@ function chooseEvent() {
   if (Math.random() > (game.quiet - wait) * step) return null;
   const spread = new Set(game.units.map(u => u.points)).size > 1;
   const pool = EVENTS.filter(e => e.id !== game.lastEvent && !(e.eenmalig && game.used.includes(e.id)) &&
-    !(e.soort === "regel" && game.rule) && !(e.wie && !spread) && !(e.id === "buddy" && game.players.length < 3));
+    !(e.soort === "regel" && game.rule) && !(e.wie && !spread) && !(e.id === "dubbel" && isFinale()) &&
+    !(e.soort === "voorspel" && !forecastSeason()) && !(e.id === "buddy" && game.players.length < 3));
   // wat al vaker langskwam krijgt steeds minder kans
   const weight = e => e.gewicht / (1 + game.used.filter(id => id === e.id).length * 1.5);
   let r = Math.random() * pool.reduce((t, e) => t + weight(e), 0);
@@ -814,6 +836,28 @@ function showEvent(e, revealed) {
       return stage("event", head, dock(
         primary(e.goed, handover),
         h("button", { class: "btn", type: "button", onclick: () => punish([a.id]) }, `${e.fout}: ${unitText(n)}`)));
+    case "ken": {
+      const [one, two] = prompt, guessers = game.players.filter(p => p.id !== a.id);
+      const ask = `${one}, of ${two.charAt(0).toLowerCase()}${two.slice(1)}?`;
+      const reveal = choice => stage("event", h("h2", {}, `${a.name} koos`), h("p", { class: "reveal" }, choice),
+        h("p", { class: "hint" }, `Tik iedereen aan die het fout had. Kost ${unitText(n)}.`), picker(guessers, true, "Iedereen had het goed"));
+      const guess = choice => stage("event", h("h2", {}, `Wat koos ${a.name}?`), h("p", { class: "q-text" }, ask),
+        h("p", { class: "ev-text" }, "Tel tot drie en roep allemaal tegelijk je antwoord."), dock(primary("Geroepen? Onthul", () => reveal(choice))));
+      const choose = () => stage("event", h("h2", {}, "Kies stiekem"), h("p", { class: "hint" }, "Niets laten merken. Na je keuze mag iedereen weer kijken."),
+        h("div", { class: "options" }, prompt.map(o => h("button", { class: "option", type: "button", onclick: () => guess(o) }, o))));
+      return stage("event", head, h("p", { class: "ev-text" }, `Geef de telefoon aan ${a.name}. De rest kijkt even weg.`),
+        dock(primary(`Ik ben ${a.name}, laat zien`, choose), skip));
+    }
+    case "voorspel": {
+      const year = newYearInfo().year;
+      return stage("event", h("div", { class: "ev-icon", "aria-hidden": "true" }, e.icoon), h("h2", {}, `${e.titel} voor ${year}`), h("p", { class: "ev-text" }, fill(e.tekst)),
+        h("p", { class: "hint" }, "Tik wie de meeste vingers kreeg. Jullie zien de hele lijst na middernacht terug."),
+        h("div", { class: "chips" }, game.players.map(p => h("button", { class: "chip big", type: "button", onclick: () => {
+          addForecast(year, `Wie ${prompt}`, p.name);
+          toast("Vastgelegd. Hier komen we op terug.");
+          handover();
+        } }, p.name))), dock(skip));
+    }
     case "schat":
       return stage("event", head, h("p", { class: "q-text" }, prompt.v), h("p", { class: "hint" }, cost), dock(primary("Iedereen gegokt? Onthul", () =>
         stage("event", h("h2", {}, "Het antwoord"), h("p", { class: "reveal" }, prompt.a), h("p", { class: "hint" }, `${prompt.v} Wie zat er het verst naast?`), picker(game.players, true))), skip));
@@ -864,6 +908,42 @@ function duel(a, b) {
   timer.start(25, () => end("Niemand?", [a, b], amount(1)));
 }
 
+/* ========== voorspellingen ========== */
+
+const forecastSeason = () => { const d = new Date(now()); return d.getMonth() === 11 && d.getDate() >= 26; };
+function addForecast(year, text, name) {
+  const all = store.get(FORECAST_KEY, {});
+  all[year] = [...(all[year] || []).filter(f => f.text !== text), { text, name }];
+  store.set(FORECAST_KEY, all);
+}
+/* de nieuwste lijst; open zodra dat jaar begonnen is */
+function latestForecast() {
+  const all = store.get(FORECAST_KEY, {});
+  const year = Math.max(...Object.keys(all).map(Number).filter(y => all[y]?.length), 0);
+  return year ? { year, list: all[year], open: new Date(now()).getFullYear() >= year } : null;
+}
+function forecastButton() {
+  const f = latestForecast();
+  if (!f) return null;
+  return h("button", { class: "btn", type: "button", onclick: showForecast }, f.open ? `🔮 Voorspellingen voor ${f.year}` : `🔒 ${f.list.length} ${f.list.length === 1 ? "voorspelling" : "voorspellingen"} voor ${f.year}`);
+}
+function showForecast() {
+  const f = latestForecast();
+  if (!f) return;
+  if (!f.open) return toast("Nog even geduld: deze lijst gaat om middernacht open.");
+  openSheet(`Voorspellingen voor ${f.year}`,
+    h("ul", { class: "forecast" }, f.list.map(x => h("li", {}, h("p", {}, x.text), h("strong", {}, x.name)))),
+    h("p", { class: "hint" }, "Deel de lijst in jullie groepsapp. Dan heb je hem volgend jaar zeker nog."),
+    h("button", { class: "btn primary big", type: "button", onclick: () => share(`Onze voorspellingen voor ${f.year}:\n${f.list.map(x => `🔮 ${x.text} ${x.name}`).join("\n")}`, "De voorspellingen staan op je klembord.") }, "Deel de voorspellingen"));
+}
+async function share(text, copied) {
+  const url = "https://siparena.io/";
+  try {
+    if (navigator.share) await navigator.share({ title: "SipArena", text, url });
+    else { await navigator.clipboard.writeText(`${text}\n${url}`); toast(copied); }
+  } catch (error) { if (error.name !== "AbortError") toast("Delen lukte niet."); }
+}
+
 /* ========== menu tijdens het spel ========== */
 
 function openMenu() {
@@ -871,6 +951,7 @@ function openMenu() {
     h("div", { class: "stack" },
       h("button", { class: "btn", type: "button", onclick: () => openSheet("Tussenstand", scoreTable()) }, "Tussenstand"),
       h("button", { class: "btn", type: "button", onclick: managePlayers }, "Speler erbij of eraf"),
+      forecastButton(),
       h("button", { class: "btn", type: "button", onclick: showRules }, "Spelregels"),
       h("button", { class: "btn", type: "button", onclick: () => { setup.settings.geluid = !setup.settings.geluid; saveSetup(); openMenu(); } },
         `Geluid en trillen: ${setup.settings.geluid ? "aan" : "uit"}`),
@@ -974,6 +1055,7 @@ function newYearTick() {
     $("nyText").textContent = new Date(now()).getFullYear();
     $("nySub").textContent = "Leg de telefoon neer. Eerst iedereen een zoen, een hand of een knuffel.";
     $("nyBtn").textContent = currentScreen === "game" ? "Verder spelen" : "Sluiten";
+    $("nyForecast").hidden = !latestForecast()?.open;
     launchConfetti(9000, 220);
     sound.party();
   }
@@ -983,6 +1065,7 @@ $("nyBtn").addEventListener("click", () => {
   if (active) newYear.hiddenUntil = left > 11e3 ? 60e3 : 0;
   $("newYear").close();
 });
+$("nyForecast").addEventListener("click", () => { $("newYear").close(); showForecast(); });
 $("newYear").addEventListener("close", () => {
   document.body.prepend($("confetti"));
   // de laatste tien seconden komt het aftellen sowieso terug
@@ -995,8 +1078,12 @@ $("newYear").addEventListener("close", () => {
 
 function goHome() {
   game = null;
-  $("resumeBtn").hidden = !savedGame();
-  $("homeStartBtn").classList.toggle("primary", $("resumeBtn").hidden);
+  const saved = savedGame();
+  $("resumeBtn").hidden = !saved;
+  if (saved) $("resumeBtn").textContent = saved.done ? "Bekijk de laatste uitslag" : `Verder spelen in ronde ${saved.round + 1}`;
+  $("homeForecast").replaceChildren(forecastButton() || "");
+  $("resumeBtn").classList.toggle("primary", !saved?.done);
+  $("homeStartBtn").classList.toggle("primary", !saved || !!saved.done);
   show("home");
 }
 function savedGame() {
@@ -1007,9 +1094,16 @@ function openSetup() { show("setup"); renderSetup(); if (!setup.names.length) $(
 
 $("homeStartBtn").addEventListener("click", openSetup);
 $("homeRulesBtn").addEventListener("click", showRules);
-$("resumeBtn").addEventListener("click", () => { game = savedGame(); if (game) startPlaying(); else goHome(); });
+$("resumeBtn").addEventListener("click", () => { game = savedGame(); if (!game) goHome(); else if (game.done) finishGame(); else startPlaying(); });
 $("setupBackBtn").addEventListener("click", goHome);
-$("startBtn").addEventListener("click", newGame);
+$("startBtn").addEventListener("click", () => {
+  const saved = savedGame();
+  if (!saved || saved.done) return newGame();
+  openSheet("Er loopt nog een spel", h("p", {}, `Jullie waren in ronde ${saved.round + 1}, met ${joinNames(saved.players.map(p => p.name))}.`),
+    h("div", { class: "stack" },
+      h("button", { class: "btn primary big", type: "button", onclick: () => { closeSheet(); game = saved; startPlaying(); } }, "Verder met dat spel"),
+      h("button", { class: "btn", type: "button", onclick: () => { closeSheet(); newGame(); } }, "Toch een nieuw spel")));
+});
 $("menuBtn").addEventListener("click", openMenu);
 $("rematchBtn").addEventListener("click", newGame);
 $("endSetupBtn").addEventListener("click", openSetup);
@@ -1041,18 +1135,13 @@ $("allCatsBtn").addEventListener("click", () => {
 
 $("shareBtn").addEventListener("click", async () => {
   const medals = ["🥇", "🥈", "🥉"];
-  const text = `SipArena, de uitslag:\n${ranking().slice(0, 3).map((u, i) => `${medals[i]} ${u.name}: ${u.points}`).join("\n")}`;
-  const url = "https://siparena.io/";
-  try {
-    if (navigator.share) await navigator.share({ title: "SipArena", text, url });
-    else { await navigator.clipboard.writeText(`${text}\n${url}`); toast("De uitslag staat op je klembord."); }
-  } catch (error) { if (error.name !== "AbortError") toast("Delen lukte niet."); }
+  await share(`SipArena, de uitslag:\n${ranking().slice(0, 3).map((u, i) => `${medals[i]} ${u.name}: ${u.points}`).join("\n")}`, "De uitslag staat op je klembord.");
 });
 
 $("ruleChip").addEventListener("click", () => {
   if (!game?.rule) return;
   openSheet("Wie overtrad de regel?", h("p", {}, game.rule.tekst), h("div", { class: "chips" }, game.players.map(p =>
-    h("button", { class: "chip big", type: "button", onclick: () => { punishPlayers([p.id], 1); closeSheet(); toast(penaltyText([p.name], 1)); } }, p.name))),
+    h("button", { class: "chip big", type: "button", onclick: () => { punishPlayers([p.id], 1); saveGame(); closeSheet(); toast(penaltyText([p.name], 1)); } }, p.name))),
     h("p", { class: "hint" }, `Kost ${unitText(1)}.`));
 });
 

@@ -127,6 +127,35 @@ const PROMPTS = {
     { v: "Hoe diep is de Marianentrog op het diepste punt?", a: "Bijna 11.000 meter" },
     { v: "Hoeveel vakjes heeft een dambord bij het gewone Nederlandse dammen?", a: "100 vakjes" }
   ],
+  /* Ken je vrienden: [keuze één, keuze twee] */
+  dilemma: [
+    ["Nooit meer kaas", "Nooit meer bier"], ["Een week zonder telefoon", "Een maand zonder snacks"],
+    ["Altijd te vroeg komen", "Altijd te laat komen"], ["Vakantie in de bergen", "Vakantie aan het strand"],
+    ["Karaoke voor vreemden", "Een speech voor collega's"], ["Terug naar het verleden", "Vooruit naar de toekomst"],
+    ["Gedachten lezen", "Onzichtbaar zijn"], ["Iedere dag friet", "Iedere dag pasta"],
+    ["Nooit meer douchen met warm water", "Nooit meer warm eten"], ["Een avond uit", "Een avond op de bank"],
+    ["Je zoekgeschiedenis op tv", "Je appjes hardop voorgelezen"], ["Een tattoo die deze groep kiest", "Een kapsel dat deze groep kiest"],
+    ["Bekend zijn", "Rijk zijn"], ["De hele dag stil zijn", "De hele dag zingen"],
+    ["Een dag ruilen met je baas", "Een dag ruilen met je buurman"], ["Kamperen in de regen", "Een hotel zonder airco bij 35 graden"],
+    ["Nooit meer sociale media", "Nooit meer series"], ["Bungeejumpen", "Slapen in een spookhuis"],
+    ["Een hond", "Een kat"], ["Zoet ontbijt", "Hartig ontbijt"],
+    ["Altijd voorin zitten", "Nooit hoeven rijden"], ["Een jaar op reis", "Een jaar extra salaris"],
+    ["Oud en nieuw thuis", "Oud en nieuw op een festival"], ["Oliebol met krenten", "Oliebol zonder krenten"],
+    ["Eerlijk zeggen dat het cadeau stom is", "Het cadeau stiekem ruilen"], ["Nooit meer koffie", "Nooit meer brood"],
+    ["Een avond koken voor twintig man", "Een avond afwassen voor twintig man"], ["De beste van een slecht team", "De slechtste van een topteam"],
+    ["Alleen nog fluisteren", "Alleen nog schreeuwen"], ["Winter", "Zomer"],
+    ["Weten wanneer je de loterij wint", "Nu meteen duizend euro"], ["Meedoen aan Wie is de Mol?", "Meedoen aan Expeditie Robinson"]
+  ],
+  /* Voorspellingen: 'Wie ... in het nieuwe jaar?' */
+  voorspel: [
+    "verhuist er als eerste?", "houdt een goed voornemen echt een heel jaar vol?", "haalt Dry January niet eens tot 3 januari?",
+    "krijgt een nieuwe baan?", "maakt de verste reis?", "koopt iets veel te duurs?", "breekt als eerste een telefoon?",
+    "neemt ineens een huisdier?", "heeft over een jaar een compleet ander kapsel?", "zegt een sportabonnement op zonder te zijn geweest?",
+    "loopt een halve marathon, of beweert dat te gaan doen?", "heeft over een jaar het meeste nieuws?", "krijgt een verkeersboete voor iets heel doms?",
+    "leert eindelijk koken?", "mist een vlucht of trein?", "komt op tv of in de krant?", "begint een eigen bedrijfje?",
+    "vergeet de verjaardag van iemand uit deze groep?", "haalt een diploma of certificaat?", "organiseert het volgende feest?",
+    "wint er iets, al is het een vleesschotel?", "is volgend jaar als eerste dronken met oud en nieuw?"
+  ],
   regel: [
     "Niemand mag 'ja' of 'nee' zeggen.",
     "Niemand mag iemand bij de naam noemen.",
@@ -153,6 +182,8 @@ const PROMPTS = {
  *  schat  – iedereen gokt, daarna onthullen
  *  regel  – blijft een aantal beurten gelden
  *  uitdeel – één speler mag uitdelen
+ *  ken    – {a} kiest stiekem, de rest raadt
+ *  voorspel – groep stemt, wordt bewaard tot na middernacht (alleen eind december)
  *  duel   – quizvraag met twee buzzers
  */
 const EVENTS = [
@@ -174,6 +205,8 @@ const EVENTS = [
   { id: "staar", soort: "tweestrijd", gewicht: 2, n: 1, icoon: "👀", titel: "Staarwedstrijd", tekst: "{a} tegen {b}. Wie het eerst lacht of knippert, verliest." },
   { id: "biecht", soort: "proef", gewicht: 4, n: 2, lijst: "biecht", icoon: "🤫", titel: "Opbiechten of incasseren", tekst: "{a}: {x}", goed: "Eerlijk antwoord", fout: "Liever niet" },
   { id: "imitatie", soort: "proef", gewicht: 2, n: 1, lijst: "imitatie", geheim: true, icoon: "🎭", titel: "Doe eens na", tekst: "Doe {x} na, zonder te zeggen wat het is. De rest raadt.", goed: "Geraden", fout: "Niemand snapte het" },
+  { id: "ken", soort: "ken", gewicht: 7, n: 1, lijst: "dilemma", icoon: "🧠", titel: "Ken je vrienden", tekst: "Hoe goed kennen jullie {a}?" },
+  { id: "voorspel", soort: "voorspel", gewicht: 9, lijst: "voorspel", icoon: "🔮", titel: "Voorspelling", tekst: "Wie {x} Tel tot drie en wijs allemaal tegelijk iemand aan." },
   { id: "schat", soort: "schat", gewicht: 4, n: 2, lijst: "schat", icoon: "🎯", titel: "Schatting", tekst: "Iedereen roept een getal. Wie er het verst naast zit, is de klos." },
   { id: "regel", soort: "regel", gewicht: 3, lijst: "regel", icoon: "📜", titel: "Nieuwe huisregel", tekst: "{x}" },
   { id: "wraak", soort: "uitdeel", gewicht: 2, n: 3, wie: "laatste", icoon: "😈", titel: "Wraak!", tekst: "{a} staat onderaan en mag daarom uitdelen." },

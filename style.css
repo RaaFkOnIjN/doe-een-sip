@@ -226,6 +226,12 @@ dialog::backdrop { background: rgba(6, 8, 18, .72); }
 .stakes th:first-child { text-align: left; }
 .stakes thead { color: var(--muted); font-size: 14px; }
 
+.forecast { display: grid; gap: 12px; }
+.forecast li { padding-bottom: 12px; border-bottom: 1px solid var(--line); }
+.forecast p { color: var(--muted); }
+.forecast strong { font-size: 20px; }
+#homeForecast:empty { display: none; }
+
 /* jaarwisseling */
 .newyear { width: 100vw; height: 100dvh; max-width: none; max-height: none; padding: 24px; text-align: center; background: radial-gradient(80vw 50vh at 50% 30%, #3c2a99, var(--bg) 75%); }
 .newyear[open] { display: grid; align-content: center; justify-items: center; gap: 12px; }

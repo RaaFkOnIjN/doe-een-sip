@@ -1,4 +1,4 @@
-const CACHE = "siparena-v3";
+const CACHE = "siparena-v4";
 const CORE = ["/", "/index.html", "/style.css", "/app.js", "/events.js", "/questions.json", "/manifest.webmanifest", "/assets/icon.svg", "/assets/icon-180.png"];
 const PATIENCE_MS = 3000;
 
