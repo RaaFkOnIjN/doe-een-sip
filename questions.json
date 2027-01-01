@@ -10,7 +10,8 @@
    "Stille Oceaan",
    "Noordelijke IJszee"
   ],
-  "correctIndex": 1
+  "correctIndex": 1,
+  "explanation": "Het is de warmste van alle oceanen."
  },
  {
   "id": 5,
@@ -37,7 +38,8 @@
    "Mandarijn",
    "Hindi"
   ],
-  "correctIndex": 2
+  "correctIndex": 2,
+  "explanation": "Ruim 900 miljoen mensen leerden het als eerste taal. Engels wint pas als je tweede taal meetelt."
  },
  {
   "id": 9,
@@ -50,7 +52,8 @@
    "O2",
    "NaCl"
   ],
-  "correctIndex": 1
+  "correctIndex": 1,
+  "explanation": "Twee keer waterstof, één keer zuurstof. Samen ruim de helft van je lichaam."
  },
  {
   "id": 10,
@@ -83,14 +86,15 @@
   "id": 12,
   "category": "Algemene kennis",
   "difficulty": "Medium",
-  "question": "Wat is de kleinste priemgetal?",
+  "question": "Wat is het kleinste priemgetal?",
   "options": [
    "1",
    "2",
    "3",
    "5"
   ],
-  "correctIndex": 1
+  "correctIndex": 1,
+  "explanation": "En meteen ook het enige even priemgetal."
  },
  {
   "id": 13,
@@ -116,7 +120,8 @@
    "5",
    "6"
   ],
-  "correctIndex": 1
+  "correctIndex": 1,
+  "explanation": "Dezelfde vier noten als de laagste snaren van een gewone gitaar, maar een octaaf lager."
  },
  {
   "id": 15,
@@ -155,7 +160,8 @@
    "U2",
    "Coldplay"
   ],
-  "correctIndex": 0
+  "correctIndex": 0,
+  "explanation": "De hoes met de zwevende gitaar werd een icoon van de jaren 80."
  },
  {
   "id": 19,
@@ -181,7 +187,8 @@
    "10",
    "12"
   ],
-  "correctIndex": 3
+  "correctIndex": 3,
+  "explanation": "Tel maar na op een piano: zeven witte en vijf zwarte toetsen."
  },
  {
   "id": 22,
@@ -194,7 +201,8 @@
    "Alleen drums",
    "Alleen piano"
   ],
-  "correctIndex": 1
+  "correctIndex": 1,
+  "explanation": "Letterlijk betekent het 'zoals in de kapel'."
  },
  {
   "id": 23,
@@ -233,7 +241,8 @@
    "Neo",
    "Homer"
   ],
-  "correctIndex": 0
+  "correctIndex": 0,
+  "explanation": "Zijn stem en bewegingen kwamen van Frank Oz, die ook Miss Piggy deed."
  },
  {
   "id": 28,
@@ -246,7 +255,8 @@
    "Joaquin Phoenix",
    "Tom Hardy"
   ],
-  "correctIndex": 0
+  "correctIndex": 0,
+  "explanation": "Hij won er de Oscar voor beste acteur mee."
  },
  {
   "id": 29,
@@ -272,7 +282,8 @@
    "Bosch",
    "Makita"
   ],
-  "correctIndex": 0
+  "correctIndex": 0,
+  "explanation": "Het stuiterende bureaulampje in het logo heet Luxo Jr."
  },
  {
   "id": 32,
@@ -285,7 +296,8 @@
    "Zwart-witfilms",
    "Stoelen die bewegen"
   ],
-  "correctIndex": 0
+  "correctIndex": 0,
+  "explanation": "Het woord komt van 'Image Maximum'."
  },
  {
   "id": 33,
@@ -298,7 +310,8 @@
    "Een flashback",
    "Een voice-over"
   ],
-  "correctIndex": 1
+  "correctIndex": 1,
+  "explanation": "In oude feuilletons hing de held soms letterlijk aan een klif."
  },
  {
   "id": 34,
@@ -311,7 +324,8 @@
    "Alleen muziek",
    "Alleen effecten zonder bron"
   ],
-  "correctIndex": 1
+  "correctIndex": 1,
+  "explanation": "Muziek uit een autoradio in de film telt dus wel. De spannende violen niet."
  },
  {
   "id": 35,
@@ -324,7 +338,8 @@
    "Een snelle montage",
    "Een shot in slow motion"
   ],
-  "correctIndex": 1
+  "correctIndex": 1,
+  "explanation": "De film 1917 is zo gemonteerd dat hij bijna één lang shot lijkt."
  },
  {
   "id": 36,
@@ -337,7 +352,8 @@
    "Een camera-effect",
    "Een filmgenre"
   ],
-  "correctIndex": 1
+  "correctIndex": 1,
+  "explanation": "Vooral bekend door Alfred Hitchcock. Denk aan de koffer in Pulp Fiction."
  },
  {
   "id": 38,
@@ -350,7 +366,8 @@
    "Hockey",
    "Golf"
   ],
-  "correctIndex": 1
+  "correctIndex": 1,
+  "explanation": "De shuttle kan harder dan vierhonderd kilometer per uur gaan. Sneller dan een Formule 1-auto."
  },
  {
   "id": 40,
@@ -389,7 +406,8 @@
    "Darts",
    "Volleybal"
   ],
-  "correctIndex": 0
+  "correctIndex": 0,
+  "explanation": "Er is op de maan gegolfd, in 1971."
  },
  {
   "id": 43,
@@ -428,7 +446,8 @@
    "7",
    "8"
   ],
-  "correctIndex": 1
+  "correctIndex": 1,
+  "explanation": "Bedacht in 1895, als rustiger alternatief voor basketbal."
  },
  {
   "id": 46,
@@ -441,7 +460,8 @@
    "Squash",
    "Tafeltennis"
   ],
-  "correctIndex": 0
+  "correctIndex": 0,
+  "explanation": "De puck wordt vooraf ingevroren, zodat hij minder stuitert."
  },
  {
   "id": 48,
@@ -454,7 +474,8 @@
    "6",
    "7"
   ],
-  "correctIndex": 1
+  "correctIndex": 1,
+  "explanation": "De kleuren, samen met het wit van de achtergrond, kwamen in 1913 voor in alle vlaggen van deelnemende landen."
  },
  {
   "id": 50,
@@ -467,7 +488,8 @@
    "Yuri Gagarin",
    "Alan Turing"
   ],
-  "correctIndex": 0
+  "correctIndex": 0,
+  "explanation": "Hij bedacht zijn beroemde zin volgens eigen zeggen pas na de landing."
  },
  {
   "id": 52,
@@ -480,7 +502,8 @@
    "Athene",
    "Alexandrië"
   ],
-  "correctIndex": 1
+  "correctIndex": 1,
+  "explanation": "Officieel heet de stad pas sinds 1930 overal Istanbul."
  },
  {
   "id": 54,
@@ -493,7 +516,8 @@
    "Telefoon",
    "Kompas"
   ],
-  "correctIndex": 1
+  "correctIndex": 1,
+  "explanation": "Van zijn beroemde Bijbel bestaan nog zo'n vijftig exemplaren."
  },
  {
   "id": 57,
@@ -506,7 +530,8 @@
    "Beagle",
    "Endeavour"
   ],
-  "correctIndex": 0
+  "correctIndex": 0,
+  "explanation": "Ze liep op kerstavond 1492 vast en zonk."
  },
  {
   "id": 58,
@@ -519,7 +544,8 @@
    "Maya",
    "Olmeken"
   ],
-  "correctIndex": 1
+  "correctIndex": 1,
+  "explanation": "Gebouwd zonder ijzer, wielen of specie. Er past nog geen mesje tussen de stenen."
  },
  {
   "id": 59,
@@ -532,7 +558,8 @@
    "Verenigd Koninkrijk",
    "Italië"
   ],
-  "correctIndex": 2
+  "correctIndex": 2,
+  "explanation": "Onder meer dankzij veel steenkool en de stoommachine."
  },
  {
   "id": 60,
@@ -545,7 +572,8 @@
    "Samurai",
    "Sultan"
   ],
-  "correctIndex": 1
+  "correctIndex": 1,
+  "explanation": "Hij is nooit keizer geweest, al komt het woord 'keizer' wel van Caesar."
  },
  {
   "id": 62,
@@ -558,7 +586,8 @@
    "Rijn",
    "Donau"
   ],
-  "correctIndex": 1
+  "correctIndex": 1,
+  "explanation": "Zwemmen in de Seine was ongeveer een eeuw lang verboden."
  },
  {
   "id": 65,
@@ -571,7 +600,8 @@
    "Noordzee",
    "Baltische Zee"
   ],
-  "correctIndex": 1
+  "correctIndex": 1,
+  "explanation": "De zee dankt zijn naam aan het stadje Adria."
  },
  {
   "id": 67,
@@ -584,7 +614,8 @@
    "Andes",
    "Oeral"
   ],
-  "correctIndex": 2
+  "correctIndex": 2,
+  "explanation": "De langste bergketen op land: ongeveer zevenduizend kilometer."
  },
  {
   "id": 69,
@@ -610,7 +641,8 @@
    "Po",
    "Loire"
   ],
-  "correctIndex": 0
+  "correctIndex": 0,
+  "explanation": "Hij begint als smeltwater in de Zwitserse Alpen."
  },
  {
   "id": 71,
@@ -623,7 +655,8 @@
    "Azië",
    "Zuid-Amerika"
   ],
-  "correctIndex": 2
+  "correctIndex": 2,
+  "explanation": "Ongeveer dertig procent van al het land op aarde."
  },
  {
   "id": 72,
@@ -636,7 +669,8 @@
    "Athene",
    "Cairo"
   ],
-  "correctIndex": 0
+  "correctIndex": 0,
+  "explanation": "Oslo ligt ongeveer even noordelijk als de zuidpunt van Groenland."
  },
  {
   "id": 74,
@@ -649,7 +683,8 @@
    "Mercurius",
    "Saturnus"
   ],
-  "correctIndex": 0
+  "correctIndex": 0,
+  "explanation": "De kleur komt van roest: ijzeroxide in de bodem."
  },
  {
   "id": 75,
@@ -662,7 +697,8 @@
    "Destillatie",
    "Oxidatie"
   ],
-  "correctIndex": 1
+  "correctIndex": 1,
+  "explanation": "Ongeveer de helft van alle zuurstof komt niet van bomen, maar uit de zee."
  },
  {
   "id": 76,
@@ -675,7 +711,8 @@
    "Ampère",
    "Ohm"
   ],
-  "correctIndex": 2
+  "correctIndex": 2,
+  "explanation": "Een telefoonlader levert meestal tussen de 1 en 5 ampère."
  },
  {
   "id": 77,
@@ -688,7 +725,8 @@
    "Helium",
    "Waterstof"
   ],
-  "correctIndex": 2
+  "correctIndex": 2,
+  "explanation": "Ontdekt op de zon voordat het op aarde gevonden werd. 'Helios' is Grieks voor zon."
  },
  {
   "id": 78,
@@ -701,7 +739,8 @@
    "Snelheid",
    "Lichtsterkte"
   ],
-  "correctIndex": 1
+  "correctIndex": 1,
+  "explanation": "Cola zit rond de 2,5. Dat is bijna zo zuur als citroensap."
  },
  {
   "id": 80,
@@ -714,7 +753,8 @@
    "Magnetisme",
    "Druk"
   ],
-  "correctIndex": 1
+  "correctIndex": 1,
+  "explanation": "In het ISS is de zwaartekracht nog ongeveer 90 procent. Astronauten zweven omdat ze steeds 'vallen'."
  },
  {
   "id": 81,
@@ -727,7 +767,8 @@
    "H2O",
    "CO2"
   ],
-  "correctIndex": 0
+  "correctIndex": 0,
+  "explanation": "Romeinse soldaten kregen er mogelijk geld voor. Daar komt het woord 'salaris' vandaan."
  },
  {
   "id": 82,
@@ -740,7 +781,8 @@
    "Temperatuur",
    "Lichtsterkte"
   ],
-  "correctIndex": 0
+  "correctIndex": 0,
+  "explanation": "Lage druk betekent vaak slecht weer."
  },
  {
   "id": 83,
@@ -753,7 +795,8 @@
    "Spanning",
    "Weerstand"
   ],
-  "correctIndex": 1
+  "correctIndex": 1,
+  "explanation": "Genoemd naar James Watt. Die bedacht ook de paardenkracht, om stoommachines te verkopen."
  },
  {
   "id": 87,
@@ -766,7 +809,8 @@
    "Half Power",
    "Hard Points"
   ],
-  "correctIndex": 0
+  "correctIndex": 0,
+  "explanation": "Bedacht voor bordspellen over zeeslagen, lang voor de eerste computergame."
  },
  {
   "id": 89,
@@ -779,7 +823,8 @@
    "Een cheatcode",
    "Een multiplayer map"
   ],
-  "correctIndex": 1
+  "correctIndex": 1,
+  "explanation": "In België zijn betaalde loot boxes als gokken aangemerkt."
  },
  {
   "id": 90,
@@ -805,7 +850,8 @@
    "First player safe",
    "Full performance sync"
   ],
-  "correctIndex": 0
+  "correctIndex": 0,
+  "explanation": "Het kan ook 'first-person shooter' betekenen. Verwarrend, ja."
  },
  {
   "id": 92,
@@ -818,7 +864,8 @@
    "Spelen met lage graphics",
    "Alle achievements halen"
   ],
-  "correctIndex": 1
+  "correctIndex": 1,
+  "explanation": "Super Mario Bros. wordt uitgespeeld in minder dan vijf minuten."
  },
  {
   "id": 93,
@@ -857,7 +904,8 @@
    "Attack From Keep",
    "Aim For Knockout"
   ],
-  "correctIndex": 1
+  "correctIndex": 1,
+  "explanation": "De term stamt uit de chatboxen van de jaren 90."
  },
  {
   "id": 98,
@@ -896,7 +944,8 @@
    "Het type batterij",
    "De netwerksnelheid"
   ],
-  "correctIndex": 1
+  "correctIndex": 1,
+  "explanation": "De 6 staat voor stofdicht, de 7 voor een half uur in een meter water."
  },
  {
   "id": 102,
@@ -909,7 +958,8 @@
    "Geluid dempen",
    "Temperatuur meten"
   ],
-  "correctIndex": 1
+  "correctIndex": 1,
+  "explanation": "Een zekering offert zichzelf op, zodat je huis niet afbrandt."
  },
  {
   "id": 103,
@@ -922,7 +972,8 @@
    "AC = audio, DC = data",
    "Het is allebei hardrock"
   ],
-  "correctIndex": 1
+  "correctIndex": 1,
+  "explanation": "Edison en Westinghouse vochten erom. Wisselstroom won het stopcontact, gelijkstroom je telefoon."
  },
  {
   "id": 104,
@@ -961,7 +1012,8 @@
    "Weerstand",
    "Vermogen"
   ],
-  "correctIndex": 2
+  "correctIndex": 2,
+  "explanation": "Genoemd naar de Duitser Georg Ohm."
  },
  {
   "id": 107,
@@ -974,7 +1026,8 @@
    "Koppel",
    "Spanning"
   ],
-  "correctIndex": 2
+  "correctIndex": 2,
+  "explanation": "Een langere sleutel geeft meer koppel. Daarom gaat een vaste moer dan wel los."
  },
  {
   "id": 108,
@@ -1000,7 +1053,8 @@
    "364",
    "360"
   ],
-  "correctIndex": 1
+  "correctIndex": 1,
+  "explanation": "De aarde doet er ongeveer 365 dagen en 6 uur over. Na vier jaar is dat een hele dag."
  },
  {
   "id": 122,
@@ -1013,7 +1067,8 @@
    "Gent",
    "Luik"
   ],
-  "correctIndex": 1
+  "correctIndex": 1,
+  "explanation": "Nederland heeft twee steden: Amsterdam als hoofdstad, Den Haag als regeringsstad. België houdt het bij één."
  },
  {
   "id": 123,
@@ -1026,7 +1081,8 @@
    "12",
    "14"
   ],
-  "correctIndex": 2
+  "correctIndex": 2,
+  "explanation": "Twaalf keer twaalf heet ook wel een gros."
  },
  {
   "id": 124,
@@ -1053,7 +1109,8 @@
    "61",
    "92"
   ],
-  "correctIndex": 1
+  "correctIndex": 1,
+  "explanation": "Een goede piano heeft ruim tweehonderd snaren."
  },
  {
   "id": 126,
@@ -1066,7 +1123,8 @@
    "Basic pitch meter",
    "Beat performance mode"
   ],
-  "correctIndex": 0
+  "correctIndex": 0,
+  "explanation": "Hartmassage doe je op ongeveer 110 BPM. 'Stayin' Alive' van de Bee Gees past precies."
  },
  {
   "id": 127,
@@ -1079,7 +1137,8 @@
    "Harp",
    "Banjo"
   ],
-  "correctIndex": 0
+  "correctIndex": 0,
+  "explanation": "Uitgevonden door de Belg Adolphe Sax."
  },
  {
   "id": 128,
@@ -1105,7 +1164,8 @@
    "Een trailer",
    "Een reeks bloopers"
   ],
-  "correctIndex": 1
+  "correctIndex": 1,
+  "explanation": "Frasier begon als bijrol in Cheers en werd zelf een kolossaal succes."
  },
  {
   "id": 131,
@@ -1118,7 +1178,8 @@
    "HBO",
    "Prime Video"
   ],
-  "correctIndex": 1
+  "correctIndex": 1,
+  "explanation": "De makers, de broers Duffer, werden eerst door een hele rits zenders afgewezen."
  },
  {
   "id": 132,
@@ -1144,7 +1205,8 @@
    "6",
    "7"
   ],
-  "correctIndex": 1
+  "correctIndex": 1,
+  "explanation": "In 1891 begon het met twee perzikmanden. Na elk punt moest iemand een ladder op."
  },
  {
   "id": 134,
@@ -1157,7 +1219,8 @@
    "Verified Action Review",
    "Video Automatic Result"
   ],
-  "correctIndex": 0
+  "correctIndex": 0,
+  "explanation": "Nederland was een van de eerste landen die ermee experimenteerden."
  },
  {
   "id": 135,
@@ -1183,7 +1246,8 @@
    "Venus",
    "Mercurius"
   ],
-  "correctIndex": 1
+  "correctIndex": 1,
+  "explanation": "Jupiter, Uranus en Neptunus hebben ze ook, maar die zie je nauwelijks."
  },
  {
   "id": 139,
@@ -1209,7 +1273,8 @@
    "-273",
    "-300"
   ],
-  "correctIndex": 2
+  "correctIndex": 2,
+  "explanation": "Kouder kan niet."
  },
  {
   "id": 141,
@@ -1222,7 +1287,8 @@
    "PlayStation",
    "SteamDeck"
   ],
-  "correctIndex": 2
+  "correctIndex": 2,
+  "explanation": "Sony begon eraan na een mislukte samenwerking met Nintendo."
  },
  {
   "id": 142,
@@ -1235,7 +1301,8 @@
    "Real Network Game",
    "Random Next Gear"
   ],
-  "correctIndex": 0
+  "correctIndex": 0,
+  "explanation": "Goed excuus bij verlies: 'slechte RNG'."
  },
  {
   "id": 143,
@@ -1287,7 +1354,8 @@
    "Weerstand",
    "Geluid"
   ],
-  "correctIndex": 1
+  "correctIndex": 1,
+  "explanation": "Een wasbeurt kost ongeveer een halve tot één kWh."
  },
  {
   "id": 148,
@@ -1300,7 +1368,8 @@
    "Meet stroom",
    "Koelt een motor"
   ],
-  "correctIndex": 1
+  "correctIndex": 1,
+  "explanation": "In 1947 zat er een echte mot in het relais van een computer. Die 'bug' werd in het logboek geplakt."
  },
  {
   "id": 151,
@@ -1326,7 +1395,8 @@
    "Jefferson",
    "Adams"
   ],
-  "correctIndex": 1
+  "correctIndex": 1,
+  "explanation": "Zijn tanden waren niet van hout, zoals vaak gezegd wordt, maar onder andere van ivoor."
  },
  {
   "id": 157,
@@ -1352,7 +1422,8 @@
    "CO2",
    "H2O"
   ],
-  "correctIndex": 1
+  "correctIndex": 1,
+  "explanation": "Bij -183 graden wordt het een lichtblauwe vloeistof."
  },
  {
   "id": 159,
@@ -1365,7 +1436,8 @@
    "Chicago",
    "Boston"
   ],
-  "correctIndex": 1
+  "correctIndex": 1,
+  "explanation": "Die naam werd in de jaren 20 bekend door een sportjournalist die over paardenraces schreef."
  },
  {
   "id": 160,
@@ -1378,7 +1450,8 @@
    "27",
    "28"
   ],
-  "correctIndex": 2
+  "correctIndex": 2,
+  "explanation": "Het waren er 28, tot het Verenigd Koninkrijk in 2020 vertrok."
  },
  {
   "id": 161,
@@ -1405,7 +1478,8 @@
    "XXXXIX",
    "LXI"
   ],
-  "correctIndex": 1
+  "correctIndex": 1,
+  "explanation": "IL mag niet: I mag alleen voor V en X staan."
  },
  {
   "id": 165,
@@ -1418,7 +1492,8 @@
    "Geniet van wijn",
    "Werk hard"
   ],
-  "correctIndex": 1
+  "correctIndex": 1,
+  "explanation": "Uit een gedicht van de Romein Horatius, ruim tweeduizend jaar oud."
  },
  {
   "id": 166,
@@ -1431,7 +1506,8 @@
    "Tesla",
    "Bohr"
   ],
-  "correctIndex": 1
+  "correctIndex": 1,
+  "explanation": "Zijn Nobelprijs kreeg hij ergens anders voor: het foto-elektrisch effect."
  },
  {
   "id": 167,
@@ -1457,7 +1533,8 @@
    "10",
    "12"
   ],
-  "correctIndex": 2
+  "correctIndex": 2,
+  "explanation": "Van het Griekse 'deka', tien. Net als in decimeter en decennium."
  },
  {
   "id": 169,
@@ -1470,7 +1547,8 @@
    "Yen",
    "Ringgit"
   ],
-  "correctIndex": 2
+  "correctIndex": 2,
+  "explanation": "Het woord betekent 'rond'. Het is familie van de Chinese yuan en de Koreaanse won."
  },
  {
   "id": 170,
@@ -1483,7 +1561,8 @@
    "Huid",
    "Longen"
   ],
-  "correctIndex": 2
+  "correctIndex": 2,
+  "explanation": "Bij een volwassene zo'n twee vierkante meter."
  },
  {
   "id": 171,
@@ -1496,7 +1575,8 @@
    "Sint-Petersburg",
    "Moskou"
   ],
-  "correctIndex": 2
+  "correctIndex": 2,
+  "explanation": "De stad heette ook nog Petrograd. Drie naamswijzigingen in één eeuw."
  },
  {
   "id": 172,
@@ -1509,7 +1589,8 @@
    "270°",
    "360°"
   ],
-  "correctIndex": 1
+  "correctIndex": 1,
+  "explanation": "Alleen op een plat vlak. Op een bol, zoals de aarde, kan het meer zijn."
  },
  {
   "id": 173,
@@ -1522,7 +1603,8 @@
    "Aarde",
    "Uranus"
   ],
-  "correctIndex": 2
+  "correctIndex": 2,
+  "explanation": "Ongeveer 71 procent van het oppervlak is water."
  },
  {
   "id": 174,
@@ -1535,7 +1617,8 @@
    "Ottawa",
    "Montreal"
   ],
-  "correctIndex": 2
+  "correctIndex": 2,
+  "explanation": "Veel mensen gokken Toronto, de grootste stad van het land."
  },
  {
   "id": 175,
@@ -1548,7 +1631,8 @@
    "Kilimanjaro",
    "Mont Blanc"
   ],
-  "correctIndex": 1
+  "correctIndex": 1,
+  "explanation": "Gemeten vanaf zeeniveau. Vanaf de voet op de zeebodem wint Mauna Kea op Hawaï."
  },
  {
   "id": 176,
@@ -1574,7 +1658,8 @@
    "Frans",
    "Italiaans"
   ],
-  "correctIndex": 1
+  "correctIndex": 1,
+  "explanation": "Er wonen ongeveer twintig keer zoveel mensen als in Portugal zelf."
  },
  {
   "id": 178,
@@ -1587,7 +1672,8 @@
    "Go",
    "Gd"
   ],
-  "correctIndex": 0
+  "correctIndex": 0,
+  "explanation": "Van het Latijnse 'aurum'."
  },
  {
   "id": 179,
@@ -1600,7 +1686,8 @@
    "Middellandse Zee",
    "Baltische Zee"
   ],
-  "correctIndex": 2
+  "correctIndex": 2,
+  "explanation": "Bij Gibraltar is het maar 14 kilometer naar de overkant."
  },
  {
   "id": 180,
@@ -1613,7 +1700,8 @@
    "3.16",
    "3.18"
   ],
-  "correctIndex": 1
+  "correctIndex": 1,
+  "explanation": "Op 14 maart is het Pi-dag: Amerikanen schrijven dan 3/14."
  },
  {
   "id": 181,
@@ -1639,7 +1727,8 @@
    "Bach",
    "Chopin"
   ],
-  "correctIndex": 1
+  "correctIndex": 1,
+  "explanation": "Bij de première van zijn Negende moest iemand hem omdraaien om het applaus te zien."
  },
  {
   "id": 184,
@@ -1678,7 +1767,8 @@
    "E B G D A E",
    "A D G C E A"
   ],
-  "correctIndex": 0
+  "correctIndex": 0,
+  "explanation": "Ezelsbruggetje: Een Aap Die Geen Bananen Eet."
  },
  {
   "id": 187,
@@ -1704,7 +1794,8 @@
    "Michael Jackson",
    "Justin Timberlake"
   ],
-  "correctIndex": 2
+  "correctIndex": 2,
+  "explanation": "In zijn beroemde antizwaartekrachtmove zat een trucje: speciale schoenen die in het podium haakten."
  },
  {
   "id": 189,
@@ -1717,7 +1808,8 @@
    "6/8",
    "2/2"
   ],
-  "correctIndex": 1
+  "correctIndex": 1,
+  "explanation": "De maat van de wals."
  },
  {
   "id": 190,
@@ -1756,7 +1848,8 @@
    "The Rolling Stones",
    "U2"
   ],
-  "correctIndex": 0
+  "correctIndex": 0,
+  "explanation": "De platenmaatschappij vond het nummer met bijna zes minuten te lang voor de radio."
  },
  {
   "id": 193,
@@ -1808,7 +1901,8 @@
    "Volume",
    "Ritme"
   ],
-  "correctIndex": 1
+  "correctIndex": 1,
+  "explanation": "Bedacht door iemand die eerder met geluidsgolven naar olie zocht."
  },
  {
   "id": 197,
@@ -1821,7 +1915,8 @@
    "David Bowie",
    "Elton John"
   ],
-  "correctIndex": 0
+  "correctIndex": 0,
+  "explanation": "Het regende echt toen hij het nummer in 2007 in de Super Bowl-show speelde."
  },
  {
   "id": 199,
@@ -1834,7 +1929,8 @@
    "Het volume",
    "De akkoorden"
   ],
-  "correctIndex": 1
+  "correctIndex": 1,
+  "explanation": "Beethoven was een van de eerste grote componisten die er een gebruikte."
  },
  {
   "id": 200,
@@ -1847,7 +1943,8 @@
    "Bach",
    "Haydn"
   ],
-  "correctIndex": 0
+  "correctIndex": 0,
+  "explanation": "Hij was ook priester en had door zijn haar als bijnaam 'de rode priester'."
  },
  {
   "id": 201,
@@ -1886,7 +1983,8 @@
    "Westeros",
    "Hogwarts"
   ],
-  "correctIndex": 0
+  "correctIndex": 0,
+  "explanation": "De naam is geïnspireerd op de Noorse plaats Arendal."
  },
  {
   "id": 212,
@@ -1899,7 +1997,8 @@
    "Leonardo DiCaprio",
    "Tom Cruise"
   ],
-  "correctIndex": 2
+  "correctIndex": 2,
+  "explanation": "Toen hij op de deur had gepast, was de film een stuk korter geweest."
  },
  {
   "id": 213,
@@ -1912,7 +2011,8 @@
    "Remake",
    "Spin-off"
   ],
-  "correctIndex": 1
+  "correctIndex": 1,
+  "explanation": "Het woord is een samentrekking van 'pre' en 'sequel'."
  },
  {
   "id": 214,
@@ -1925,7 +2025,8 @@
    "Suicide Squad",
    "Batman Begins"
   ],
-  "correctIndex": 1
+  "correctIndex": 1,
+  "explanation": "Postuum won Heath Ledger voor deze rol een Oscar."
  },
  {
   "id": 215,
@@ -1938,7 +2039,8 @@
    "Voice-over techniek",
    "Camera stabilisatie"
   ],
-  "correctIndex": 1
+  "correctIndex": 1,
+  "explanation": "De trainingsscènes uit Rocky zijn het beroemdste voorbeeld."
  },
  {
   "id": 218,
@@ -1951,7 +2053,8 @@
    "Creative Graphic Input",
    "Cinema Graphic Interface"
   ],
-  "correctIndex": 1
+  "correctIndex": 1,
+  "explanation": "Toy Story was in 1995 de eerste lange film die helemaal uit de computer kwam."
  },
  {
   "id": 220,
@@ -1964,7 +2067,8 @@
    "De camera valt om",
    "Een extra scène toevoegen"
   ],
-  "correctIndex": 1
+  "correctIndex": 1,
+  "explanation": "De drie andere wanden zijn het decor. De vierde staat tussen jou en het podium."
  },
  {
   "id": 225,
@@ -1977,7 +2081,8 @@
    "Johnny Depp",
    "Will Smith"
   ],
-  "correctIndex": 0
+  "correctIndex": 0,
+  "explanation": "Will Smith wees de rol af en maakte liever Wild Wild West."
  },
  {
   "id": 226,
@@ -1990,7 +2095,8 @@
    "Stemrol",
    "Extra scène"
   ],
-  "correctIndex": 0
+  "correctIndex": 0,
+  "explanation": "Stan Lee had er tientallen in de Marvel-films."
  },
  {
   "id": 227,
@@ -2003,7 +2109,8 @@
    "Interstellar",
    "Guardians of the Galaxy"
   ],
-  "correctIndex": 1
+  "correctIndex": 1,
+  "explanation": "Voor de film werd een complete taal ontwikkeld: het Na'vi."
  },
  {
   "id": 229,
@@ -2016,7 +2123,8 @@
    "15",
    "16"
   ],
-  "correctIndex": 2
+  "correctIndex": 2,
+  "explanation": "Bij rugby league zijn het er dertien."
  },
  {
   "id": 232,
@@ -2029,7 +2137,8 @@
    "18",
    "24"
   ],
-  "correctIndex": 2
+  "correctIndex": 2,
+  "explanation": "In St Andrews waren het er ooit 22. Die baan werd de standaard toen hij naar 18 ging."
  },
  {
   "id": 233,
@@ -2068,7 +2177,8 @@
    "Vettel",
    "Leclerc"
   ],
-  "correctIndex": 1
+  "correctIndex": 1,
+  "explanation": "Beslist in de allerlaatste ronde van het seizoen, in Abu Dhabi."
  },
  {
   "id": 236,
@@ -2094,7 +2204,8 @@
    "Tennis",
    "Cricket"
   ],
-  "correctIndex": 0
+  "correctIndex": 0,
+  "explanation": "Die bijnaam wordt meestal aan Pelé toegeschreven."
  },
  {
   "id": 238,
@@ -2120,7 +2231,8 @@
    "BMX",
    "Triatlon"
   ],
-  "correctIndex": 1
+  "correctIndex": 1,
+  "explanation": "De baan loopt in de bochten tot wel 45 graden schuin."
  },
  {
   "id": 243,
@@ -2146,7 +2258,8 @@
    "Schermen",
    "Atletiek"
   ],
-  "correctIndex": 0
+  "correctIndex": 0,
+  "explanation": "Romeinse soldaten oefenden al op houten paarden."
  },
  {
   "id": 245,
@@ -2172,7 +2285,8 @@
    "Voetbal",
    "Honkbal"
   ],
-  "correctIndex": 0
+  "correctIndex": 0,
+  "explanation": "Europa tegen de Verenigde Staten, om de twee jaar."
  },
  {
   "id": 247,
@@ -2185,7 +2299,8 @@
    "140",
    "180"
   ],
-  "correctIndex": 0
+  "correctIndex": 0,
+  "explanation": "Ronnie O'Sullivan deed het ooit in iets meer dan vijf minuten."
  },
  {
   "id": 248,
@@ -2198,7 +2313,8 @@
    "5",
    "6"
   ],
-  "correctIndex": 1
+  "correctIndex": 1,
+  "explanation": "Melbourne, Parijs, Londen en New York."
  },
  {
   "id": 250,
@@ -2211,7 +2327,8 @@
    "Bergkamp",
    "Sneijder"
   ],
-  "correctIndex": 0
+  "correctIndex": 0,
+  "explanation": "Het was de eerste grote titel van de Oranje-mannen."
  },
  {
   "id": 251,
@@ -2224,7 +2341,8 @@
    "15",
    "8"
   ],
-  "correctIndex": 1
+  "correctIndex": 1,
+  "explanation": "Vroeger waren het er vijftien. In 1982 overleed een bokser na een gevecht en werd het ingekort."
  },
  {
   "id": 252,
@@ -2237,7 +2355,8 @@
    "Cricket",
    "Petanque"
   ],
-  "correctIndex": 0
+  "correctIndex": 0,
+  "explanation": "Veel van het graniet voor de stenen komt van één onbewoond Schots eilandje: Ailsa Craig."
  },
  {
   "id": 253,
@@ -2250,7 +2369,8 @@
    "42.195 km",
    "43 km"
   ],
-  "correctIndex": 2
+  "correctIndex": 2,
+  "explanation": "De rare afstand stamt van de Spelen van 1908 in Londen, waar de finish voor de koninklijke loge lag."
  },
  {
   "id": 254,
@@ -2263,7 +2383,8 @@
    "1989",
    "1991"
   ],
-  "correctIndex": 2
+  "correctIndex": 2,
+  "explanation": "Mede door een verspreking op een persconferentie: een woordvoerder zei dat de grens 'per direct' openging."
  },
  {
   "id": 255,
@@ -2276,7 +2397,8 @@
    "Nero",
    "Caligula"
   ],
-  "correctIndex": 1
+  "correctIndex": 1,
+  "explanation": "De maand augustus is naar hem genoemd."
  },
  {
   "id": 258,
@@ -2289,7 +2411,8 @@
    "Thatcher",
    "Blair"
   ],
-  "correctIndex": 1
+  "correctIndex": 1,
+  "explanation": "Hij won later de Nobelprijs voor de Literatuur."
  },
  {
   "id": 259,
@@ -2302,7 +2425,8 @@
    "Cook",
    "Vespucci"
   ],
-  "correctIndex": 1
+  "correctIndex": 1,
+  "explanation": "Hij heeft tot zijn dood gedacht dat hij in Azië was geweest."
  },
  {
   "id": 261,
@@ -2315,7 +2439,8 @@
    "Franse Revolutie",
    "Amerikaanse Revolutie"
   ],
-  "correctIndex": 2
+  "correctIndex": 2,
+  "explanation": "De revolutionairen voerden ook een week van tien dagen in. Dat was geen succes."
  },
  {
   "id": 262,
@@ -2328,7 +2453,8 @@
    "Koude Oorlog",
    "Dertigjarige Oorlog"
   ],
-  "correctIndex": 0
+  "correctIndex": 0,
+  "explanation": "Pas in 2010 betaalde Duitsland de laatste schulden af die ermee te maken hadden."
  },
  {
   "id": 263,
@@ -2341,7 +2467,8 @@
    "Gorbatsjov",
    "Lenin"
   ],
-  "correctIndex": 1
+  "correctIndex": 1,
+  "explanation": "Hij zou ooit bij de VN met zijn schoen op tafel hebben geslagen."
  },
  {
   "id": 267,
@@ -2354,7 +2481,8 @@
    "Ming",
    "Qing"
   ],
-  "correctIndex": 2
+  "correctIndex": 2,
+  "explanation": "Je kunt de muur vanuit de ruimte met het blote oog vrijwel niet zien."
  },
  {
   "id": 270,
@@ -2380,7 +2508,8 @@
    "Griekse godin",
    "Franse prinses"
   ],
-  "correctIndex": 1
+  "correctIndex": 1,
+  "explanation": "Ze was van Griekse afkomst en vermoedelijk de eerste in haar familie die Egyptisch leerde."
  },
  {
   "id": 272,
@@ -2393,7 +2522,8 @@
    "Gloeilamp",
    "Stoommachine"
   ],
-  "correctIndex": 1
+  "correctIndex": 1,
+  "explanation": "Hij wilde dat mensen opnamen met 'Ahoy'."
  },
  {
   "id": 275,
@@ -2420,7 +2550,8 @@
    "Madrid",
    "Lissabon"
   ],
-  "correctIndex": 1
+  "correctIndex": 1,
+  "explanation": "Wenen, Bratislava, Boedapest en Belgrado liggen allemaal aan de Donau."
  },
  {
   "id": 280,
@@ -2433,7 +2564,8 @@
    "Portugal",
    "Griekenland"
   ],
-  "correctIndex": 2
+  "correctIndex": 2,
+  "explanation": "Portugal ligt alleen aan de Atlantische Oceaan."
  },
  {
   "id": 281,
@@ -2446,7 +2578,8 @@
    "Andes",
    "Pyreneeën"
   ],
-  "correctIndex": 1
+  "correctIndex": 1,
+  "explanation": "Een van de oudste bergketens ter wereld."
  },
  {
   "id": 283,
@@ -2459,7 +2592,8 @@
    "Baltische Zee",
    "Noordzee"
   ],
-  "correctIndex": 1
+  "correctIndex": 1,
+  "explanation": "In de diepe lagen zit geen zuurstof. Daardoor blijven eeuwenoude scheepswrakken er bijna gaaf."
  },
  {
   "id": 284,
@@ -2472,7 +2606,8 @@
    "Berlijn",
    "Londen"
   ],
-  "correctIndex": 0
+  "correctIndex": 0,
+  "explanation": "Vanaf de grens is het ongeveer vijftig kilometer."
  },
  {
   "id": 285,
@@ -2485,7 +2620,8 @@
    "Po",
    "Seine"
   ],
-  "correctIndex": 1
+  "correctIndex": 1,
+  "explanation": "Boeda en Pest waren tot 1873 twee losse steden, aan weerszijden van het water."
  },
  {
   "id": 286,
@@ -2498,7 +2634,8 @@
    "Gobi",
    "Kalahari"
   ],
-  "correctIndex": 1
+  "correctIndex": 1,
+  "explanation": "Zo droog dat NASA er Marswagentjes test."
  },
  {
   "id": 287,
@@ -2511,7 +2648,8 @@
    "Pretoria",
    "Durban"
   ],
-  "correctIndex": 2
+  "correctIndex": 2,
+  "explanation": "Zuid-Afrika heeft drie hoofdsteden: ook Kaapstad en Bloemfontein."
  },
  {
   "id": 290,
@@ -2524,7 +2662,8 @@
    "California",
    "Montana"
   ],
-  "correctIndex": 1
+  "correctIndex": 1,
+  "explanation": "De VS kocht het in 1867 van Rusland voor 7,2 miljoen dollar."
  },
  {
   "id": 291,
@@ -2537,7 +2676,8 @@
    "Donau",
    "Loire"
   ],
-  "correctIndex": 1
+  "correctIndex": 1,
+  "explanation": "In 1957 werd de rivier biologisch dood verklaard. Nu zwemmen er weer zeehonden."
  },
  {
   "id": 292,
@@ -2564,7 +2704,8 @@
    "Rome",
    "Wenen"
   ],
-  "correctIndex": 0
+  "correctIndex": 0,
+  "explanation": "Lissabon ligt ongeveer even ver naar het westen als Ierland."
  },
  {
   "id": 295,
@@ -2577,7 +2718,8 @@
    "Colorado",
    "Columbia"
   ],
-  "correctIndex": 0
+  "correctIndex": 0,
+  "explanation": "In Mexico heet dezelfde rivier Río Bravo."
  },
  {
   "id": 296,
@@ -2590,7 +2732,8 @@
    "Elbrus",
    "Aconcagua"
   ],
-  "correctIndex": 1
+  "correctIndex": 1,
+  "explanation": "Kilimanjaro is geen deel van een bergketen, maar een losse vulkaan."
  },
  {
   "id": 297,
@@ -2616,7 +2759,8 @@
    "Arno",
    "Tagus"
   ],
-  "correctIndex": 0
+  "correctIndex": 0,
+  "explanation": "Volgens de legende werden Romulus en Remus hier in een mandje gevonden."
  },
  {
   "id": 302,
@@ -2642,7 +2786,8 @@
    "Het spectrum van licht",
    "Luchtdruk"
   ],
-  "correctIndex": 2
+  "correctIndex": 2,
+  "explanation": "Zo weten we waar sterren van gemaakt zijn, zonder er ooit te zijn geweest."
  },
  {
   "id": 308,
@@ -2668,7 +2813,8 @@
    "No",
    "Nt"
   ],
-  "correctIndex": 0
+  "correctIndex": 0,
+  "explanation": "Van het Latijnse 'natrium'. Gooi het puur in water en het ontploft."
  },
  {
   "id": 310,
@@ -2681,7 +2827,8 @@
    "Pascal",
    "Tesla"
   ],
-  "correctIndex": 1
+  "correctIndex": 1,
+  "explanation": "Een kleine appel weegt ongeveer één newton. Toepasselijk."
  },
  {
   "id": 312,
@@ -2694,7 +2841,8 @@
    "Oxidatie",
    "Verdamping"
   ],
-  "correctIndex": 1
+  "correctIndex": 1,
+  "explanation": "Droogijs doet het ook: dat is bevroren CO₂."
  },
  {
   "id": 316,
@@ -2707,7 +2855,8 @@
    "Mars",
    "Jupiter"
   ],
-  "correctIndex": 1
+  "correctIndex": 1,
+  "explanation": "Ongeveer 465 graden, heter dan Mercurius, door het broeikaseffect."
  },
  {
   "id": 317,
@@ -2720,7 +2869,8 @@
    "Watt",
    "Ohm"
   ],
-  "correctIndex": 1
+  "correctIndex": 1,
+  "explanation": "Blaise Pascal bouwde ook een van de eerste rekenmachines."
  },
  {
   "id": 318,
@@ -2759,7 +2909,8 @@
    "Watt",
    "Ohm"
   ],
-  "correctIndex": 0
+  "correctIndex": 0,
+  "explanation": "Joule was de zoon van een bierbrouwer."
  },
  {
   "id": 324,
@@ -2772,7 +2923,8 @@
    "Jupiter",
    "Venus"
   ],
-  "correctIndex": 2
+  "correctIndex": 2,
+  "explanation": "Je zou er ongeveer tweeënhalf keer zoveel wegen."
  },
  {
   "id": 325,
@@ -2785,7 +2937,8 @@
    "Energie = snelheid²",
    "Energie = massa × snelheid"
   ],
-  "correctIndex": 0
+  "correctIndex": 0,
+  "explanation": "Eén gram materie bevat evenveel energie als een flinke atoombom."
  },
  {
   "id": 327,
@@ -2824,7 +2977,8 @@
    "Bethesda",
    "Rockstar"
   ],
-  "correctIndex": 1
+  "correctIndex": 1,
+  "explanation": "Een Poolse studio. Premier Tusk gaf president Obama ooit deel twee van de serie cadeau."
  },
  {
   "id": 330,
@@ -2863,7 +3017,8 @@
    "Cyberpunk 2077",
    "Saints Row"
   ],
-  "correctIndex": 1
+  "correctIndex": 1,
+  "explanation": "Los Santos is een satirische versie van Los Angeles."
  },
  {
   "id": 333,
@@ -2876,7 +3031,8 @@
    "Frostbite",
    "CryEngine"
   ],
-  "correctIndex": 1
+  "correctIndex": 1,
+  "explanation": "Van dezelfde maker als Fortnite zelf: Epic Games."
  },
  {
   "id": 335,
@@ -2902,7 +3058,8 @@
    "Apex Legends",
    "Warzone"
   ],
-  "correctIndex": 1
+  "correctIndex": 1,
+  "explanation": "Bedacht door Brendan Greene, die zich liet inspireren door de film Battle Royale."
  },
  {
   "id": 337,
@@ -2941,7 +3098,8 @@
    "Call of Duty",
    "Overwatch"
   ],
-  "correctIndex": 1
+  "correctIndex": 1,
+  "explanation": "Een van de meest gespeelde maps in de geschiedenis van games."
  },
  {
   "id": 341,
@@ -2954,7 +3112,8 @@
    "Watch Dogs",
    "Deus Ex"
   ],
-  "correctIndex": 1
+  "correctIndex": 1,
+  "explanation": "Keanu Reeves speelt er een hoofdrol in als Johnny Silverhand."
  },
  {
   "id": 342,
@@ -2993,7 +3152,8 @@
    "EA",
    "Bethesda"
   ],
-  "correctIndex": 0
+  "correctIndex": 0,
+  "explanation": "Er werd zo'n acht jaar aan gewerkt."
  },
  {
   "id": 345,
@@ -3006,7 +3166,8 @@
    "Athena",
    "Iris"
   ],
-  "correctIndex": 0
+  "correctIndex": 0,
+  "explanation": "Microsoft noemde er later zijn spraakassistent naar."
  },
  {
   "id": 347,
@@ -3058,7 +3219,8 @@
    "Skyrim",
    "Bloodborne"
   ],
-  "correctIndex": 1
+  "correctIndex": 1,
+  "explanation": "George R.R. Martin schreef mee aan de geschiedenis van deze wereld."
  },
  {
   "id": 351,
@@ -3071,7 +3233,8 @@
    "GameCube 2",
    "DS Ultra"
   ],
-  "correctIndex": 0
+  "correctIndex": 0,
+  "explanation": "Een van de best verkochte consoles ooit."
  },
  {
   "id": 352,
@@ -3123,7 +3286,8 @@
    "1100",
    "1110"
   ],
-  "correctIndex": 1
+  "correctIndex": 1,
+  "explanation": "Er zijn 10 soorten mensen: zij die binair snappen, en zij die dat niet doen."
  },
  {
   "id": 357,
@@ -3149,7 +3313,8 @@
    "8",
    "16"
   ],
-  "correctIndex": 2
+  "correctIndex": 2,
+  "explanation": "Een halve byte heet een nibble."
  },
  {
   "id": 359,
@@ -3175,7 +3340,8 @@
    "Dynamic Name Setup",
    "Data Node System"
   ],
-  "correctIndex": 0
+  "correctIndex": 0,
+  "explanation": "Het telefoonboek van internet."
  },
  {
   "id": 361,
@@ -3201,7 +3367,8 @@
    "Hyper Transmission Tool Protocol",
    "Host Transfer Type Protocol"
   ],
-  "correctIndex": 0
+  "correctIndex": 0,
+  "explanation": "De uitvinder gaf later toe dat de dubbele slash in webadressen eigenlijk niet nodig was."
  },
  {
   "id": 363,
@@ -3227,7 +3394,8 @@
    "Compiler",
    "IDE"
   ],
-  "correctIndex": 1
+  "correctIndex": 1,
+  "explanation": "Gemaakt door Linus Torvalds, die ook Linux bedacht."
  },
  {
   "id": 365,
@@ -3292,7 +3460,8 @@
    "Graphic Program Utility",
    "Game Processing Unit"
   ],
-  "correctIndex": 0
+  "correctIndex": 0,
+  "explanation": "Oorspronkelijk voor games, nu vooral gewild voor AI."
  },
  {
   "id": 371,
@@ -3383,7 +3552,8 @@
    "World Wide Web",
    "Wide World Web"
   ],
-  "correctIndex": 2
+  "correctIndex": 2,
+  "explanation": "Grappig genoeg duurt 'www' uitspreken langer dan de volledige naam."
  },
  {
   "id": 379,
@@ -3409,7 +3579,8 @@
    "1440",
    "720"
   ],
-  "correctIndex": 2
+  "correctIndex": 2,
+  "explanation": "Je slaapt er daar zo'n 480 van. Gisteravond misschien iets minder."
  },
  {
   "id": 382,
@@ -3435,7 +3606,8 @@
    "Stille Oceaan",
    "Noordelijke IJszee"
   ],
-  "correctIndex": 2
+  "correctIndex": 2,
+  "explanation": "Groter dan alle landmassa's op aarde bij elkaar."
  },
  {
   "id": 384,
@@ -3448,7 +3620,8 @@
    "Sn",
    "Fe"
   ],
-  "correctIndex": 1
+  "correctIndex": 1,
+  "explanation": "Van 'argentum'. Argentinië is ernaar vernoemd."
  },
  {
   "id": 385,
@@ -3461,7 +3634,8 @@
    "Napels",
    "Rome"
   ],
-  "correctIndex": 3
+  "correctIndex": 3,
+  "explanation": "De stad zou in 753 voor Christus zijn gesticht door Romulus."
  },
  {
   "id": 392,
@@ -3500,7 +3674,8 @@
    "Achthoek",
    "Driehoek"
   ],
-  "correctIndex": 2
+  "correctIndex": 2,
+  "explanation": "Door die unieke vorm herken je het ook als er sneeuw op ligt, of van achteren."
  },
  {
   "id": 395,
@@ -3526,7 +3701,8 @@
    "Giraffe",
    "Olifant"
   ],
-  "correctIndex": 0
+  "correctIndex": 0,
+  "explanation": "Terwijl leeuwen helemaal niet in de jungle leven, maar vooral op de savanne."
  },
  {
   "id": 399,
@@ -3539,7 +3715,8 @@
    "Sonic",
    "Mickey Mouse"
   ],
-  "correctIndex": 3
+  "correctIndex": 3,
+  "explanation": "Hij had bijna Mortimer geheten. De vrouw van Walt Disney vond dat te deftig."
  },
  {
   "id": 403,
@@ -3552,7 +3729,8 @@
    "81",
    "48"
   ],
-  "correctIndex": 0
+  "correctIndex": 0,
+  "explanation": "Er zijn meer mogelijke schaakpartijen dan atomen in het zichtbare heelal."
  },
  {
   "id": 405,
@@ -3565,7 +3743,8 @@
    "Neptunus",
    "Saturnus"
   ],
-  "correctIndex": 1
+  "correctIndex": 1,
+  "explanation": "Er passen ruim 1.300 aardes in."
  },
  {
   "id": 406,
@@ -3578,7 +3757,8 @@
    "156",
    "144"
   ],
-  "correctIndex": 3
+  "correctIndex": 3,
+  "explanation": "Een dozijn dozijnen, oftewel een gros."
  },
  {
   "id": 408,
@@ -3591,7 +3771,8 @@
    "Madagascar",
    "Toy Story"
   ],
-  "correctIndex": 0
+  "correctIndex": 0,
+  "explanation": "Ezel wordt in het Engels ingesproken door Eddie Murphy."
  },
  {
   "id": 410,
@@ -3604,7 +3785,8 @@
    "Metropolis",
    "Star City"
   ],
-  "correctIndex": 0
+  "correctIndex": 0,
+  "explanation": "Gotham is ook een oude bijnaam van New York."
  },
  {
   "id": 411,
@@ -3617,7 +3799,8 @@
    "The Terminator",
    "Rocky"
   ],
-  "correctIndex": 2
+  "correctIndex": 2,
+  "explanation": "Schwarzenegger wilde liever 'I will be back' zeggen, omdat hij 'I'll' lastig vond."
  },
  {
   "id": 414,
@@ -3630,7 +3813,8 @@
    "The Walking Dead",
    "Vikings"
   ],
-  "correctIndex": 2
+  "correctIndex": 2,
+  "explanation": "Het woord 'zombie' valt in de serie vrijwel nooit. Het zijn 'walkers'."
  },
  {
   "id": 415,
@@ -3643,7 +3827,8 @@
    "J.A.R.V.I.S.",
    "HAL 9000"
   ],
-  "correctIndex": 2
+  "correctIndex": 2,
+  "explanation": "De afkorting staat voor Just A Rather Very Intelligent System."
  },
  {
   "id": 416,
@@ -3656,7 +3841,8 @@
    "Westeros",
    "Pandora"
   ],
-  "correctIndex": 2
+  "correctIndex": 2,
+  "explanation": "Winterfell werd deels gefilmd bij een echt kasteel in Noord-Ierland."
  },
  {
   "id": 417,
@@ -3669,7 +3855,8 @@
    "Elsa",
    "Anna"
   ],
-  "correctIndex": 2
+  "correctIndex": 2,
+  "explanation": "In een eerdere versie was zij de slechterik. Het lied 'Let It Go' veranderde dat."
  },
  {
   "id": 418,
@@ -3682,7 +3869,8 @@
    "Harry Potter",
    "Hunger Games"
   ],
-  "correctIndex": 0
+  "correctIndex": 0,
+  "explanation": "Tolkien bedacht de talen eerst en het verhaal pas daarna."
  },
  {
   "id": 419,
@@ -3695,7 +3883,8 @@
    "The Office",
    "Friends"
   ],
-  "correctIndex": 3
+  "correctIndex": 3,
+  "explanation": "De zes vrienden onderhandelden samen en verdienden uiteindelijk elk een miljoen dollar per aflevering."
  },
  {
   "id": 422,
@@ -3708,7 +3897,8 @@
    "Black Panther",
    "Ant-Man"
   ],
-  "correctIndex": 2
+  "correctIndex": 2,
+  "explanation": "De taal die ze spreken is echt: Xhosa, uit Zuid-Afrika."
  },
  {
   "id": 423,
@@ -3721,7 +3911,8 @@
    "Euphoria",
    "Stranger Things"
   ],
-  "correctIndex": 3
+  "correctIndex": 3,
+  "explanation": "Het stadje bestaat niet. De serie werd vooral in Georgia opgenomen."
  },
  {
   "id": 424,
@@ -3734,7 +3925,8 @@
    "Saul Goodman",
    "Jimmy Hoffa"
   ],
-  "correctIndex": 2
+  "correctIndex": 2,
+  "explanation": "Zijn naam is een woordgrap: 'It's all good, man'."
  },
  {
   "id": 425,
@@ -3747,7 +3939,8 @@
    "Blade Runner",
    "Star Trek"
   ],
-  "correctIndex": 1
+  "correctIndex": 1,
+  "explanation": "Op 4 mei is het Star Wars-dag: May the Fourth."
  },
  {
   "id": 426,
@@ -3760,7 +3953,8 @@
    "Hogwarts",
    "Nevermore Academy"
   ],
-  "correctIndex": 3
+  "correctIndex": 3,
+  "explanation": "Jenna Ortega bedacht het beroemde dansje uit de serie zelf."
  },
  {
   "id": 427,
@@ -3773,7 +3967,8 @@
    "Citizen Kane",
    "Jaws"
   ],
-  "correctIndex": 0
+  "correctIndex": 0,
+  "explanation": "'Play it again, Sam' wordt in de film nooit precies zo gezegd."
  },
  {
   "id": 430,
@@ -3786,7 +3981,8 @@
    "Brad Pitt",
    "Johnny Depp"
   ],
-  "correctIndex": 3
+  "correctIndex": 3,
+  "explanation": "Hij baseerde de rol deels op Keith Richards, die later zijn vader speelde."
  },
  {
   "id": 431,
@@ -3799,7 +3995,8 @@
    "Back to the Future",
    "The Matrix"
   ],
-  "correctIndex": 2
+  "correctIndex": 2,
+  "explanation": "Eerst zou de tijdmachine een koelkast zijn. Het werd toch een DeLorean."
  },
  {
   "id": 432,
@@ -3812,7 +4009,8 @@
    "Trey Parker",
    "Matt Groening"
   ],
-  "correctIndex": 3
+  "correctIndex": 3,
+  "explanation": "Hij noemde Homer, Marge, Lisa en Maggie naar zijn eigen familie."
  },
  {
   "id": 433,
@@ -3825,7 +4023,8 @@
    "Madonna",
    "Beyoncé"
   ],
-  "correctIndex": 2
+  "correctIndex": 2,
+  "explanation": "Madonna is haar echte voornaam."
  },
  {
   "id": 434,
@@ -3838,7 +4037,8 @@
    "Muse",
    "The White Stripes"
   ],
-  "correctIndex": 3
+  "correctIndex": 3,
+  "explanation": "De titel is hoe Jack White als kind 'Salvation Army' verstond."
  },
  {
   "id": 435,
@@ -3851,7 +4051,8 @@
    "Taylor Swift",
    "Dua Lipa"
   ],
-  "correctIndex": 1
+  "correctIndex": 1,
+  "explanation": "Opgenomen in de slaapkamer van haar broer Finneas."
  },
  {
   "id": 436,
@@ -3877,7 +4078,8 @@
    "Christina Aguilera",
    "Kesha"
   ],
-  "correctIndex": 1
+  "correctIndex": 1,
+  "explanation": "Haar artiestennaam komt van 'Radio Ga Ga' van Queen."
  },
  {
   "id": 440,
@@ -3890,7 +4092,8 @@
    "Prince",
    "Bob Dylan"
   ],
-  "correctIndex": 0
+  "correctIndex": 0,
+  "explanation": "Hij kreeg die bijnaam omdat hij na optredens het geld uitdeelde aan de band."
  },
  {
   "id": 443,
@@ -3903,7 +4106,8 @@
    "The Weeknd",
    "Post Malone"
   ],
-  "correctIndex": 2
+  "correctIndex": 2,
+  "explanation": "De ontbrekende letter e is expres: er was al een band die The Weekend heette."
  },
  {
   "id": 444,
@@ -3916,7 +4120,8 @@
    "Iron Maiden",
    "AC/DC"
   ],
-  "correctIndex": 0
+  "correctIndex": 0,
+  "explanation": "Drummer Lars Ulrich vond zanger James Hetfield via een advertentie in de krant."
  },
  {
   "id": 445,
@@ -3929,7 +4134,8 @@
    "Shawn Mendes",
    "Harry Styles"
   ],
-  "correctIndex": 0
+  "correctIndex": 0,
+  "explanation": "Hij schreef het nummer eigenlijk met Rihanna in gedachten."
  },
  {
   "id": 447,
@@ -3942,7 +4148,8 @@
    "Hardwell",
    "Armin van Buuren"
   ],
-  "correctIndex": 1
+  "correctIndex": 1,
+  "explanation": "Hij was zeventien toen hij er wereldwijd mee doorbrak."
  },
  {
   "id": 448,
@@ -3968,7 +4175,8 @@
    "Prince",
    "Michael Jackson"
   ],
-  "correctIndex": 3
+  "correctIndex": 3,
+  "explanation": "Het best verkochte album aller tijden."
  },
  {
   "id": 450,
@@ -3981,7 +4189,8 @@
    "Pearl Jam",
    "Nirvana"
   ],
-  "correctIndex": 3
+  "correctIndex": 3,
+  "explanation": "De titel komt van een deodorant. Kurt Cobain wist dat niet."
  },
  {
   "id": 451,
@@ -3994,7 +4203,8 @@
    "Led Zeppelin",
    "Pink Floyd"
   ],
-  "correctIndex": 2
+  "correctIndex": 2,
+  "explanation": "Het nummer duurt acht minuten en is nooit als gewone single uitgebracht."
  },
  {
   "id": 452,
@@ -4007,7 +4217,8 @@
    "Lena",
    "Måneskin"
   ],
-  "correctIndex": 1
+  "correctIndex": 1,
+  "explanation": "Met 'Arcade'. Het was de eerste Nederlandse winst sinds 1975."
  },
  {
   "id": 454,
@@ -4020,7 +4231,8 @@
    "Kings of Leon",
    "The Killers"
   ],
-  "correctIndex": 3
+  "correctIndex": 3,
+  "explanation": "Het nummer stond in Engeland honderden weken in de hitlijst."
  },
  {
   "id": 455,
@@ -4033,7 +4245,8 @@
    "Adele",
    "Sia"
   ],
-  "correctIndex": 2
+  "correctIndex": 2,
+  "explanation": "Haar albums heten naar haar leeftijd toen ze eraan werkte."
  },
  {
   "id": 456,
@@ -4046,7 +4259,8 @@
    "Leonard Cohen",
    "David Bowie"
   ],
-  "correctIndex": 2
+  "correctIndex": 2,
+  "explanation": "Hij schreef er naar eigen zeggen tientallen coupletten voor."
  },
  {
   "id": 457,
@@ -4059,7 +4273,8 @@
    "Blur",
    "The Verve"
   ],
-  "correctIndex": 0
+  "correctIndex": 0,
+  "explanation": "Het nummer staat vol onzinwoorden. Wat een 'wonderwall' is, weet niemand echt."
  },
  {
   "id": 462,
@@ -4098,7 +4313,8 @@
    "Clean sweep",
    "Triple"
   ],
-  "correctIndex": 1
+  "correctIndex": 1,
+  "explanation": "De term komt uit cricket: wie drie wickets op rij haalde, kreeg een hoed."
  },
  {
   "id": 471,
@@ -4111,7 +4327,8 @@
    "210",
    "150"
   ],
-  "correctIndex": 1
+  "correctIndex": 1,
+  "explanation": "Dat is drie keer triple 20."
  },
  {
   "id": 472,
@@ -4124,7 +4341,8 @@
    "7 meter",
    "9 meter"
   ],
-  "correctIndex": 0
+  "correctIndex": 0,
+  "explanation": "Gemeten vanaf de doellijn. Een bal is er in minder dan een halve seconde."
  },
  {
   "id": 479,
@@ -4150,7 +4368,8 @@
    "Darts",
    "Biljart"
   ],
-  "correctIndex": 1
+  "correctIndex": 1,
+  "explanation": "Drie strikes op rij heet een turkey."
  },
  {
   "id": 483,
@@ -4163,7 +4382,8 @@
    "Santa Maria",
    "Mayflower"
   ],
-  "correctIndex": 3
+  "correctIndex": 3,
+  "explanation": "Er waren 102 passagiers, en onderweg werd een baby geboren: Oceanus."
  },
  {
   "id": 484,
@@ -4176,7 +4396,8 @@
    "Van Gogh",
    "Rembrandt"
   ],
-  "correctIndex": 0
+  "correctIndex": 0,
+  "explanation": "Ze heeft geen wenkbrauwen. En het schilderij is kleiner dan je denkt."
  },
  {
   "id": 485,
@@ -4189,7 +4410,8 @@
    "Val van Rome",
    "Bestorming van de Bastille"
   ],
-  "correctIndex": 3
+  "correctIndex": 3,
+  "explanation": "Er zaten die dag maar zeven gevangenen."
  },
  {
   "id": 487,
@@ -4202,7 +4424,8 @@
    "Spaanse griep",
    "SARS"
   ],
-  "correctIndex": 2
+  "correctIndex": 2,
+  "explanation": "Die naam klopt niet: Spanje schreef er als neutraal land alleen als eerste open over."
  },
  {
   "id": 490,
@@ -4215,7 +4438,8 @@
    "1945",
    "1939"
   ],
-  "correctIndex": 3
+  "correctIndex": 3,
+  "explanation": "Op 1 september viel Duitsland Polen binnen."
  },
  {
   "id": 491,
@@ -4228,7 +4452,8 @@
    "Athene",
    "Pompeï"
   ],
-  "correctIndex": 3
+  "correctIndex": 3,
+  "explanation": "Er zijn bewaarde broden, graffiti en zelfs een mozaïek met 'pas op voor de hond' gevonden."
  },
  {
   "id": 492,
@@ -4241,7 +4466,8 @@
    "Da Gama",
    "Marco Polo"
   ],
-  "correctIndex": 1
+  "correctIndex": 1,
+  "explanation": "Hij haalde het zelf niet: hij sneuvelde in de Filipijnen. Zijn bemanning maakte de reis af."
  },
  {
   "id": 493,
@@ -4254,7 +4480,8 @@
    "1815",
    "1066"
   ],
-  "correctIndex": 0
+  "correctIndex": 0,
+  "explanation": "In het oosten ging het rijk nog bijna duizend jaar door."
  },
  {
   "id": 494,
@@ -4267,7 +4494,8 @@
    "Napoleontische oorlogen",
    "Kruistochten"
   ],
-  "correctIndex": 1
+  "correctIndex": 1,
+  "explanation": "In datzelfde jaar eindigde ook onze Tachtigjarige Oorlog."
  },
  {
   "id": 496,
@@ -4280,7 +4508,8 @@
    "Maastricht",
    "Groningen"
   ],
-  "correctIndex": 0
+  "correctIndex": 0,
+  "explanation": "Het bombardement duurde ongeveer een kwartier."
  },
  {
   "id": 497,
@@ -4293,7 +4522,8 @@
    "Lodewijk XIV",
    "Napoleon"
   ],
-  "correctIndex": 2
+  "correctIndex": 2,
+  "explanation": "Hij regeerde 72 jaar, langer dan welke andere Europese vorst ook."
  },
  {
   "id": 499,
@@ -4319,7 +4549,8 @@
    "Balearen",
    "Canarische Eilanden"
   ],
-  "correctIndex": 3
+  "correctIndex": 3,
+  "explanation": "Vernoemd naar honden, niet naar kanaries. De vogel is juist naar de eilanden genoemd."
  },
  {
   "id": 503,
@@ -4332,7 +4563,8 @@
    "Auckland",
    "Hamilton"
   ],
-  "correctIndex": 1
+  "correctIndex": 1,
+  "explanation": "De zuidelijkste hoofdstad van een onafhankelijk land."
  },
  {
   "id": 504,
@@ -4345,7 +4577,8 @@
    "Auckland",
    "Perth"
   ],
-  "correctIndex": 0
+  "correctIndex": 0,
+  "explanation": "Het gebouw werd tien jaar te laat opgeleverd en kostte veertien keer zoveel als begroot."
  },
  {
   "id": 506,
@@ -4358,7 +4591,8 @@
    "Sahara",
    "Gobi"
   ],
-  "correctIndex": 2
+  "correctIndex": 2,
+  "explanation": "Ongeveer even groot als China."
  },
  {
   "id": 508,
@@ -4371,7 +4605,8 @@
    "Rio de Janeiro",
    "Salvador"
   ],
-  "correctIndex": 1
+  "correctIndex": 1,
+  "explanation": "Gebouwd in zo'n vier jaar, midden in het niets. Van boven lijkt de stad op een vliegtuig."
  },
  {
   "id": 510,
@@ -4384,7 +4619,8 @@
    "Zwarte Zee",
    "Adriatische Zee"
   ],
-  "correctIndex": 0
+  "correctIndex": 0,
+  "explanation": "In de ijstijd kon je van Nederland naar Engeland lopen."
  },
  {
   "id": 511,
@@ -4397,7 +4633,8 @@
    "Canada",
    "China"
   ],
-  "correctIndex": 0
+  "correctIndex": 0,
+  "explanation": "Het heeft elf tijdzones."
  },
  {
   "id": 512,
@@ -4410,7 +4647,8 @@
    "Pyreneeën",
    "Apennijnen"
   ],
-  "correctIndex": 2
+  "correctIndex": 2,
+  "explanation": "Ertussen ligt Andorra."
  },
  {
   "id": 514,
@@ -4423,7 +4661,8 @@
    "Turkije",
    "Marokko"
   ],
-  "correctIndex": 3
+  "correctIndex": 3,
+  "explanation": "De stad staat bekend als 'de rode stad', door de kleur van de muren."
  },
  {
   "id": 515,
@@ -4436,7 +4675,8 @@
    "Hongarije",
    "Bulgarije"
   ],
-  "correctIndex": 0
+  "correctIndex": 0,
+  "explanation": "Dracula is losjes verbonden met Vlad de Spietser, die hier geboren zou zijn."
  },
  {
   "id": 516,
@@ -4449,7 +4689,8 @@
    "30",
    "36"
   ],
-  "correctIndex": 1
+  "correctIndex": 1,
+  "explanation": "Inclusief vier verstandskiezen."
  },
  {
   "id": 517,
@@ -4475,7 +4716,8 @@
    "Olifant",
    "Giraffe"
   ],
-  "correctIndex": 1
+  "correctIndex": 1,
+  "explanation": "Zijn tong weegt ongeveer evenveel als een olifant."
  },
  {
   "id": 521,
@@ -4488,7 +4730,8 @@
    "110°C",
    "100°C"
   ],
-  "correctIndex": 3
+  "correctIndex": 3,
+  "explanation": "Op de Mount Everest kookt het al rond de 70 graden. Thee zetten wordt er niks."
  },
  {
   "id": 524,
@@ -4515,7 +4758,8 @@
    "Neutron",
    "Foton"
   ],
-  "correctIndex": 0
+  "correctIndex": 0,
+  "explanation": "Een proton is ruim 1.800 keer zwaarder."
  },
  {
   "id": 529,
@@ -4528,7 +4772,8 @@
    "Sombrero",
    "Melkweg"
   ],
-  "correctIndex": 3
+  "correctIndex": 3,
+  "explanation": "Over een paar miljard jaar botst het mogelijk met Andromeda."
  },
  {
   "id": 530,
@@ -4541,7 +4786,8 @@
    "Molecuul",
    "Cel"
   ],
-  "correctIndex": 3
+  "correctIndex": 3,
+  "explanation": "Je lichaam heeft er tientallen biljoenen."
  },
  {
   "id": 531,
@@ -4554,7 +4800,8 @@
    "3.000.000 km/s",
    "30.000 km/s"
   ],
-  "correctIndex": 0
+  "correctIndex": 0,
+  "explanation": "In één seconde zeven keer de aarde rond."
  },
  {
   "id": 532,
@@ -4567,7 +4814,8 @@
    "Ionen en elektronen",
    "Elektronen en fotonen"
   ],
-  "correctIndex": 0
+  "correctIndex": 0,
+  "explanation": "Als een atoom een voetbalstadion was, was de kern een erwt op de middenstip."
  },
  {
   "id": 533,
@@ -4580,7 +4828,8 @@
    "Terraria",
    "Roblox"
   ],
-  "correctIndex": 1
+  "correctIndex": 1,
+  "explanation": "In het Minecraft-einde krijg je een lang gedicht te lezen. Bijna niemand doet dat."
  },
  {
   "id": 534,
@@ -4593,7 +4842,8 @@
    "Great grief",
    "Get good"
   ],
-  "correctIndex": 1
+  "correctIndex": 1,
+  "explanation": "Wordt soms ook sarcastisch gebruikt."
  },
  {
   "id": 535,
@@ -4606,7 +4856,8 @@
    "Assassin's Creed",
    "Doom"
   ],
-  "correctIndex": 1
+  "correctIndex": 1,
+  "explanation": "In de nieuwere delen verhuisde hij van de Griekse naar de Noorse mythen."
  },
  {
   "id": 536,
@@ -4658,7 +4909,8 @@
    "Call of Duty",
    "Halo"
   ],
-  "correctIndex": 3
+  "correctIndex": 3,
+  "explanation": "Zijn echte naam is John."
  },
  {
   "id": 546,
@@ -4671,7 +4923,8 @@
    "Among Us",
    "CS:GO"
   ],
-  "correctIndex": 0
+  "correctIndex": 0,
+  "explanation": "De creeper ontstond door een foutje: de maker wilde een varken bouwen en verwisselde hoogte en lengte."
  },
  {
   "id": 547,
@@ -4710,7 +4963,8 @@
    "Sonic",
    "Crash"
   ],
-  "correctIndex": 2
+  "correctIndex": 2,
+  "explanation": "Zijn blauwe kleur past bij het logo van SEGA."
  },
  {
   "id": 551,
@@ -4723,7 +4977,8 @@
    "Minecraft",
    "Final Fantasy"
   ],
-  "correctIndex": 1
+  "correctIndex": 1,
+  "explanation": "Het mannetje in het groen heet Link. Zelda is de prinses."
  },
  {
   "id": 553,
@@ -4749,7 +5004,8 @@
    "Ctrl+V",
    "Ctrl+X"
   ],
-  "correctIndex": 0
+  "correctIndex": 0,
+  "explanation": "De bedenker van knippen en plakken heette Larry Tesler."
  },
  {
   "id": 556,
@@ -4775,7 +5031,8 @@
    "Gratis hardware",
    "Code is openbaar"
   ],
-  "correctIndex": 3
+  "correctIndex": 3,
+  "explanation": "Linux draait op bijna alle supercomputers en op elke Androidtelefoon."
  },
  {
   "id": 559,
@@ -4801,7 +5058,8 @@
    "Firewall update",
    "DDoS"
   ],
-  "correctIndex": 0
+  "correctIndex": 0,
+  "explanation": "Uitgesproken als 'fishing'. De ph is een knipoog naar oude telefoonhackers."
  },
  {
   "id": 562,
@@ -4814,7 +5072,8 @@
    "Opslag via internet",
    "Opslag op USB"
   ],
-  "correctIndex": 2
+  "correctIndex": 2,
+  "explanation": "De cloud is gewoon de computer van iemand anders."
  },
  {
   "id": 568,
@@ -4840,7 +5099,8 @@
    "7",
    "8"
   ],
-  "correctIndex": 2
+  "correctIndex": 2,
+  "explanation": "Tel het op je knokkels: elke knokkel is een maand met 31 dagen."
  },
  {
   "id": 575,
@@ -4853,7 +5113,8 @@
    "Helsinki",
    "Kopenhagen"
   ],
-  "correctIndex": 1
+  "correctIndex": 1,
+  "explanation": "Gebouwd op veertien eilanden."
  },
  {
   "id": 581,
@@ -4879,7 +5140,8 @@
    "10",
    "12"
   ],
-  "correctIndex": 1
+  "correctIndex": 1,
+  "explanation": "Insecten hebben er zes. Een spin is dus geen insect."
  },
  {
   "id": 589,
@@ -4892,7 +5154,8 @@
    "Rood",
    "Blauw"
   ],
-  "correctIndex": 2
+  "correctIndex": 2,
+  "explanation": "Altijd bovenaan, zodat kleurenblinde mensen aan de plek genoeg hebben."
  },
  {
   "id": 591,
@@ -4905,20 +5168,22 @@
    "Istanbul",
    "Sofia"
   ],
-  "correctIndex": 0
+  "correctIndex": 0,
+  "explanation": "Genoemd naar de godin Athena. Zij won de stad met een olijfboom als geschenk."
  },
  {
   "id": 593,
   "category": "Algemene kennis",
   "difficulty": "Easy",
-  "question": "Welke richting wijst een kompasnaald naar?",
+  "question": "Welke kant wijst een kompasnaald op?",
   "options": [
    "Noord",
    "Zuid",
    "Oost",
    "West"
   ],
-  "correctIndex": 0
+  "correctIndex": 0,
+  "explanation": "Chinezen noemden het juist een naald die naar het zuiden wijst."
  },
  {
   "id": 596,
@@ -4931,7 +5196,8 @@
    "Arya",
    "Sansa"
   ],
-  "correctIndex": 1
+  "correctIndex": 1,
+  "explanation": "Het Hoog Valyrisch uit de serie kun je leren op Duolingo."
  },
  {
   "id": 598,
@@ -4944,7 +5210,8 @@
    "Rupert Grint",
    "Tom Felton"
   ],
-  "correctIndex": 1
+  "correctIndex": 1,
+  "explanation": "Hij versleet tijdens de opnames tientallen toverstokken en ruim honderd brillen."
  },
  {
   "id": 606,
@@ -4957,7 +5224,8 @@
    "Matrix",
    "Blade Runner"
   ],
-  "correctIndex": 0
+  "correctIndex": 0,
+  "explanation": "Bijna iedereen citeert het verkeerd. Er wordt geen 'Luke' gezegd, maar 'No, I am your father'."
  },
  {
   "id": 618,
@@ -4970,7 +5238,8 @@
    "Fincher",
    "Bay"
   ],
-  "correctIndex": 0
+  "correctIndex": 0,
+  "explanation": "De ziekenhuisexplosie in de film is een echt gebouw dat werd opgeblazen."
  },
  {
   "id": 619,
@@ -4983,7 +5252,8 @@
    "De Russische Revolutie",
    "De Slag bij Verdun"
   ],
-  "correctIndex": 1
+  "correctIndex": 1,
+  "explanation": "De chauffeur nam een verkeerde afslag en stopte precies voor de neus van de dader."
  },
  {
   "id": 620,
@@ -5009,7 +5279,8 @@
    "Egyptenaren",
    "Feniciërs"
   ],
-  "correctIndex": 2
+  "correctIndex": 2,
+  "explanation": "Pas dankzij de Steen van Rosetta konden we het weer lezen."
  },
  {
   "id": 622,
@@ -5022,7 +5293,8 @@
    "Trinity",
    "Enola Gay"
   ],
-  "correctIndex": 1
+  "correctIndex": 1,
+  "explanation": "De tweede bom heette Fat Man."
  },
  {
   "id": 623,
@@ -5035,7 +5307,8 @@
    "Parijs",
    "Wenen"
   ],
-  "correctIndex": 1
+  "correctIndex": 1,
+  "explanation": "De familie De' Medici betaalde een groot deel van de kunst."
  },
  {
   "id": 625,
@@ -5048,7 +5321,8 @@
    "Vasco da Gama",
    "Cook"
   ],
-  "correctIndex": 2
+  "correctIndex": 2,
+  "explanation": "De reis duurde ruim tien maanden."
  },
  {
   "id": 627,
@@ -5061,7 +5335,8 @@
    "Devil's Island",
    "Sing Sing"
   ],
-  "correctIndex": 0
+  "correctIndex": 0,
+  "explanation": "Gevangenen kregen warm douchewater, naar verluidt zodat ze niet aan de koude zee zouden wennen."
  },
  {
   "id": 628,
@@ -5087,7 +5362,8 @@
    "Cholera",
    "Tyfus"
   ],
-  "correctIndex": 1
+  "correctIndex": 1,
+  "explanation": "Eén quarantaine duurde veertig dagen. Daar komt het woord vandaan."
  },
  {
   "id": 632,
@@ -5100,7 +5376,8 @@
    "Koloniale herverdeling",
    "Nucleaire ontwapening"
   ],
-  "correctIndex": 1
+  "correctIndex": 1,
+  "explanation": "Nederland kreeg ruim een miljard dollar."
  },
  {
   "id": 635,
@@ -5113,7 +5390,8 @@
    "Ada Lovelace",
    "Florence Nightingale"
   ],
-  "correctIndex": 0
+  "correctIndex": 0,
+  "explanation": "Ze won hem twee keer, in natuurkunde en scheikunde. Haar schriften zijn nog steeds radioactief."
  },
  {
   "id": 636,
@@ -5126,7 +5404,8 @@
    "Leipzig",
    "Austerlitz"
   ],
-  "correctIndex": 1
+  "correctIndex": 1,
+  "explanation": "Waterloo ligt in België, zo'n vijftien kilometer onder Brussel."
  },
  {
   "id": 637,
@@ -5152,7 +5431,8 @@
    "Buzz Aldrin",
    "Alan Shepard"
   ],
-  "correctIndex": 1
+  "correctIndex": 1,
+  "explanation": "Zijn vlucht duurde 108 minuten."
  },
  {
   "id": 643,
@@ -5165,7 +5445,8 @@
    "Bose",
    "Patel"
   ],
-  "correctIndex": 1
+  "correctIndex": 1,
+  "explanation": "Hij werd vijf keer genomineerd voor de Nobelprijs voor de Vrede, maar won hem nooit."
  },
  {
   "id": 644,
@@ -5204,7 +5485,8 @@
    "Anne",
    "Mary"
   ],
-  "correctIndex": 1
+  "correctIndex": 1,
+  "explanation": "Haar kleinkinderen zaten op tronen door heel Europa. Ze werd 'de grootmoeder van Europa' genoemd."
  },
  {
   "id": 649,
@@ -5230,7 +5512,8 @@
    "Richard III",
    "Edward VI"
   ],
-  "correctIndex": 1
+  "correctIndex": 1,
+  "explanation": "Ezelsbruggetje: gescheiden, onthoofd, overleden, gescheiden, onthoofd, overleefd."
  },
  {
   "id": 652,
@@ -5243,7 +5526,8 @@
    "Declaration of Independence",
    "Slag bij Lexington"
   ],
-  "correctIndex": 0
+  "correctIndex": 0,
+  "explanation": "Er gingen 342 kisten thee overboord."
  },
  {
   "id": 653,
@@ -5269,7 +5553,8 @@
    "Salazar",
    "Horthy"
   ],
-  "correctIndex": 1
+  "correctIndex": 1,
+  "explanation": "Hij begon als journalist en onderwijzer."
  },
  {
   "id": 656,
@@ -5282,7 +5567,8 @@
    "Gemini",
    "Skylab"
   ],
-  "correctIndex": 1
+  "correctIndex": 1,
+  "explanation": "Chimpansee Ham ging vóór de eerste Amerikaan de ruimte in."
  },
  {
   "id": 657,
@@ -5295,7 +5581,8 @@
    "Agincourt",
    "Crécy"
   ],
-  "correctIndex": 0
+  "correctIndex": 0,
+  "explanation": "Het verhaal staat op het Tapijt van Bayeux, een geborduurd stripverhaal van bijna zeventig meter."
  },
  {
   "id": 658,
@@ -5308,7 +5595,8 @@
    "Eleanor van Aquitanië",
    "Catherine de Medici"
   ],
-  "correctIndex": 1
+  "correctIndex": 1,
+  "explanation": "Ze leidde een leger toen ze zeventien was."
  },
  {
   "id": 659,
@@ -5321,7 +5609,8 @@
    "Harry Truman",
    "Dwight Eisenhower"
   ],
-  "correctIndex": 1
+  "correctIndex": 1,
+  "explanation": "De enige president die vier keer werd gekozen."
  },
  {
   "id": 660,
@@ -5334,7 +5623,8 @@
    "Nederland",
    "Frankrijk"
   ],
-  "correctIndex": 2
+  "correctIndex": 2,
+  "explanation": "Nederland erkende de onafhankelijkheid pas in december 1949."
  },
  {
   "id": 662,
@@ -5347,7 +5637,8 @@
    "Thabo Mbeki",
    "Jacob Zuma"
   ],
-  "correctIndex": 1
+  "correctIndex": 1,
+  "explanation": "Zijn cel op Robbeneiland was ongeveer twee bij twee meter."
  },
  {
   "id": 664,
@@ -5360,7 +5651,8 @@
    "Verdrag van Utrecht",
    "Verdrag van Parijs"
   ],
-  "correctIndex": 1
+  "correctIndex": 1,
+  "explanation": "Daarom spreekt Brazilië Portugees en de rest van het continent vooral Spaans."
  },
  {
   "id": 666,
@@ -5373,7 +5665,8 @@
    "Spanje",
    "Groot-Brittannië"
   ],
-  "correctIndex": 3
+  "correctIndex": 3,
+  "explanation": "De eerste schepen zaten vol gevangenen."
  },
  {
   "id": 667,
@@ -5386,7 +5679,8 @@
    "Raúl Castro",
    "Batista"
   ],
-  "correctIndex": 1
+  "correctIndex": 1,
+  "explanation": "Volgens zijn beveiliger overleefde hij honderden moordpogingen, waaronder een met een explosieve sigaar."
  },
  {
   "id": 668,
@@ -5399,7 +5693,8 @@
    "Reagan",
    "Carter"
   ],
-  "correctIndex": 1
+  "correctIndex": 1,
+  "explanation": "De enige Amerikaanse president die ooit is afgetreden."
  },
  {
   "id": 669,
@@ -5412,7 +5707,8 @@
    "Tokio",
    "Osaka"
   ],
-  "correctIndex": 1
+  "correctIndex": 1,
+  "explanation": "Kokura was het eigenlijke doel, maar daar was het te bewolkt."
  },
  {
   "id": 670,
@@ -5425,7 +5721,8 @@
    "Luther",
    "Zwingli"
   ],
-  "correctIndex": 2
+  "correctIndex": 2,
+  "explanation": "Of hij zijn 95 stellingen echt op de kerkdeur timmerde, weet niemand zeker."
  },
  {
   "id": 671,
@@ -5438,7 +5735,8 @@
    "VN",
    "EU"
   ],
-  "correctIndex": 1
+  "correctIndex": 1,
+  "explanation": "De VS bedachten het plan, maar werden zelf nooit lid."
  },
  {
   "id": 672,
@@ -5477,7 +5775,8 @@
    "Korinthe",
    "Thebe"
   ],
-  "correctIndex": 1
+  "correctIndex": 1,
+  "explanation": "Ons woord 'spartaans' komt ervandaan. Hun beroemdste gerecht was zwarte bloedsoep."
  },
  {
   "id": 675,
@@ -5516,7 +5815,8 @@
    "Hendrik II",
    "Edward I"
   ],
-  "correctIndex": 1
+  "correctIndex": 1,
+  "explanation": "Hij kreeg er al snel spijt van en liet de paus het document ongeldig verklaren."
  },
  {
   "id": 679,
@@ -5542,7 +5842,8 @@
    "Napoleon Bonaparte",
    "De Gaulle"
   ],
-  "correctIndex": 2
+  "correctIndex": 2,
+  "explanation": "Hij was niet klein: ongeveer 1,69 meter, gewoon gemiddeld voor die tijd."
  },
  {
   "id": 681,
@@ -5555,7 +5856,8 @@
    "Ulysses S. Grant",
    "Andrew Jackson"
   ],
-  "correctIndex": 1
+  "correctIndex": 1,
+  "explanation": "Hij was ook worstelaar en verloor volgens de verhalen maar één partij."
  },
  {
   "id": 682,
@@ -5568,7 +5870,8 @@
    "Aristoteles",
    "Epicurus"
   ],
-  "correctIndex": 2
+  "correctIndex": 2,
+  "explanation": "Aristoteles kreeg zelf les van Plato, en Plato weer van Socrates."
  },
  {
   "id": 684,
@@ -5594,7 +5897,8 @@
    "Attila",
    "Timoer Lenk"
   ],
-  "correctIndex": 1
+  "correctIndex": 1,
+  "explanation": "Zijn graf is nooit gevonden."
  },
  {
   "id": 686,
@@ -5620,7 +5924,8 @@
    "Mary I",
    "Anne"
   ],
-  "correctIndex": 0
+  "correctIndex": 0,
+  "explanation": "De Amerikaanse staat Virginia is naar haar genoemd."
  },
  {
   "id": 690,
@@ -5633,7 +5938,8 @@
    "Angela Merkel",
    "Indira Gandhi"
   ],
-  "correctIndex": 1
+  "correctIndex": 1,
+  "explanation": "Ze was opgeleid als scheikundige en werkte in de voedingsindustrie."
  },
  {
   "id": 692,
@@ -5646,7 +5952,8 @@
    "Nixon",
    "Ford"
   ],
-  "correctIndex": 2
+  "correctIndex": 2,
+  "explanation": "Watergate was gewoon de naam van het gebouw waar werd ingebroken."
  },
  {
   "id": 693,
@@ -5659,7 +5966,8 @@
    "Grieken",
    "Perzen"
   ],
-  "correctIndex": 2
+  "correctIndex": 2,
+  "explanation": "Vrouwen, slaven en buitenlanders mochten niet meestemmen."
  },
  {
   "id": 696,
@@ -5672,7 +5980,8 @@
    "Slag om de Ardennen",
    "Operatie Market Garden"
   ],
-  "correctIndex": 1
+  "correctIndex": 1,
+  "explanation": "Ruim 150.000 soldaten staken die dag het Kanaal over."
  },
  {
   "id": 697,
@@ -5698,7 +6007,8 @@
    "San Francisco",
    "Seattle"
   ],
-  "correctIndex": 2
+  "correctIndex": 2,
+  "explanation": "Het meeste ging verloren door de branden die erna uitbraken."
  },
  {
   "id": 700,
@@ -5737,7 +6047,8 @@
    "Parijse Commune",
    "Spaanse Burgeroorlog"
   ],
-  "correctIndex": 1
+  "correctIndex": 1,
+  "explanation": "Volgens onze kalender was het november. Rusland liep dertien dagen achter."
  },
  {
   "id": 705,
@@ -5776,7 +6087,8 @@
    "Babylon",
    "Troje"
   ],
-  "correctIndex": 1
+  "correctIndex": 1,
+  "explanation": "De vuurtoren was een van de zeven wereldwonderen."
  },
  {
   "id": 709,
@@ -5789,7 +6101,8 @@
    "Peter de Grote",
    "Ivan de Verschrikkelijke"
   ],
-  "correctIndex": 1
+  "correctIndex": 1,
+  "explanation": "Zijn familie werd pas in de jaren 90 geïdentificeerd met DNA, onder meer van de Britse prins Philip."
  },
  {
   "id": 710,
@@ -5815,7 +6128,8 @@
    "Lima",
    "Quito"
   ],
-  "correctIndex": 1
+  "correctIndex": 1,
+  "explanation": "Mexico-Stad is er bovenop gebouwd en zakt daardoor nog steeds weg."
  },
  {
   "id": 714,
@@ -5828,7 +6142,8 @@
    "Havel",
    "Ceaușescu"
   ],
-  "correctIndex": 1
+  "correctIndex": 1,
+  "explanation": "Hij kreeg van staatshoofden wilde dieren cadeau. De olifant kwam van Indira Gandhi."
  },
  {
   "id": 715,
@@ -5841,7 +6156,8 @@
    "Walter Raleigh",
    "Henry Hudson"
   ],
-  "correctIndex": 0
+  "correctIndex": 0,
+  "explanation": "Zijn eerste schip, de Endeavour, gaf later zijn naam aan een spaceshuttle."
  },
  {
   "id": 717,
@@ -5854,7 +6170,8 @@
    "Syracuse",
    "Milaan"
   ],
-  "correctIndex": 1
+  "correctIndex": 1,
+  "explanation": "Hier bleven zelfs houten meubels en eten bewaard."
  },
  {
   "id": 718,
@@ -5867,7 +6184,8 @@
    "Theodore Roosevelt",
    "James Madison"
   ],
-  "correctIndex": 0
+  "correctIndex": 0,
+  "explanation": "Hij was de eerste Amerikaanse president die werd vermoord, tijdens een toneelstuk."
  },
  {
   "id": 719,
@@ -5919,7 +6237,8 @@
    "Victoria",
    "Jacobus I"
   ],
-  "correctIndex": 3
+  "correctIndex": 3,
+  "explanation": "Hij was al koning van Schotland. Naar hem is de King James-Bijbel genoemd."
  },
  {
   "id": 728,
@@ -5945,7 +6264,8 @@
    "Gorbatsjov",
    "Poetin"
   ],
-  "correctIndex": 2
+  "correctIndex": 2,
+  "explanation": "Hij speelde later in een reclame voor Pizza Hut."
  },
  {
   "id": 730,
@@ -5972,7 +6292,8 @@
    "Salamis",
    "Plataea"
   ],
-  "correctIndex": 1
+  "correctIndex": 1,
+  "explanation": "Volgens de legende rende een boodschapper 40 kilometer naar Athene en viel daarna dood neer."
  },
  {
   "id": 735,
@@ -5985,7 +6306,8 @@
    "Tempeliers",
    "Ottomanen"
   ],
-  "correctIndex": 0
+  "correctIndex": 0,
+  "explanation": "Ook Deventer, Zwolle en Kampen waren lid."
  },
  {
   "id": 736,
@@ -5998,7 +6320,8 @@
    "Stonewall Jackson",
    "Sherman"
   ],
-  "correctIndex": 1
+  "correctIndex": 1,
+  "explanation": "Zijn gezicht staat op het biljet van vijftig dollar."
  },
  {
   "id": 738,
@@ -6011,7 +6334,8 @@
    "Parijs",
    "Rome"
   ],
-  "correctIndex": 0
+  "correctIndex": 0,
+  "explanation": "Nederland tekende er zijn onafhankelijkheid van Spanje."
  },
  {
   "id": 739,
@@ -6024,7 +6348,8 @@
    "Canberra",
    "Perth"
   ],
-  "correctIndex": 2
+  "correctIndex": 2,
+  "explanation": "Gekozen omdat Sydney en Melbourne het maar niet eens werden."
  },
  {
   "id": 741,
@@ -6037,7 +6362,8 @@
    "VS",
    "Indonesië"
   ],
-  "correctIndex": 1
+  "correctIndex": 1,
+  "explanation": "In 2023 haalde India China in."
  },
  {
   "id": 743,
@@ -6050,7 +6376,8 @@
    "Italië",
    "Polen"
   ],
-  "correctIndex": 2
+  "correctIndex": 2,
+  "explanation": "Oostenrijk en Zwitserland liggen ertussen."
  },
  {
   "id": 746,
@@ -6063,7 +6390,8 @@
    "Japan",
    "Thailand"
   ],
-  "correctIndex": 2
+  "correctIndex": 2,
+  "explanation": "Vanuit China gezien komt de zon daar op."
  },
  {
   "id": 748,
@@ -6076,7 +6404,8 @@
    "Afrika",
    "Zuid-Amerika"
   ],
-  "correctIndex": 2
+  "correctIndex": 2,
+  "explanation": "Er liggen 54 erkende landen."
  },
  {
   "id": 749,
@@ -6089,7 +6418,8 @@
    "Madrid",
    "Rome"
   ],
-  "correctIndex": 0
+  "correctIndex": 0,
+  "explanation": "Ecuador is het Spaanse woord voor evenaar."
  },
  {
   "id": 752,
@@ -6102,7 +6432,8 @@
    "Italië",
    "Turkije"
   ],
-  "correctIndex": 2
+  "correctIndex": 2,
+  "explanation": "En Sicilië is de bal."
  },
  {
   "id": 757,
@@ -6129,7 +6460,8 @@
    "Groenland",
    "Nieuw-Guinea"
   ],
-  "correctIndex": 2
+  "correctIndex": 2,
+  "explanation": "Het is ongeveer vijftig keer zo groot als Nederland, met minder inwoners dan Gouda."
  },
  {
   "id": 760,
@@ -6142,7 +6474,8 @@
    "Bogotá",
    "Kathmandu"
   ],
-  "correctIndex": 1
+  "correctIndex": 1,
+  "explanation": "Op ongeveer 2.850 meter. Toeristen hijgen er al bij een trap."
  },
  {
   "id": 761,
@@ -6155,7 +6488,8 @@
    "Noorwegen",
    "Vietnam"
   ],
-  "correctIndex": 1
+  "correctIndex": 1,
+  "explanation": "Het leger heeft wel boten, voor op de meren."
  },
  {
   "id": 766,
@@ -6168,7 +6502,8 @@
    "Egypte",
    "Spanje"
   ],
-  "correctIndex": 1
+  "correctIndex": 1,
+  "explanation": "De grens loopt dwars door Istanbul."
  },
  {
   "id": 767,
@@ -6181,7 +6516,8 @@
    "Rode Zee",
    "Zwarte Zee"
   ],
-  "correctIndex": 1
+  "correctIndex": 1,
+  "explanation": "Het ligt ruim vierhonderd meter onder zeeniveau en is zo zout dat je vanzelf blijft drijven."
  },
  {
   "id": 768,
@@ -6194,7 +6530,8 @@
    "Helsinki",
    "Kopenhagen"
   ],
-  "correctIndex": 1
+  "correctIndex": 1,
+  "explanation": "De stad heette ruim driehonderd jaar Christiania."
  },
  {
   "id": 772,
@@ -6207,7 +6544,8 @@
    "Java-trog",
    "Puerto Rico-trog"
   ],
-  "correctIndex": 0
+  "correctIndex": 0,
+  "explanation": "De Mount Everest past erin, met nog ruim twee kilometer water erboven."
  },
  {
   "id": 774,
@@ -6220,7 +6558,8 @@
    "India",
    "Brazilië"
   ],
-  "correctIndex": 0
+  "correctIndex": 0,
+  "explanation": "Bij Kaap Agulhas ontmoeten de twee oceanen elkaar."
  },
  {
   "id": 775,
@@ -6233,7 +6572,8 @@
    "Cairo",
    "Marrakesh"
   ],
-  "correctIndex": 2
+  "correctIndex": 2,
+  "explanation": "Cairo betekent 'de overwinnaar'."
  },
  {
   "id": 776,
@@ -6246,7 +6586,8 @@
    "Kaspische Zee",
    "Huronmeer"
   ],
-  "correctIndex": 2
+  "correctIndex": 2,
+  "explanation": "Het is dus een meer, al heet het een zee."
  },
  {
   "id": 777,
@@ -6273,7 +6614,8 @@
    "Eiger",
    "Dolomieten"
   ],
-  "correctIndex": 0
+  "correctIndex": 0,
+  "explanation": "De berg van het Toblerone-logo, al verdween hij in 2023 van de verpakking."
  },
  {
   "id": 780,
@@ -6286,7 +6628,8 @@
    "Botswana",
    "Namibië"
   ],
-  "correctIndex": 0
+  "correctIndex": 0,
+  "explanation": "Het hele land ligt boven de 1.400 meter."
  },
  {
   "id": 781,
@@ -6299,7 +6642,8 @@
    "Elbe",
    "Oder"
   ],
-  "correctIndex": 0
+  "correctIndex": 0,
+  "explanation": "Wenen en Bratislava liggen maar zo'n 55 kilometer uit elkaar."
  },
  {
   "id": 782,
@@ -6312,7 +6656,8 @@
    "Sucre",
    "Cochabamba"
   ],
-  "correctIndex": 2
+  "correctIndex": 2,
+  "explanation": "De regering zit in La Paz, dus bijna iedereen heeft dit fout."
  },
  {
   "id": 783,
@@ -6338,7 +6683,8 @@
    "Zwarte Zee",
    "Perzische Golf"
   ],
-  "correctIndex": 1
+  "correctIndex": 1,
+  "explanation": "Rode algen geven het water soms een rossige kleur."
  },
  {
   "id": 785,
@@ -6351,7 +6697,8 @@
    "Oezbekistan",
    "Kirgizië"
   ],
-  "correctIndex": 1
+  "correctIndex": 1,
+  "explanation": "De koudste hoofdstad ter wereld."
  },
  {
   "id": 786,
@@ -6364,7 +6711,8 @@
    "San Marino",
    "Liechtenstein"
   ],
-  "correctIndex": 1
+  "correctIndex": 1,
+  "explanation": "Nog geen halve vierkante kilometer. Kleiner dan veel vakantieparken."
  },
  {
   "id": 789,
@@ -6377,7 +6725,8 @@
    "Wolga",
    "Elbe"
   ],
-  "correctIndex": 2
+  "correctIndex": 2,
+  "explanation": "Ongeveer 3.500 kilometer, helemaal binnen Rusland."
  },
  {
   "id": 793,
@@ -6390,7 +6739,8 @@
    "Rusland",
    "VS"
   ],
-  "correctIndex": 1
+  "correctIndex": 1,
+  "explanation": "Ruim tweehonderdduizend kilometer. Dat is vijf keer de aarde rond."
  },
  {
   "id": 794,
@@ -6403,7 +6753,8 @@
    "Triëst",
    "Split"
   ],
-  "correctIndex": 1
+  "correctIndex": 1,
+  "explanation": "Ook bekend als Koningslanding uit Game of Thrones."
  },
  {
   "id": 796,
@@ -6416,7 +6767,8 @@
    "Khartoem",
    "Kigali"
   ],
-  "correctIndex": 1
+  "correctIndex": 1,
+  "explanation": "Ethiopië heeft een eigen kalender, die zeven tot acht jaar achterloopt op de onze."
  },
  {
   "id": 799,
@@ -6429,7 +6781,8 @@
    "Oslo",
    "Stockholm"
   ],
-  "correctIndex": 1
+  "correctIndex": 1,
+  "explanation": "Ongeveer twee derde van alle IJslanders woont in en rond de stad."
  },
  {
   "id": 801,
@@ -6442,7 +6795,8 @@
    "Rocky Mountains",
    "Himalaya"
   ],
-  "correctIndex": 0
+  "correctIndex": 0,
+  "explanation": "De hoogste top, de Aconcagua, is bijna zevenduizend meter."
  },
  {
   "id": 802,
@@ -6455,7 +6809,8 @@
    "Moskou",
    "Sofia"
   ],
-  "correctIndex": 1
+  "correctIndex": 1,
+  "explanation": "Je kunt er met de metro onder de zee door van Europa naar Azië."
  },
  {
   "id": 803,
@@ -6468,7 +6823,8 @@
    "Soedan",
    "DR Congo"
   ],
-  "correctIndex": 1
+  "correctIndex": 1,
+  "explanation": "Ruim tachtig procent van het land is Sahara."
  },
  {
   "id": 804,
@@ -6494,7 +6850,8 @@
    "Honshu",
    "Shikoku"
   ],
-  "correctIndex": 2
+  "correctIndex": 2,
+  "explanation": "Ruim honderd miljoen mensen wonen op dit ene eiland."
  },
  {
   "id": 806,
@@ -6533,7 +6890,8 @@
    "Zweden",
    "Rusland"
   ],
-  "correctIndex": 1
+  "correctIndex": 1,
+  "explanation": "Meer dan de helft van alle meren ter wereld ligt hier."
  },
  {
   "id": 809,
@@ -6546,7 +6904,8 @@
    "Dnjepr",
    "Wolga"
   ],
-  "correctIndex": 1
+  "correctIndex": 1,
+  "explanation": "Wenen, Bratislava, Boedapest en Belgrado. Dat is een wereldrecord."
  },
  {
   "id": 810,
@@ -6559,7 +6918,8 @@
    "Arusha",
    "Zanzibar"
   ],
-  "correctIndex": 1
+  "correctIndex": 1,
+  "explanation": "Veel mensen noemen Dar es Salaam, de grootste stad."
  },
  {
   "id": 811,
@@ -6572,7 +6932,8 @@
    "Monaco",
    "Liechtenstein"
   ],
-  "correctIndex": 1
+  "correctIndex": 1,
+  "explanation": "Het heeft een eigen postkantoor, een eigen leger en het hoogste aantal wijnliters per inwoner."
  },
  {
   "id": 812,
@@ -6585,7 +6946,8 @@
    "Reykjavik",
    "Tromsø"
   ],
-  "correctIndex": 0
+  "correctIndex": 0,
+  "explanation": "Buiten het dorp moet je er op ijsberen voorbereid zijn."
  },
  {
   "id": 813,
@@ -6598,7 +6960,8 @@
    "Japan",
    "Maldiven"
   ],
-  "correctIndex": 1
+  "correctIndex": 1,
+  "explanation": "Meer dan zeventienduizend eilanden."
  },
  {
   "id": 814,
@@ -6611,7 +6974,8 @@
    "Rijn",
    "Donau"
   ],
-  "correctIndex": 1
+  "correctIndex": 1,
+  "explanation": "De Po blijft helemaal in Italië."
  },
  {
   "id": 815,
@@ -6624,7 +6988,8 @@
    "Ethiopië",
    "Nigeria"
   ],
-  "correctIndex": 0
+  "correctIndex": 0,
+  "explanation": "Het land is ruim vijftig keer zo groot als Nederland."
  },
  {
   "id": 817,
@@ -6650,7 +7015,8 @@
    "Iberisch Schiereiland",
    "Balkan"
   ],
-  "correctIndex": 0
+  "correctIndex": 0,
+  "explanation": "Bijna tachtig keer zo groot als Nederland."
  },
  {
   "id": 819,
@@ -6663,7 +7029,8 @@
    "Bogotá",
    "Quito"
   ],
-  "correctIndex": 0
+  "correctIndex": 0,
+  "explanation": "De stad werd gesticht rond Driekoningen. Daar komt de naam vandaan."
  },
  {
   "id": 822,
@@ -6690,7 +7057,8 @@
    "Laos",
    "Cambodja"
   ],
-  "correctIndex": 1
+  "correctIndex": 1,
+  "explanation": "Bhutan meet naast geld ook het bruto nationaal geluk."
  },
  {
   "id": 828,
@@ -6716,7 +7084,8 @@
    "Nairobi",
    "Singapore"
   ],
-  "correctIndex": 1
+  "correctIndex": 1,
+  "explanation": "Quito ligt er maar zo'n 25 kilometer vandaan."
  },
  {
   "id": 831,
@@ -6743,7 +7112,8 @@
    "Sicilië",
    "Kreta"
   ],
-  "correctIndex": 2
+  "correctIndex": 2,
+  "explanation": "Met de Etna, de hoogste actieve vulkaan van Europa."
  },
  {
   "id": 834,
@@ -6770,7 +7140,8 @@
    "Ojos del Salado",
    "Popocatépetl"
   ],
-  "correctIndex": 2
+  "correctIndex": 2,
+  "explanation": "Bijna 6.900 meter, op de grens van Chili en Argentinië."
  },
  {
   "id": 837,
@@ -6797,7 +7168,8 @@
    "Bolivia",
    "Argentinië"
   ],
-  "correctIndex": 2
+  "correctIndex": 2,
+  "explanation": "Als er een laagje water op staat, is het de grootste spiegel ter wereld."
  },
  {
   "id": 840,
@@ -6823,7 +7195,8 @@
    "Victoriameer",
    "Loch Ness"
   ],
-  "correctIndex": 0
+  "correctIndex": 0,
+  "explanation": "Ruim 1.600 meter diep. Er zit ongeveer een vijfde van al het vloeibare zoete water op aarde in."
  },
  {
   "id": 844,
@@ -6863,7 +7236,8 @@
    "Canada",
    "Schotland"
   ],
-  "correctIndex": 1
+  "correctIndex": 1,
+  "explanation": "Een Noorse fjord won een ontwerpprijs, in The Hitchhiker's Guide to the Galaxy."
  },
  {
   "id": 849,
@@ -6876,7 +7250,8 @@
    "Red Sea Reef",
    "Florida Reef"
   ],
-  "correctIndex": 1
+  "correctIndex": 1,
+  "explanation": "Ruim 2.300 kilometer lang."
  },
  {
   "id": 850,
@@ -6915,7 +7290,8 @@
    "Bolivia",
    "Mongolië"
   ],
-  "correctIndex": 1
+  "correctIndex": 1,
+  "explanation": "De verkoop van sigaretten was er jarenlang verboden."
  },
  {
   "id": 856,
@@ -6928,7 +7304,8 @@
    "Nijl",
    "Orontes"
   ],
-  "correctIndex": 1
+  "correctIndex": 1,
+  "explanation": "Mesopotamië betekent 'land tussen de rivieren': de Tigris en de Eufraat."
  },
  {
   "id": 857,
@@ -6941,7 +7318,8 @@
    "Jamaica",
    "Puerto Rico"
   ],
-  "correctIndex": 0
+  "correctIndex": 0,
+  "explanation": "Van boven lijkt het eiland op een krokodil."
  },
  {
   "id": 859,
@@ -6954,7 +7332,8 @@
    "James Cameron",
    "Denis Villeneuve"
   ],
-  "correctIndex": 1
+  "correctIndex": 1,
+  "explanation": "De draaiende gang werd echt gebouwd. Geen computertrucs, wel een duizelige acteur."
  },
  {
   "id": 860,
@@ -6967,7 +7346,8 @@
    "Mark Ruffalo",
    "Chris Hemsworth"
   ],
-  "correctIndex": 1
+  "correctIndex": 1,
+  "explanation": "De zin 'I am Iron Man' verzon hij zelf op de set."
  },
  {
   "id": 861,
@@ -6980,7 +7360,8 @@
    "Narcos",
    "Dexter"
   ],
-  "correctIndex": 1
+  "correctIndex": 1,
+  "explanation": "Acteur Bryan Cranston was daarvoor vooral bekend als de vader in Malcolm in the Middle."
  },
  {
   "id": 864,
@@ -6993,7 +7374,8 @@
    "Heath Ledger",
    "Jack Nicholson"
   ],
-  "correctIndex": 2
+  "correctIndex": 2,
+  "explanation": "Ter voorbereiding sloot hij zich wekenlang op in een hotelkamer."
  },
  {
   "id": 865,
@@ -7006,7 +7388,8 @@
    "Mindhunter",
    "Dark"
   ],
-  "correctIndex": 1
+  "correctIndex": 1,
+  "explanation": "Na de serie schoot de verkoop van schaakborden wereldwijd omhoog."
  },
  {
   "id": 866,
@@ -7019,7 +7402,8 @@
    "Pulp Fiction",
    "Heat"
   ],
-  "correctIndex": 2
+  "correctIndex": 2,
+  "explanation": "Wat er in de koffer zit, is nooit onthuld."
  },
  {
   "id": 868,
@@ -7032,7 +7416,8 @@
    "Brooklyn Nine-Nine",
    "Suits"
   ],
-  "correctIndex": 1
+  "correctIndex": 1,
+  "explanation": "Het is een remake van de Britse serie van Ricky Gervais en Stephen Merchant."
  },
  {
   "id": 869,
@@ -7045,7 +7430,8 @@
    "Frozen",
    "Encanto"
   ],
-  "correctIndex": 2
+  "correctIndex": 2,
+  "explanation": "Ouders over de hele wereld hebben het nog steeds niet verwerkt."
  },
  {
   "id": 870,
@@ -7058,7 +7444,8 @@
    "Guy Ritchie",
    "Ridley Scott"
   ],
-  "correctIndex": 1
+  "correctIndex": 1,
+  "explanation": "Voordat hij doorbrak, werkte hij in een videotheek."
  },
  {
   "id": 871,
@@ -7071,7 +7458,8 @@
    "Victoria",
    "Bridgerton"
   ],
-  "correctIndex": 1
+  "correctIndex": 1,
+  "explanation": "Elke twee seizoenen kreeg de koningin een andere actrice."
  },
  {
   "id": 872,
@@ -7084,7 +7472,8 @@
    "Godzilla",
    "Avatar"
   ],
-  "correctIndex": 1
+  "correctIndex": 1,
+  "explanation": "De brul van de T. rex is een mix van onder meer een babyolifant, een tijger en een alligator."
  },
  {
   "id": 873,
@@ -7097,7 +7486,8 @@
    "Dark",
    "The OA"
   ],
-  "correctIndex": 1
+  "correctIndex": 1,
+  "explanation": "Millie Bobby Brown schoor haar hoofd kaal voor het eerste seizoen."
  },
  {
   "id": 875,
@@ -7110,7 +7500,8 @@
    "Robin Williams",
    "Mel Gibson"
   ],
-  "correctIndex": 0
+  "correctIndex": 0,
+  "explanation": "Hij kreeg voor de film geen vast salaris, maar een deel van de winst. Dat pakte goed uit."
  },
  {
   "id": 877,
@@ -7123,7 +7514,8 @@
    "Interstellar",
    "Ex Machina"
   ],
-  "correctIndex": 1
+  "correctIndex": 1,
+  "explanation": "Schuif elke letter van HAL één plek op en je krijgt IBM. Toeval, volgens de makers."
  },
  {
   "id": 878,
@@ -7136,7 +7528,8 @@
    "Henry Cavill",
    "Ben Affleck"
   ],
-  "correctIndex": 0
+  "correctIndex": 0,
+  "explanation": "Hij is 1,88 meter. In de strips is Wolverine maar 1,60."
  },
  {
   "id": 879,
@@ -7149,7 +7542,8 @@
    "Elite",
    "Dark"
   ],
-  "correctIndex": 1
+  "correctIndex": 1,
+  "explanation": "De rode overall werd wereldwijd een hit met carnaval en Halloween."
  },
  {
   "id": 880,
@@ -7162,7 +7556,8 @@
    "Dunkirk",
    "Memento"
   ],
-  "correctIndex": 1
+  "correctIndex": 1,
+  "explanation": "De titel is een palindroom, net als de naam Sator in de film."
  },
  {
   "id": 883,
@@ -7175,7 +7570,8 @@
    "The Lord of the Rings",
    "Schindler's List"
   ],
-  "correctIndex": 0
+  "correctIndex": 0,
+  "explanation": "De film was duurder dan het echte schip, zelfs als je de inflatie meerekent."
  },
  {
   "id": 884,
@@ -7188,7 +7584,8 @@
    "George Lucas",
    "Ridley Scott"
   ],
-  "correctIndex": 1
+  "correctIndex": 1,
+  "explanation": "Cameron dook ook zelf naar het wrak van de Titanic, ruim dertig keer."
  },
  {
   "id": 885,
@@ -7201,7 +7598,8 @@
    "Breaking Bad",
    "Boardwalk Empire"
   ],
-  "correctIndex": 1
+  "correctIndex": 1,
+  "explanation": "James Gandolfini deelde na een loonconflict een flink bedrag uit aan zijn collega's."
  },
  {
   "id": 888,
@@ -7214,7 +7612,8 @@
    "The Rings of Power",
    "Vikings"
   ],
-  "correctIndex": 1
+  "correctIndex": 1,
+  "explanation": "Fans wachten sinds 2011 op het volgende boek."
  },
  {
   "id": 889,
@@ -7227,7 +7626,8 @@
    "Christopher Nolan",
    "Steven Spielberg"
   ],
-  "correctIndex": 1
+  "correctIndex": 1,
+  "explanation": "Alle drie de films werden in één lange periode in Nieuw-Zeeland opgenomen."
  },
  {
   "id": 891,
@@ -7240,7 +7640,8 @@
    "Ryan Gosling",
    "Bradley Cooper"
   ],
-  "correctIndex": 0
+  "correctIndex": 0,
+  "explanation": "Het witte poeder in de film was fijngemalen vitamine B."
  },
  {
   "id": 892,
@@ -7266,7 +7667,8 @@
    "Emma Stone",
    "Gal Gadot"
   ],
-  "correctIndex": 1
+  "correctIndex": 1,
+  "explanation": "Ze leerde voor de rol vijf minuten haar adem inhouden."
  },
  {
   "id": 895,
@@ -7279,7 +7681,8 @@
    "Obi-Wan Kenobi",
    "Ahsoka"
   ],
-  "correctIndex": 1
+  "correctIndex": 1,
+  "explanation": "Baby Yoda heet officieel Grogu."
  },
  {
   "id": 897,
@@ -7292,7 +7695,8 @@
    "Michael Keaton",
    "Val Kilmer"
   ],
-  "correctIndex": 1
+  "correctIndex": 1,
+  "explanation": "Voor The Machinist viel hij bijna dertig kilo af. Daarna moest hij er voor Batman zo'n 45 weer bij."
  },
  {
   "id": 898,
@@ -7305,7 +7709,8 @@
    "True Detective",
    "Hannibal"
   ],
-  "correctIndex": 1
+  "correctIndex": 1,
+  "explanation": "De schrijver van de boeken is getrouwd met een nicht van Ernest Hemingway."
  },
  {
   "id": 899,
@@ -7318,7 +7723,8 @@
    "The Lord of the Rings: The Return of the King",
    "A Beautiful Mind"
   ],
-  "correctIndex": 2
+  "correctIndex": 2,
+  "explanation": "Elf nominaties, elf keer raak."
  },
  {
   "id": 900,
@@ -7331,7 +7737,8 @@
    "Roman Polanski",
    "Clint Eastwood"
   ],
-  "correctIndex": 1
+  "correctIndex": 1,
+  "explanation": "Hij weigerde een salaris en noemde het 'bloedgeld'."
  },
  {
   "id": 901,
@@ -7344,7 +7751,8 @@
    "Billions",
    "Succession"
   ],
-  "correctIndex": 0
+  "correctIndex": 0,
+  "explanation": "De sigaretten op de set waren van kruiden, zonder nicotine."
  },
  {
   "id": 902,
@@ -7357,7 +7765,8 @@
    "Tenet",
    "The Prestige"
   ],
-  "correctIndex": 0
+  "correctIndex": 0,
+  "explanation": "Of de tol aan het eind omvalt? De regisseur houdt zijn mond."
  },
  {
   "id": 903,
@@ -7370,7 +7779,8 @@
    "Chris Pratt",
    "Tom Hardy"
   ],
-  "correctIndex": 0
+  "correctIndex": 0,
+  "explanation": "Hij werkte meer dan tien jaar om de film gemaakt te krijgen."
  },
  {
   "id": 904,
@@ -7383,7 +7793,8 @@
    "Dynasty",
    "House of Cards"
   ],
-  "correctIndex": 0
+  "correctIndex": 0,
+  "explanation": "De serie won drie keer de Emmy voor beste dramaserie."
  },
  {
   "id": 905,
@@ -7396,7 +7807,8 @@
    "The Pianist",
    "Braveheart"
   ],
-  "correctIndex": 1
+  "correctIndex": 1,
+  "explanation": "Het meisje in de rode jas is een van de weinige kleuraccenten in de zwart-witfilm."
  },
  {
   "id": 906,
@@ -7409,7 +7821,8 @@
    "Sebastian Stan",
    "Jeremy Renner"
   ],
-  "correctIndex": 1
+  "correctIndex": 1,
+  "explanation": "Hij speelde eerder al een andere Marvel-held: Johnny Storm in Fantastic Four."
  },
  {
   "id": 907,
@@ -7422,7 +7835,8 @@
    "Orange Is the New Black",
    "Wentworth"
   ],
-  "correctIndex": 2
+  "correctIndex": 2,
+  "explanation": "Gebaseerd op het echte verhaal van Piper Kerman."
  },
  {
   "id": 908,
@@ -7435,7 +7849,8 @@
    "Bambi",
    "Aladdin"
   ],
-  "correctIndex": 1
+  "correctIndex": 1,
+  "explanation": "Simba is gewoon het Swahili-woord voor leeuw."
  },
  {
   "id": 909,
@@ -7448,7 +7863,8 @@
    "Denis Villeneuve",
    "Ridley Scott"
   ],
-  "correctIndex": 1
+  "correctIndex": 1,
+  "explanation": "DiCaprio sneed tijdens een scène echt zijn hand open en speelde door."
  },
  {
   "id": 911,
@@ -7461,7 +7877,8 @@
    "The Fabelmans",
    "Avatar: The Way of Water"
   ],
-  "correctIndex": 1
+  "correctIndex": 1,
+  "explanation": "De film won zeven Oscars. Een rol was voor twee stenen met ogen."
  },
  {
   "id": 912,
@@ -7474,7 +7891,8 @@
    "Benedict Cumberbatch",
    "Chris Pratt"
   ],
-  "correctIndex": 0
+  "correctIndex": 0,
+  "explanation": "Hij deed eerst auditie voor de rol van Thor."
  },
  {
   "id": 913,
@@ -7500,7 +7918,8 @@
    "Frozen",
    "Beauty and the Beast"
   ],
-  "correctIndex": 0
+  "correctIndex": 0,
+  "explanation": "De titelrol was de grote doorbraak van Anne Hathaway."
  },
  {
   "id": 915,
@@ -7513,7 +7932,8 @@
    "Jared Leto",
    "Jake Gyllenhaal"
   ],
-  "correctIndex": 1
+  "correctIndex": 1,
+  "explanation": "Hij viel er ruim twintig kilo voor af."
  },
  {
   "id": 917,
@@ -7526,7 +7946,8 @@
    "Sean Penn",
    "Christian Bale"
   ],
-  "correctIndex": 1
+  "correctIndex": 1,
+  "explanation": "Hij is de enige man met drie Oscars voor beste hoofdrol."
  },
  {
   "id": 918,
@@ -7539,7 +7960,8 @@
    "Lost",
    "Mad Men"
   ],
-  "correctIndex": 1
+  "correctIndex": 1,
+  "explanation": "Het scherm gaat midden in een scène op zwart. Kijkers dachten dat hun tv kapot was."
  },
  {
   "id": 919,
@@ -7552,7 +7974,8 @@
    "Monsters, Inc.",
    "Finding Nemo"
   ],
-  "correctIndex": 0
+  "correctIndex": 0,
+  "explanation": "De film won van Monsters, Inc."
  },
  {
   "id": 920,
@@ -7578,7 +8001,8 @@
    "Pretty Little Liars",
    "One Tree Hill"
   ],
-  "correctIndex": 1
+  "correctIndex": 1,
+  "explanation": "De hoofdrolspelers moesten razendsnel praten: de scripts waren veel dikker dan normaal."
  },
  {
   "id": 922,
@@ -7591,7 +8015,8 @@
    "Tommy Lee Jones",
    "Benicio del Toro"
   ],
-  "correctIndex": 0
+  "correctIndex": 0,
+  "explanation": "Hij haatte zijn kapsel en zei dat hij er maandenlang geen vriendin mee zou krijgen."
  },
  {
   "id": 923,
@@ -7604,7 +8029,8 @@
    "Se7en",
    "The Machinist"
   ],
-  "correctIndex": 1
+  "correctIndex": 1,
+  "explanation": "In vrijwel elke scène zou ergens een Starbucks-beker te zien zijn."
  },
  {
   "id": 924,
@@ -7617,7 +8043,8 @@
    "Altered Carbon",
    "The Expanse"
   ],
-  "correctIndex": 1
+  "correctIndex": 1,
+  "explanation": "Gebaseerd op een film uit 1973 van Michael Crichton, die ook Jurassic Park bedacht."
  },
  {
   "id": 925,
@@ -7643,7 +8070,8 @@
    "Green Book",
    "The Shape of Water"
   ],
-  "correctIndex": 1
+  "correctIndex": 1,
+  "explanation": "Het was de eerste niet-Engelstalige film die de Oscar voor beste film won."
  },
  {
   "id": 927,
@@ -7656,7 +8084,8 @@
    "Marlon Brando",
    "James Caan"
   ],
-  "correctIndex": 2
+  "correctIndex": 2,
+  "explanation": "De kat op zijn schoot was een zwerver die op de set rondliep."
  },
  {
   "id": 928,
@@ -7682,7 +8111,8 @@
    "The Hobbit",
    "Percy Jackson"
   ],
-  "correctIndex": 1
+  "correctIndex": 1,
+  "explanation": "Het wordt echt gespeeld, met een bezem tussen je benen. Er zijn zelfs wereldkampioenschappen."
  },
  {
   "id": 930,
@@ -7695,7 +8125,8 @@
    "Taika Waititi",
    "Edgar Wright"
   ],
-  "correctIndex": 0
+  "correctIndex": 0,
+  "explanation": "Het roze hotel in de film was een schaalmodel van zo'n drie meter hoog."
  },
  {
   "id": 932,
@@ -7708,7 +8139,8 @@
    "The Verdict",
    "Primal Fear"
   ],
-  "correctIndex": 1
+  "correctIndex": 1,
+  "explanation": "De film duurt ruim anderhalf uur en verlaat de jurykamer maar een paar minuten."
  },
  {
   "id": 933,
@@ -7721,7 +8153,8 @@
    "Ansel Elgort",
    "Paul Dano"
   ],
-  "correctIndex": 1
+  "correctIndex": 1,
+  "explanation": "Hij drumde zelf al jaren en speelde tot zijn handen bloedden."
  },
  {
   "id": 934,
@@ -7734,7 +8167,8 @@
    "The Crown",
    "Outlander"
   ],
-  "correctIndex": 1
+  "correctIndex": 1,
+  "explanation": "Atwood heeft zelf een klein rolletje in de eerste aflevering."
  },
  {
   "id": 936,
@@ -7747,7 +8181,8 @@
    "Ralph Fiennes",
    "Jeremy Irons"
   ],
-  "correctIndex": 0
+  "correctIndex": 0,
+  "explanation": "Hij is maar ongeveer een kwartier in beeld en won toch de Oscar voor beste hoofdrol."
  },
  {
   "id": 937,
@@ -7773,7 +8208,8 @@
    "The Hurt Locker",
    "Avatar"
   ],
-  "correctIndex": 1
+  "correctIndex": 1,
+  "explanation": "De film won acht Oscars."
  },
  {
   "id": 939,
@@ -7799,7 +8235,8 @@
    "Django Unchained",
    "Kill Bill"
   ],
-  "correctIndex": 1
+  "correctIndex": 1,
+  "explanation": "Een antieke gitaar werd tijdens een scène echt kapotgeslagen. Hij kwam uit een museum."
  },
  {
   "id": 941,
@@ -7812,7 +8249,8 @@
    "Jared Leto",
    "Willem Dafoe"
   ],
-  "correctIndex": 1
+  "correctIndex": 1,
+  "explanation": "Hij zat elke draaidag uren in de make-up en was volledig onherkenbaar."
  },
  {
   "id": 942,
@@ -7825,7 +8263,8 @@
    "Squid Game",
    "Sweet Home"
   ],
-  "correctIndex": 2
+  "correctIndex": 2,
+  "explanation": "De maker liep er tien jaar mee rond voordat iemand het wilde maken."
  },
  {
   "id": 943,
@@ -7838,7 +8277,8 @@
    "Cleopatra",
    "The Ten Commandments"
   ],
-  "correctIndex": 1
+  "correctIndex": 1,
+  "explanation": "Aan de wagenrace werd maandenlang gewerkt, met duizenden figuranten."
  },
  {
   "id": 944,
@@ -7864,7 +8304,8 @@
    "Ennio Morricone",
    "Howard Shore"
   ],
-  "correctIndex": 1
+  "correctIndex": 1,
+  "explanation": "Hij schreef ook de muziek van Jaws, Indiana Jones, Jurassic Park en Harry Potter."
  },
  {
   "id": 947,
@@ -7877,7 +8318,8 @@
    "Rob Lowe",
    "Tom Cruise"
   ],
-  "correctIndex": 0
+  "correctIndex": 0,
+  "explanation": "'Wax on, wax off' is in Hollywood nog steeds een begrip."
  },
  {
   "id": 948,
@@ -7890,7 +8332,8 @@
    "Full Metal Jacket",
    "Barry Lyndon"
   ],
-  "correctIndex": 1
+  "correctIndex": 1,
+  "explanation": "Kubrick trok de film zelf terug uit de Britse bioscopen. Daar was hij pas na zijn dood weer te zien."
  },
  {
   "id": 949,
@@ -7903,7 +8346,8 @@
    "Aaron Sorkin",
    "J.J. Abrams"
   ],
-  "correctIndex": 0
+  "correctIndex": 0,
+  "explanation": "Hij schreef eerder voor The X-Files."
  },
  {
   "id": 950,
@@ -7929,7 +8373,8 @@
    "Jake Gyllenhaal",
    "Edward Norton"
   ],
-  "correctIndex": 0
+  "correctIndex": 0,
+  "explanation": "Leonardo DiCaprio was eerder voor de rol in beeld."
  },
  {
   "id": 953,
@@ -7942,7 +8387,8 @@
    "The Artist",
    "Moonlight"
   ],
-  "correctIndex": 1
+  "correctIndex": 1,
+  "explanation": "Op het podium werd eerst per ongeluk deze film als Beste Film genoemd. Het was Moonlight."
  },
  {
   "id": 954,
@@ -7968,7 +8414,8 @@
    "Terminator",
    "RoboCop"
   ],
-  "correctIndex": 1
+  "correctIndex": 1,
+  "explanation": "Het bedrijf duikt ook op in latere films uit de reeks."
  },
  {
   "id": 956,
@@ -7994,7 +8441,8 @@
    "Equilibrium",
    "Gattaca"
   ],
-  "correctIndex": 1
+  "correctIndex": 1,
+  "explanation": "Voor bullet time stond er een kring van ruim honderd camera's om de acteur."
  },
  {
   "id": 958,
@@ -8007,7 +8455,8 @@
    "Colin Farrell",
    "Gerard Butler"
   ],
-  "correctIndex": 1
+  "correctIndex": 1,
+  "explanation": "Later won hij een Oscar als de Joker."
  },
  {
   "id": 959,
@@ -8020,7 +8469,8 @@
    "Archer",
    "Futurama"
   ],
-  "correctIndex": 1
+  "correctIndex": 1,
+  "explanation": "Zijn stem komt van Will Arnett."
  },
  {
   "id": 960,
@@ -8033,7 +8483,8 @@
    "Juno",
    "Atonement"
   ],
-  "correctIndex": 0
+  "correctIndex": 0,
+  "explanation": "Er zit vrijwel geen muziek in de hele film."
  },
  {
   "id": 961,
@@ -8046,7 +8497,8 @@
    "Danny Boyle",
    "Christopher Nolan"
   ],
-  "correctIndex": 0
+  "correctIndex": 0,
+  "explanation": "De openingsscène werd 99 keer opgenomen."
  },
  {
   "id": 962,
@@ -8059,7 +8511,8 @@
    "Vin Diesel",
    "Jason Statham"
   ],
-  "correctIndex": 0
+  "correctIndex": 0,
+  "explanation": "De film werd bijna helemaal in een studio in Montreal opgenomen, voor een blauw scherm."
  },
  {
   "id": 963,
@@ -8072,7 +8525,8 @@
    "Halo",
    "The Witcher"
   ],
-  "correctIndex": 1
+  "correctIndex": 1,
+  "explanation": "De paddenstoel uit de serie bestaat echt, maar besmet alleen insecten."
  },
  {
   "id": 964,
@@ -8085,7 +8539,8 @@
    "The Lighthouse",
    "Birdman"
   ],
-  "correctIndex": 0
+  "correctIndex": 0,
+  "explanation": "Het was de eerste bijna geluidloze winnaar sinds de allereerste Oscaruitreiking."
  },
  {
   "id": 965,
@@ -8098,7 +8553,8 @@
    "Kevin Costner",
    "Tom Hanks"
   ],
-  "correctIndex": 1
+  "correctIndex": 1,
+  "explanation": "De film flopte in de bioscoop en werd later een van de populairste ooit."
  },
  {
   "id": 966,
@@ -8111,7 +8567,8 @@
    "Fringe",
    "Westworld"
   ],
-  "correctIndex": 0
+  "correctIndex": 0,
+  "explanation": "De eerste aflevering was destijds een van de duurste ooit gemaakt."
  },
  {
   "id": 968,
@@ -8124,7 +8581,8 @@
    "Steve Buscemi",
    "Bill Murray"
   ],
-  "correctIndex": 0
+  "correctIndex": 0,
+  "explanation": "Veel kleren in de film waren gewoon uit zijn eigen kast."
  },
  {
   "id": 969,
@@ -8150,7 +8608,8 @@
    "Tobey Maguire",
    "Orlando Bloom"
   ],
-  "correctIndex": 0
+  "correctIndex": 0,
+  "explanation": "Hij mocht na afloop een van de ringen houden."
  },
  {
   "id": 973,
@@ -8163,7 +8622,8 @@
    "The Grand Budapest Hotel",
    "Whiplash"
   ],
-  "correctIndex": 1
+  "correctIndex": 1,
+  "explanation": "De film is zo gemonteerd dat het bijna één lang shot lijkt."
  },
  {
   "id": 974,
@@ -8176,7 +8636,8 @@
    "James Franco",
    "Alfred Molina"
   ],
-  "correctIndex": 1
+  "correctIndex": 1,
+  "explanation": "Hij is ook de tirannieke muziekleraar uit Whiplash."
  },
  {
   "id": 977,
@@ -8189,7 +8650,8 @@
    "Denemarken",
    "Finland"
   ],
-  "correctIndex": 1
+  "correctIndex": 1,
+  "explanation": "De naam bestaat uit hun voorletters. Het was ook een merk ingelegde haring."
  },
  {
   "id": 978,
@@ -8202,7 +8664,8 @@
    "The Beatles",
    "Led Zeppelin"
   ],
-  "correctIndex": 0
+  "correctIndex": 0,
+  "explanation": "Het album stond in totaal meer dan negenhonderd weken in de Amerikaanse hitlijst."
  },
  {
   "id": 979,
@@ -8215,7 +8678,8 @@
    "Johnny Cash",
    "Neil Young"
   ],
-  "correctIndex": 0
+  "correctIndex": 0,
+  "explanation": "Hij kreeg in 2016 de Nobelprijs voor de Literatuur."
  },
  {
   "id": 981,
@@ -8228,7 +8692,8 @@
    "Neil Diamond",
    "Billy Joel"
   ],
-  "correctIndex": 1
+  "correctIndex": 1,
+  "explanation": "Veel mensen horen een feestnummer, maar het is een aanklacht over Vietnam-veteranen."
  },
  {
   "id": 984,
@@ -8254,7 +8719,8 @@
    "Journey",
    "Lynyrd Skynyrd"
   ],
-  "correctIndex": 0
+  "correctIndex": 0,
+  "explanation": "Met een gitaarsolo van ruim twee minuten aan het eind."
  },
  {
   "id": 986,
@@ -8267,7 +8733,8 @@
    "Bach",
    "Tchaikovsky"
   ],
-  "correctIndex": 1
+  "correctIndex": 1,
+  "explanation": "Het werd pas veertig jaar na zijn dood uitgegeven."
  },
  {
   "id": 987,
@@ -8280,7 +8747,8 @@
    "Sam Cooke",
    "Stevie Wonder"
   ],
-  "correctIndex": 0
+  "correctIndex": 0,
+  "explanation": "Hij noemde zichzelf ook 'the hardest working man in show business'."
  },
  {
   "id": 988,
@@ -8293,7 +8761,8 @@
    "The Black Eyed Peas",
    "MGMT"
   ],
-  "correctIndex": 1
+  "correctIndex": 1,
+  "explanation": "'Shake it like a Polaroid picture'? Polaroid raadde juist af om foto's te schudden."
  },
  {
   "id": 989,
@@ -8306,7 +8775,8 @@
    "Ringo Starr",
    "George Harrison"
   ],
-  "correctIndex": 0
+  "correctIndex": 0,
+  "explanation": "De melodie kwam in een droom. De eerste werktekst ging over roerei."
  },
  {
   "id": 990,
@@ -8319,7 +8789,8 @@
    "Prince Johnson",
    "Prince Carter"
   ],
-  "correctIndex": 0
+  "correctIndex": 0,
+  "explanation": "Vernoemd naar de jazzband van zijn vader, het Prince Rogers Trio."
  },
  {
   "id": 991,
@@ -8332,7 +8803,8 @@
    "Alice in Chains",
    "Soundgarden"
   ],
-  "correctIndex": 0
+  "correctIndex": 0,
+  "explanation": "De baby van de hoes spande later een rechtszaak aan. Die verloor hij."
  },
  {
   "id": 992,
@@ -8345,7 +8817,8 @@
    "Puccini",
    "Wagner"
   ],
-  "correctIndex": 1
+  "correctIndex": 1,
+  "explanation": "Hij overleed drie maanden na de première en heeft het succes nooit meegemaakt."
  },
  {
   "id": 993,
@@ -8358,7 +8831,8 @@
    "Bach",
    "Haydn"
   ],
-  "correctIndex": 2
+  "correctIndex": 2,
+  "explanation": "Hij had twintig kinderen."
  },
  {
   "id": 995,
@@ -8384,7 +8858,8 @@
    "Aerosmith",
    "Metallica"
   ],
-  "correctIndex": 0
+  "correctIndex": 0,
+  "explanation": "De beroemde openingsriff was volgens gitarist Slash eigenlijk een oefening."
  },
  {
   "id": 998,
@@ -8397,7 +8872,8 @@
    "Def Leppard",
    "Van Halen"
   ],
-  "correctIndex": 0
+  "correctIndex": 0,
+  "explanation": "Een eerbetoon aan zanger Bon Scott, die kort daarvoor was overleden."
  },
  {
   "id": 1001,
@@ -8423,7 +8899,8 @@
    "Pink Floyd",
    "The Who"
   ],
-  "correctIndex": 1
+  "correctIndex": 1,
+  "explanation": "De hoesfoto was in tien minuten klaar, op een echt zebrapad voor de studio."
  },
  {
   "id": 1003,
@@ -8436,7 +8913,8 @@
    "Elton John",
    "Bob Dylan"
   ],
-  "correctIndex": 0
+  "correctIndex": 0,
+  "explanation": "De witte vleugel uit de clip werd wereldberoemd."
  },
  {
   "id": 1004,
@@ -8449,7 +8927,8 @@
    "Mandy Moore",
    "Jessica Simpson"
   ],
-  "correctIndex": 1
+  "correctIndex": 1,
+  "explanation": "Het nummer werd eerst aangeboden aan TLC. Die zeiden nee."
  },
  {
   "id": 1005,
@@ -8462,7 +8941,8 @@
    "Ariana Grande",
    "Dua Lipa"
   ],
-  "correctIndex": 0
+  "correctIndex": 0,
+  "explanation": "Het album is genoemd naar haar geboortejaar."
  },
  {
   "id": 1006,
@@ -8488,7 +8968,8 @@
    "Sting",
    "Morrissey"
   ],
-  "correctIndex": 0
+  "correctIndex": 0,
+  "explanation": "Zijn echte naam is Paul Hewson. De bijnaam komt van een winkel in gehoorapparaten."
  },
  {
   "id": 1008,
@@ -8501,7 +8982,8 @@
    "Eminem",
    "Kanye West"
   ],
-  "correctIndex": 2
+  "correctIndex": 2,
+  "explanation": "Marshall Mathers is zijn echte naam. Eminem komt van M en M."
  },
  {
   "id": 1010,
@@ -8514,7 +8996,8 @@
    "The Rolling Stones",
    "ABBA"
   ],
-  "correctIndex": 0
+  "correctIndex": 0,
+  "explanation": "Tijdens de opnames gingen vrijwel alle bandleden uit elkaar. Je hoort het terug."
  },
  {
   "id": 1014,
@@ -8527,7 +9010,8 @@
    "Blur",
    "The Cure"
   ],
-  "correctIndex": 1
+  "correctIndex": 1,
+  "explanation": "De band speelde het jarenlang bijna nooit live."
  },
  {
   "id": 1015,
@@ -8553,7 +9037,8 @@
    "Brian May",
    "Elton John"
   ],
-  "correctIndex": 1
+  "correctIndex": 1,
+  "explanation": "Hij werd geboren als Farrokh Bulsara op Zanzibar."
  },
  {
   "id": 1017,
@@ -8579,7 +9064,8 @@
    "Schubert",
    "Brahms"
   ],
-  "correctIndex": 1
+  "correctIndex": 1,
+  "explanation": "De melodie is nu het Europese volkslied."
  },
  {
   "id": 1019,
@@ -8618,7 +9104,8 @@
    "Pearl Jam",
    "Guns N' Roses"
   ],
-  "correctIndex": 0
+  "correctIndex": 0,
+  "explanation": "Zanger James Hetfield schreef het eerst alleen voor zichzelf."
  },
  {
   "id": 1024,
@@ -8631,7 +9118,8 @@
    "Madonna",
    "Stevie Wonder"
   ],
-  "correctIndex": 1
+  "correctIndex": 1,
+  "explanation": "Zeven daarvan kreeg hij voor Thriller."
  },
  {
   "id": 1025,
@@ -8670,7 +9158,8 @@
    "Bee Gees",
    "The Carpenters"
   ],
-  "correctIndex": 0
+  "correctIndex": 0,
+  "explanation": "Het nummer was voor het eerst op tv te zien rond het huwelijk van de Zweedse koning."
  },
  {
   "id": 1028,
@@ -8683,7 +9172,8 @@
    "Lana Del Rey",
    "Florence Welch"
   ],
-  "correctIndex": 0
+  "correctIndex": 0,
+  "explanation": "Ze won in één avond vijf Grammy's voor dit album."
  },
  {
   "id": 1030,
@@ -8696,7 +9186,8 @@
    "Chopin",
    "Liszt"
   ],
-  "correctIndex": 1
+  "correctIndex": 1,
+  "explanation": "Die naam bedacht een dichter, jaren na zijn dood."
  },
  {
   "id": 1031,
@@ -8748,7 +9239,8 @@
    "Frank Ocean",
    "Tyler, The Creator"
   ],
-  "correctIndex": 0
+  "correctIndex": 0,
+  "explanation": "Een nummer van het album werd een lijflied van de Black Lives Matter-beweging."
  },
  {
   "id": 1036,
@@ -8761,7 +9253,8 @@
    "The Cure",
    "Simple Minds"
   ],
-  "correctIndex": 0
+  "correctIndex": 0,
+  "explanation": "Vernoemd naar een boom in de woestijn van Californië."
  },
  {
   "id": 1038,
@@ -8774,7 +9267,8 @@
    "Prokofiev",
    "Rachmaninov"
   ],
-  "correctIndex": 0
+  "correctIndex": 0,
+  "explanation": "Bij de première was het stuk geen succes."
  },
  {
   "id": 1039,
@@ -8800,7 +9294,8 @@
    "Depeche Mode",
    "Pet Shop Boys"
   ],
-  "correctIndex": 0
+  "correctIndex": 0,
+  "explanation": "De clip werd met de hand getekend, met duizenden losse tekeningen."
  },
  {
   "id": 1041,
@@ -8813,7 +9308,8 @@
    "The Chemical Brothers",
    "Disclosure"
   ],
-  "correctIndex": 0
+  "correctIndex": 0,
+  "explanation": "Het duo ging in 2021 uit elkaar, met een filmpje waarin een van de twee ontploft."
  },
  {
   "id": 1042,
@@ -8826,7 +9322,8 @@
    "Robert Plant",
    "David Bowie"
   ],
-  "correctIndex": 0
+  "correctIndex": 0,
+  "explanation": "Zijn graf in Parijs is nog steeds een bedevaartsoord."
  },
  {
   "id": 1043,
@@ -8839,7 +9336,8 @@
    "Future",
    "Travis Scott"
   ],
-  "correctIndex": 0
+  "correctIndex": 0,
+  "explanation": "Hij won in 2018 als eerste rapper de Pulitzerprijs."
  },
  {
   "id": 1044,
@@ -8891,7 +9389,8 @@
    "Blur",
    "Oasis"
   ],
-  "correctIndex": 0
+  "correctIndex": 0,
+  "explanation": "Het nummer is opgebouwd uit meerdere losse stukken en duurt ruim zes minuten."
  },
  {
   "id": 1048,
@@ -8917,7 +9416,8 @@
    "Dr. Dre",
    "Nas"
   ],
-  "correctIndex": 0
+  "correctIndex": 0,
+  "explanation": "Het was het eerste rapnummer dat een Oscar won."
  },
  {
   "id": 1050,
@@ -8943,7 +9443,8 @@
    "Haydn",
    "Schubert"
   ],
-  "correctIndex": 0
+  "correctIndex": 0,
+  "explanation": "Zijn leerling Süssmayr maakte het af."
  },
  {
   "id": 1052,
@@ -8969,7 +9470,8 @@
    "Ramones",
    "Buzzcocks"
   ],
-  "correctIndex": 0
+  "correctIndex": 0,
+  "explanation": "Het bleef hun enige studioalbum."
  },
  {
   "id": 1055,
@@ -8995,7 +9497,8 @@
    "Chopin",
    "Liszt"
   ],
-  "correctIndex": 0
+  "correctIndex": 0,
+  "explanation": "Het ritme van de trommel herhaalt zich ruim een kwartier zonder te veranderen."
  },
  {
   "id": 1057,
@@ -9008,7 +9511,8 @@
    "Alicia Keys",
    "Mary J. Blige"
   ],
-  "correctIndex": 0
+  "correctIndex": 0,
+  "explanation": "De blazers komen uit een nummer van de Chi-Lites uit 1970."
  },
  {
   "id": 1059,
@@ -9021,7 +9525,8 @@
    "Rod Stewart",
    "David Bowie"
   ],
-  "correctIndex": 0
+  "correctIndex": 0,
+  "explanation": "Zijn echte naam is Reginald Dwight."
  },
  {
   "id": 1060,
@@ -9034,7 +9539,8 @@
    "Verdi",
    "Strauss"
   ],
-  "correctIndex": 0
+  "correctIndex": 0,
+  "explanation": "De première was nog geen drie maanden voor zijn dood."
  },
  {
   "id": 1061,
@@ -9060,7 +9566,8 @@
    "Pearl Jam",
    "Soundgarden"
   ],
-  "correctIndex": 0
+  "correctIndex": 0,
+  "explanation": "Het nummer werd opgenomen voordat de band een vaste drummer had. Dave Grohl drumde zelf."
  },
  {
   "id": 1063,
@@ -9112,7 +9619,8 @@
    "Mozart",
    "Strauss"
   ],
-  "correctIndex": 0
+  "correctIndex": 0,
+  "explanation": "Alle vier de opera's samen duren ongeveer vijftien uur."
  },
  {
   "id": 1067,
@@ -9138,7 +9646,8 @@
    "George Michael",
    "Leonard Cohen"
   ],
-  "correctIndex": 1
+  "correctIndex": 1,
+  "explanation": "Het verscheen op zijn 69e verjaardag, twee dagen voor zijn dood."
  },
  {
   "id": 1069,
@@ -9151,7 +9660,8 @@
    "Brian Eno",
    "Quincy Jones"
   ],
-  "correctIndex": 1
+  "correctIndex": 1,
+  "explanation": "Hij produceerde bijna al hun platen."
  },
  {
   "id": 1070,
@@ -9177,7 +9687,8 @@
    "Bruckner",
    "Brahms"
   ],
-  "correctIndex": 0
+  "correctIndex": 0,
+  "explanation": "Bekend als de openingsmuziek van 2001: A Space Odyssey."
  },
  {
   "id": 1072,
@@ -9216,7 +9727,8 @@
    "Pink Floyd",
    "Genesis"
   ],
-  "correctIndex": 0
+  "correctIndex": 0,
+  "explanation": "De titel komt van een film van de Marx Brothers."
  },
  {
   "id": 1075,
@@ -9229,7 +9741,8 @@
    "Stravinsky",
    "Rimsky-Korsakov"
   ],
-  "correctIndex": 0
+  "correctIndex": 0,
+  "explanation": "Hij was er zelf niet tevreden over. Nu is het een vaste kerstklassieker."
  },
  {
   "id": 1076,
@@ -9255,7 +9768,8 @@
    "Linkin Park",
    "Korn"
   ],
-  "correctIndex": 0
+  "correctIndex": 0,
+  "explanation": "Engelsen kochten het in 2009 massaal om de winnaar van The X Factor van de kerst-nummer-1 te houden."
  },
  {
   "id": 1078,
@@ -9281,7 +9795,8 @@
    "Debussy",
    "Ravel"
   ],
-  "correctIndex": 0
+  "correctIndex": 0,
+  "explanation": "De teksten zijn middeleeuws en gaan deels over drank, gokken en liefde."
  },
  {
   "id": 1081,
@@ -9307,7 +9822,8 @@
    "Phoebe Bridgers",
    "Adele"
   ],
-  "correctIndex": 0
+  "correctIndex": 0,
+  "explanation": "Het langste nummer dat ooit op nummer 1 stond in de VS."
  },
  {
   "id": 1083,
@@ -9320,7 +9836,8 @@
    "Brahms",
    "Schubert"
   ],
-  "correctIndex": 0
+  "correctIndex": 0,
+  "explanation": "In morse is kort-kort-kort-lang de letter V, van 'victory'. De BBC gebruikte het in de oorlog."
  },
  {
   "id": 1084,
@@ -9333,7 +9850,8 @@
    "Elliott Smith",
    "Damien Rice"
   ],
-  "correctIndex": 0
+  "correctIndex": 0,
+  "explanation": "Het bleef zijn enige studioalbum. Hij verdronk in 1997."
  },
  {
   "id": 1085,
@@ -9359,7 +9877,8 @@
    "The Cure",
    "The Smiths"
   ],
-  "correctIndex": 0
+  "correctIndex": 0,
+  "explanation": "'Losing my religion' is een uitdrukking uit het zuiden van de VS voor je geduld verliezen."
  },
  {
   "id": 1087,
@@ -9411,7 +9930,8 @@
    "Satie",
    "Chopin"
   ],
-  "correctIndex": 0
+  "correctIndex": 0,
+  "explanation": "De titel betekent 'maanlicht'."
  },
  {
   "id": 1092,
@@ -9424,7 +9944,8 @@
    "The Smiths",
    "New Order"
   ],
-  "correctIndex": 0
+  "correctIndex": 0,
+  "explanation": "Op de hoes staan de radiogolven van een pulsar."
  },
  {
   "id": 1093,
@@ -9437,7 +9958,8 @@
    "Annie Lennox",
    "Siouxsie Sioux"
   ],
-  "correctIndex": 0
+  "correctIndex": 0,
+  "explanation": "'Running Up That Hill' werd 37 jaar later opnieuw een hit, dankzij Stranger Things."
  },
  {
   "id": 1095,
@@ -9450,7 +9972,8 @@
    "Frankrijk",
    "Argentinië"
   ],
-  "correctIndex": 2
+  "correctIndex": 2,
+  "explanation": "In de finale wonnen ze met 4-2 van Kroatië."
  },
  {
   "id": 1097,
@@ -9463,7 +9986,8 @@
    "Rugby",
    "Cricket"
   ],
-  "correctIndex": 0
+  "correctIndex": 0,
+  "explanation": "Mogelijk van het Franse 'l'oeuf', het ei, omdat een nul daarop lijkt. Zeker weet niemand het."
  },
  {
   "id": 1098,
@@ -9476,7 +10000,8 @@
    "Michael Jordan",
    "Shaquille O'Neal"
   ],
-  "correctIndex": 2
+  "correctIndex": 2,
+  "explanation": "Op zijn middelbare school haalde hij ooit de selectie van het eerste team niet."
  },
  {
   "id": 1099,
@@ -9489,7 +10014,8 @@
    "Chris Froome",
    "Miguel Indurain"
   ],
-  "correctIndex": 0
+  "correctIndex": 0,
+  "explanation": "Hij gaf het toe in een interview met Oprah Winfrey."
  },
  {
   "id": 1100,
@@ -9502,7 +10028,8 @@
    "American football",
    "Baseball"
   ],
-  "correctIndex": 1
+  "correctIndex": 1,
+  "explanation": "Winnaars mogen de beker een dag mee naar huis nemen. Er is uit gegeten, gedronken en in gedoopt."
  },
  {
   "id": 1101,
@@ -9515,7 +10042,8 @@
    "Yohan Blake",
    "Justin Gatlin"
   ],
-  "correctIndex": 0
+  "correctIndex": 0,
+  "explanation": "Zijn record van 9,58 seconden staat sinds 2009."
  },
  {
   "id": 1102,
@@ -9541,7 +10069,8 @@
    "Kjeld Nuis",
    "Ard Schenk"
   ],
-  "correctIndex": 0
+  "correctIndex": 0,
+  "explanation": "In 2010 liep hij op de 10 kilometer goud mis door een verkeerde wissel."
  },
  {
   "id": 1105,
@@ -9567,7 +10096,8 @@
    "Novak Djokovic",
    "Andy Murray"
   ],
-  "correctIndex": 2
+  "correctIndex": 2,
+  "explanation": "Het zijn er 24."
  },
  {
   "id": 1108,
@@ -9580,7 +10110,8 @@
    "Jon Jones",
    "Anderson Silva"
   ],
-  "correctIndex": 0
+  "correctIndex": 0,
+  "explanation": "Hij was loodgietersleerling voordat hij ging vechten."
  },
  {
   "id": 1109,
@@ -9593,7 +10124,8 @@
    "Feyenoord",
    "AZ"
   ],
-  "correctIndex": 2
+  "correctIndex": 2,
+  "explanation": "Onder trainer Arne Slot, die later naar Liverpool vertrok."
  },
  {
   "id": 1110,
@@ -9606,7 +10138,8 @@
    "Squash",
    "Cricket"
   ],
-  "correctIndex": 0
+  "correctIndex": 0,
+  "explanation": "De spelers moeten bijna helemaal in het wit, tot hun onderkleding toe."
  },
  {
   "id": 1111,
@@ -9619,7 +10152,8 @@
    "Brazilië",
    "Spanje"
   ],
-  "correctIndex": 1
+  "correctIndex": 1,
+  "explanation": "De finale tegen Frankrijk eindigde in 3-3 en werd beslist met strafschoppen."
  },
  {
   "id": 1112,
@@ -9645,7 +10179,8 @@
    "Carl Lewis",
    "Mark Spitz"
   ],
-  "correctIndex": 0
+  "correctIndex": 0,
+  "explanation": "In zijn hele carrière won hij 23 keer olympisch goud."
  },
  {
   "id": 1114,
@@ -9671,7 +10206,8 @@
    "Jelle Klaasen",
    "Danny Noppert"
   ],
-  "correctIndex": 0
+  "correctIndex": 0,
+  "explanation": "Zijn bijnaam is Mighty Mike."
  },
  {
   "id": 1116,
@@ -9697,7 +10233,8 @@
    "Evander Holyfield",
    "Lennox Lewis"
   ],
-  "correctIndex": 0
+  "correctIndex": 0,
+  "explanation": "Hij werd op zijn twintigste de jongste zwaargewichtkampioen ooit."
  },
  {
   "id": 1118,
@@ -9710,7 +10247,8 @@
    "Frankrijk",
    "Italië"
   ],
-  "correctIndex": 1
+  "correctIndex": 1,
+  "explanation": "Cristiano Ronaldo viel in de finale al vroeg geblesseerd uit."
  },
  {
   "id": 1119,
@@ -9775,7 +10313,8 @@
    "Tennis",
    "Polo"
   ],
-  "correctIndex": 0
+  "correctIndex": 0,
+  "explanation": "De winnaar krijgt een wijnkan. Er wordt dus ook echt uit gedronken."
  },
  {
   "id": 1124,
@@ -9788,7 +10327,8 @@
    "Mo Farah",
    "Haile Gebrselassie"
   ],
-  "correctIndex": 0
+  "correctIndex": 0,
+  "explanation": "In 2019 liep hij al eens onder de twee uur, maar dat telde niet als officieel record."
  },
  {
   "id": 1125,
@@ -9801,7 +10341,8 @@
    "Kylian Mbappé",
    "Kevin De Bruyne"
   ],
-  "correctIndex": 0
+  "correctIndex": 0,
+  "explanation": "Het was zijn achtste."
  },
  {
   "id": 1126,
@@ -9827,7 +10368,8 @@
    "Aaron Rodgers",
    "Josh Allen"
   ],
-  "correctIndex": 1
+  "correctIndex": 1,
+  "explanation": "Hij was toen 43 jaar oud."
  },
  {
   "id": 1129,
@@ -9853,7 +10395,8 @@
    "Polo",
    "Waterpolo"
   ],
-  "correctIndex": 0
+  "correctIndex": 0,
+  "explanation": "Een van de oudste sportwedstrijden die nog bestaan: sinds 1851."
  },
  {
   "id": 1131,
@@ -9905,7 +10448,8 @@
    "Phil Mickelson",
    "Jordan Spieth"
   ],
-  "correctIndex": 1
+  "correctIndex": 1,
+  "explanation": "Zijn vorige majorzege was elf jaar eerder."
  },
  {
   "id": 1135,
@@ -9931,7 +10475,8 @@
    "Zuid-Afrika",
    "Frankrijk"
   ],
-  "correctIndex": 2
+  "correctIndex": 2,
+  "explanation": "Met één punt verschil: 12-11 tegen Nieuw-Zeeland."
  },
  {
   "id": 1137,
@@ -9963,14 +10508,15 @@
   "id": 1139,
   "category": "Sport",
   "difficulty": "Easy",
-  "question": "Welke toernooi wordt gespeeld op gravel in Parijs?",
+  "question": "Welk toernooi wordt gespeeld op gravel in Parijs?",
   "options": [
    "Wimbledon",
    "US Open",
    "Australian Open",
    "Roland Garros"
   ],
-  "correctIndex": 3
+  "correctIndex": 3,
+  "explanation": "Roland Garros was geen tennisser, maar een piloot."
  },
  {
   "id": 1140,
@@ -9983,7 +10529,8 @@
    "Napoli",
    "Inter"
   ],
-  "correctIndex": 2
+  "correctIndex": 2,
+  "explanation": "De eerste titel sinds de tijd van Maradona, 33 jaar eerder."
  },
  {
   "id": 1141,
@@ -10009,7 +10556,8 @@
    "Muhammad Ali",
    "George Foreman"
   ],
-  "correctIndex": 2
+  "correctIndex": 2,
+  "explanation": "Hij weigerde de dienstplicht en mocht daardoor jaren niet boksen."
  },
  {
   "id": 1143,
@@ -10048,7 +10596,8 @@
    "Engeland",
    "Pakistan"
   ],
-  "correctIndex": 2
+  "correctIndex": 2,
+  "explanation": "De finale was zo gelijk dat de winnaar werd bepaald op aantal boundaries."
  },
  {
   "id": 1146,
@@ -10087,7 +10636,8 @@
    "Mathieu van der Poel",
    "Mads Pedersen"
   ],
-  "correctIndex": 2
+  "correctIndex": 2,
+  "explanation": "Zijn opa was Raymond Poulidor, de eeuwige tweede van de Tour."
  },
  {
   "id": 1149,
@@ -10126,7 +10676,8 @@
    "Daniil Medvedev",
    "Nick Kyrgios"
   ],
-  "correctIndex": 0
+  "correctIndex": 0,
+  "explanation": "Hij versloeg Djokovic in vijf sets."
  },
  {
   "id": 1152,
@@ -10191,7 +10742,8 @@
    "LeBron James",
    "James Harden"
   ],
-  "correctIndex": 2
+  "correctIndex": 2,
+  "explanation": "Dat record stond bijna 39 jaar."
  },
  {
   "id": 1158,
@@ -10204,7 +10756,8 @@
    "Nederland",
    "Brazilië"
   ],
-  "correctIndex": 1
+  "correctIndex": 1,
+  "explanation": "Ten koste van Oranje, met een goal in de verlenging."
  },
  {
   "id": 1159,
@@ -10217,7 +10770,8 @@
    "Sebastian Vettel",
    "Lewis Hamilton"
   ],
-  "correctIndex": 0
+  "correctIndex": 0,
+  "explanation": "Hij brak de reeks van Michael Schumacher, die vijf keer op rij had gewonnen."
  },
  {
   "id": 1160,
@@ -10230,7 +10784,8 @@
    "Steffi Graf",
    "Novak Djokovic"
   ],
-  "correctIndex": 2
+  "correctIndex": 2,
+  "explanation": "Dat lukte haar in 1988."
  },
  {
   "id": 1161,
@@ -10243,7 +10798,8 @@
    "Ajax",
    "AZ"
   ],
-  "correctIndex": 2
+  "correctIndex": 2,
+  "explanation": "In de laatste seconden van de blessuretijd ging het mis tegen Tottenham."
  },
  {
   "id": 1162,
@@ -10282,7 +10838,8 @@
    "Usain Bolt",
    "Asbel Kiprop"
   ],
-  "correctIndex": 0
+  "correctIndex": 0,
+  "explanation": "In een wereldrecord, vanaf de kop gelopen."
  },
  {
   "id": 1165,
@@ -10308,7 +10865,8 @@
    "Arnold Palmer",
    "Rory McIlroy"
   ],
-  "correctIndex": 1
+  "correctIndex": 1,
+  "explanation": "Achttien majors. Tiger Woods staat op vijftien."
  },
  {
   "id": 1167,
@@ -10334,7 +10892,8 @@
    "Sifan Hassan",
    "Lieke Klaver"
   ],
-  "correctIndex": 2
+  "correctIndex": 2,
+  "explanation": "Ze won ook nog brons op de 1500 meter. In één heat viel ze, stond op en won alsnog."
  },
  {
   "id": 1169,
@@ -10347,7 +10906,8 @@
    "Philadelphia Eagles",
    "Seattle Seahawks"
   ],
-  "correctIndex": 0
+  "correctIndex": 0,
+  "explanation": "Nog nooit werd een grotere achterstand ingehaald in een Super Bowl."
  },
  {
   "id": 1170,
@@ -10373,7 +10933,8 @@
    "Stan Wawrinka",
    "Andy Murray"
   ],
-  "correctIndex": 1
+  "correctIndex": 1,
+  "explanation": "Hij won het toernooi dat jaar zonder een set te verliezen."
  },
  {
   "id": 1172,
@@ -10386,7 +10947,8 @@
    "Frankrijk",
    "Denemarken"
   ],
-  "correctIndex": 0
+  "correctIndex": 0,
+  "explanation": "Het was de eerste wereldtitel voor de Nederlandse handbalsters."
  },
  {
   "id": 1173,
@@ -10490,7 +11052,8 @@
    "Leicester City",
    "Tottenham"
   ],
-  "correctIndex": 2
+  "correctIndex": 2,
+  "explanation": "Bij de bookmakers stond vooraf 5000 tegen 1."
  },
  {
   "id": 1182,
@@ -10503,7 +11066,8 @@
    "Sam Kendricks",
    "Armand Marchand"
   ],
-  "correctIndex": 0
+  "correctIndex": 0,
+  "explanation": "Hij verbetert het record bijna altijd met precies één centimeter."
  },
  {
   "id": 1183,
@@ -10542,7 +11106,8 @@
    "Italië",
    "Brazilië"
   ],
-  "correctIndex": 1
+  "correctIndex": 1,
+  "explanation": "Er deden maar dertien landen mee, en de meeste Europeanen kwamen met de boot."
  },
  {
   "id": 1186,
@@ -10555,7 +11120,8 @@
    "Jesse Owens",
    "Mo Farah"
   ],
-  "correctIndex": 0
+  "correctIndex": 0,
+  "explanation": "Zijn laatste goud haalde hij op zijn 35e."
  },
  {
   "id": 1187,
@@ -10568,7 +11134,8 @@
    "Gilles Villeneuve",
    "Riccardo Paletti"
   ],
-  "correctIndex": 0
+  "correctIndex": 0,
+  "explanation": "In zijn auto lag een Oostenrijkse vlag, ter ere van Roland Ratzenberger, die een dag eerder verongelukte."
  },
  {
   "id": 1188,
@@ -10581,7 +11148,8 @@
    "Benfica",
    "Ajax"
   ],
-  "correctIndex": 1
+  "correctIndex": 1,
+  "explanation": "Ze wonnen meteen ook de vier edities daarna."
  },
  {
   "id": 1189,
@@ -10607,7 +11175,8 @@
    "John McEnroe",
    "Jimmy Connors"
   ],
-  "correctIndex": 0
+  "correctIndex": 0,
+  "explanation": "Hij deed het twee keer: ook al in 1962."
  },
  {
   "id": 1191,
@@ -10620,7 +11189,8 @@
    "Duitsland",
    "Zweden"
   ],
-  "correctIndex": 1
+  "correctIndex": 1,
+  "explanation": "Ze vervingen Joegoslavië. Spelers werden van vakantie teruggeroepen."
  },
  {
   "id": 1192,
@@ -10659,7 +11229,8 @@
    "PSV",
    "AZ"
   ],
-  "correctIndex": 1
+  "correctIndex": 1,
+  "explanation": "Een jaar eerder dan de eerste van Ajax."
  },
  {
   "id": 1195,
@@ -10672,7 +11243,8 @@
    "Engeland",
    "Australië"
   ],
-  "correctIndex": 1
+  "correctIndex": 1,
+  "explanation": "Nelson Mandela reikte de beker uit in een Springbokshirt. De film Invictus gaat erover."
  },
  {
   "id": 1196,
@@ -10698,7 +11270,8 @@
    "Chelsea",
    "Barcelona"
   ],
-  "correctIndex": 1
+  "correctIndex": 1,
+  "explanation": "Bekend als het wonder van Istanbul."
  },
  {
   "id": 1198,
@@ -10711,7 +11284,8 @@
    "Bobby Fischer",
    "Magnus Carlsen"
   ],
-  "correctIndex": 2
+  "correctIndex": 2,
+  "explanation": "Zijn tegenstander Spasski applaudisseerde voor een van zijn partijen."
  },
  {
   "id": 1199,
@@ -10776,7 +11350,8 @@
    "Chelsea",
    "Liverpool"
   ],
-  "correctIndex": 1
+  "correctIndex": 1,
+  "explanation": "Het team kreeg de bijnaam The Invincibles en een gouden beker."
  },
  {
   "id": 1205,
@@ -10802,7 +11377,8 @@
    "Engeland",
    "Italië"
   ],
-  "correctIndex": 2
+  "correctIndex": 2,
+  "explanation": "De beker werd vooraf gestolen en gevonden door een hond: Pickles."
  },
  {
   "id": 1207,
@@ -10841,7 +11417,8 @@
    "Paavo Nurmi",
    "Kenenisa Bekele"
   ],
-  "correctIndex": 0
+  "correctIndex": 0,
+  "explanation": "Hij liep op blote voeten."
  },
  {
   "id": 1210,
@@ -10867,7 +11444,8 @@
    "Juventus",
    "Real Madrid"
   ],
-  "correctIndex": 1
+  "correctIndex": 1,
+  "explanation": "Binnen twee minuten, tegen Bayern München."
  },
  {
   "id": 1213,
@@ -10880,7 +11458,8 @@
    "Italië",
    "Brazilië"
   ],
-  "correctIndex": 1
+  "correctIndex": 1,
+  "explanation": "Tegen Hongarije, dat in de groepsfase nog met 8-3 van ze had gewonnen."
  },
  {
   "id": 1215,
@@ -10906,7 +11485,8 @@
    "Hormoonproductie",
    "Spijsvertering"
   ],
-  "correctIndex": 1
+  "correctIndex": 1,
+  "explanation": "Eén rode bloedcel maakt in ongeveer een minuut een rondje door je lichaam."
  },
  {
   "id": 1218,
@@ -10932,7 +11512,8 @@
    "Butaan",
    "Ethen"
   ],
-  "correctIndex": 1
+  "correctIndex": 1,
+  "explanation": "Het ruikt nergens naar. De gaslucht wordt er expres aan toegevoegd."
  },
  {
   "id": 1220,
@@ -10958,7 +11539,8 @@
    "Kelvin",
    "Mohs"
   ],
-  "correctIndex": 1
+  "correctIndex": 1,
+  "explanation": "Elke stap omhoog is ongeveer dertig keer zoveel energie."
  },
  {
   "id": 1223,
@@ -10997,7 +11579,8 @@
    "Light Energy Driver",
    "Laser Emitting Diode"
   ],
-  "correctIndex": 0
+  "correctIndex": 0,
+  "explanation": "De uitvinders van de blauwe led kregen er in 2014 de Nobelprijs voor."
  },
  {
   "id": 1228,
@@ -11010,7 +11593,8 @@
    "CO2",
    "Argon"
   ],
-  "correctIndex": 1
+  "correctIndex": 1,
+  "explanation": "Ongeveer 78 procent. Zuurstof is maar 21 procent."
  },
  {
   "id": 1230,
@@ -11023,7 +11607,8 @@
    "9,81 m/s²",
    "24,8 m/s²"
   ],
-  "correctIndex": 2
+  "correctIndex": 2,
+  "explanation": "Een hamer en een veer vallen op de maan precies even snel. Dat is daar echt getest."
  },
  {
   "id": 1232,
@@ -11036,7 +11621,8 @@
    "Koolstof",
    "IJzeroxide"
   ],
-  "correctIndex": 0
+  "correctIndex": 0,
+  "explanation": "Gewoon zand dus."
  },
  {
   "id": 1233,
@@ -11049,7 +11635,8 @@
    "Pancreas",
    "Darm"
   ],
-  "correctIndex": 1
+  "correctIndex": 1,
+  "explanation": "Ongeveer één glas per anderhalf uur. Koffie en koude douches versnellen dat niet."
  },
  {
   "id": 1234,
@@ -11075,7 +11662,8 @@
    "A+",
    "B-"
   ],
-  "correctIndex": 1
+  "correctIndex": 1,
+  "explanation": "Maar mensen met O-negatief kunnen zelf alleen O-negatief ontvangen."
  },
  {
   "id": 1237,
@@ -11088,7 +11676,8 @@
    "Batterijtechnologie",
    "Vulkanologie"
   ],
-  "correctIndex": 1
+  "correctIndex": 1,
+  "explanation": "Afgekeken van bacteriën, die het tegen virussen gebruiken."
  },
  {
   "id": 1238,
@@ -11101,7 +11690,8 @@
    "Röntgen",
    "Radiogolven"
   ],
-  "correctIndex": 2
+  "correctIndex": 2,
+  "explanation": "Daarom gaat de laborant altijd even achter het muurtje staan."
  },
  {
   "id": 1239,
@@ -11114,7 +11704,8 @@
    "Vloeibaar → gas",
    "Vast → gas"
   ],
-  "correctIndex": 1
+  "correctIndex": 1,
+  "explanation": "Je koude bierglas doet het ook: dat water komt uit de lucht."
  },
  {
   "id": 1240,
@@ -11127,7 +11718,8 @@
    "Een snelheid",
    "Een massa"
   ],
-  "correctIndex": 1
+  "correctIndex": 1,
+  "explanation": "Bijna 9,5 biljoen kilometer."
  },
  {
   "id": 1241,
@@ -11153,7 +11745,8 @@
    "Uranus",
    "Neptunus"
   ],
-  "correctIndex": 1
+  "correctIndex": 1,
+  "explanation": "Ruim tweehonderd, en er komen er nog steeds bij."
  },
  {
   "id": 1243,
@@ -11179,7 +11772,8 @@
    "Neutrino",
    "Gluon"
   ],
-  "correctIndex": 1
+  "correctIndex": 1,
+  "explanation": "Van de zon naar de aarde doet licht er ruim acht minuten over."
  },
  {
   "id": 1245,
@@ -11192,20 +11786,22 @@
    "Alpha Centauri A",
    "Betelgeuze"
   ],
-  "correctIndex": 0
+  "correctIndex": 0,
+  "explanation": "Ruim vier lichtjaar. Met de snelste sonde doe je er duizenden jaren over."
  },
  {
   "id": 1246,
   "category": "Wetenschap",
   "difficulty": "Medium",
-  "question": "Hoeveel hartkamers heeft een mens?",
+  "question": "Hoeveel holtes heeft een mensenhart, kamers en boezems samen?",
   "options": [
    "2",
    "3",
    "4",
    "5"
   ],
-  "correctIndex": 2
+  "correctIndex": 2,
+  "explanation": "Twee boezems en twee kamers. Samen kloppen ze zo'n honderdduizend keer per dag."
  },
  {
   "id": 1247,
@@ -11231,7 +11827,8 @@
    "Buitenkern",
    "Binnenkern"
   ],
-  "correctIndex": 2
+  "correctIndex": 2,
+  "explanation": "Die stromende laag maakt het magnetische veld van de aarde."
  },
  {
   "id": 1250,
@@ -11244,7 +11841,8 @@
    "Mercurius",
    "Saturnus"
   ],
-  "correctIndex": 1
+  "correctIndex": 1,
+  "explanation": "En ook de avondster. Het is steeds dezelfde planeet."
  },
  {
   "id": 1251,
@@ -11257,7 +11855,8 @@
    "Druk",
    "Massa"
   ],
-  "correctIndex": 0
+  "correctIndex": 0,
+  "explanation": "Zo wordt met koolstof-14 de leeftijd van mummies bepaald."
  },
  {
   "id": 1252,
@@ -11270,7 +11869,8 @@
    "Derde wet van Newton",
    "Wet van Murphy"
   ],
-  "correctIndex": 2
+  "correctIndex": 2,
+  "explanation": "Daarom slaat een geweer terug en komt een raket vooruit."
  },
  {
   "id": 1254,
@@ -11322,7 +11922,8 @@
    "Paasstol",
    "Beschuit met muisjes"
   ],
-  "correctIndex": 1
+  "correctIndex": 1,
+  "explanation": "Op een schilderij van Aelbert Cuyp uit de zeventiende eeuw staat al een pan vol oliebollen."
  },
  {
   "id": 1258,
@@ -11348,7 +11949,8 @@
    "Het IJsselmeer",
    "De Noordzee"
   ],
-  "correctIndex": 3
+  "correctIndex": 3,
+  "explanation": "De eerste Nederlandse nieuwjaarsduik was in 1960 in Zandvoort."
  },
  {
   "id": 1260,
@@ -11387,7 +11989,8 @@
    "Bohemian Rhapsody",
    "Piano Man"
   ],
-  "correctIndex": 2
+  "correctIndex": 2,
+  "explanation": "Het nummer stond in de meeste edities op 1."
  },
  {
   "id": 1263,
@@ -11440,7 +12043,8 @@
    "New York",
    "Las Vegas"
   ],
-  "correctIndex": 2
+  "correctIndex": 2,
+  "explanation": "De bal is bedekt met duizenden kristallen en weegt ruim vijfduizend kilo."
  },
  {
   "id": 1267,
@@ -11481,7 +12085,8 @@
    "Een biervat",
    "Een brandblusser"
   ],
-  "correctIndex": 1
+  "correctIndex": 1,
+  "explanation": "Carbid met water geeft een brandbaar gas. De knal doet de rest."
  },
  {
   "id": 1270,
@@ -11508,7 +12113,8 @@
    "Groen",
    "Wit"
   ],
-  "correctIndex": 3
+  "correctIndex": 3,
+  "explanation": "Veel mensen springen om middernacht ook over zeven golven."
  },
  {
   "id": 1272,
@@ -11534,7 +12140,8 @@
    "Toon Hermans",
    "Youp van 't Hek"
   ],
-  "correctIndex": 1
+  "correctIndex": 1,
+  "explanation": "Zijn eerste was in 1954 op de radio."
  },
  {
   "id": 1274,
@@ -11547,7 +12154,8 @@
    "Rood",
    "Zwart"
   ],
-  "correctIndex": 2
+  "correctIndex": 2,
+  "explanation": "Volgens de traditie moet je het krijgen, niet zelf kopen."
  },
  {
   "id": 1275,
@@ -11560,7 +12168,8 @@
    "Stikstof",
    "Koolstofdioxide"
   ],
-  "correctIndex": 3
+  "correctIndex": 3,
+  "explanation": "In een fles zitten naar schatting tientallen miljoenen belletjes."
  },
  {
   "id": 1276,
@@ -11573,7 +12182,8 @@
    "Rat",
    "Tijger"
   ],
-  "correctIndex": 0
+  "correctIndex": 0,
+  "explanation": "Het Chinese nieuwjaar valt elk jaar op een andere datum, want het volgt de maan."
  },
  {
   "id": 1277,
@@ -11586,7 +12196,8 @@
    "Spanje",
    "Zwitserland"
   ],
-  "correctIndex": 1
+  "correctIndex": 1,
+  "explanation": "Alleen als de druiven uit de streek Champagne komen. Anders is het mousserende wijn."
  },
  {
   "id": 1278,
@@ -11627,7 +12238,8 @@
    "Burns Night",
    "Beltane"
   ],
-  "correctIndex": 0
+  "correctIndex": 0,
+  "explanation": "Wie na middernacht als eerste binnenkomt brengt geluk, liefst met whisky."
  },
  {
   "id": 1281,
@@ -11640,7 +12252,8 @@
    "2",
    "3"
   ],
-  "correctIndex": 1
+  "correctIndex": 1,
+  "explanation": "De druk in een champagnefles is ongeveer drie keer zo hoog als in een autoband."
  },
  {
   "id": 1282,
@@ -11695,7 +12308,8 @@
    "Juni",
    "November"
   ],
-  "correctIndex": 1
+  "correctIndex": 1,
+  "explanation": "En ze lopen er zo'n zeven jaar op ons achter."
  },
  {
   "id": 1286,
@@ -11708,7 +12322,8 @@
    "Het is een priemgetal",
    "Het is een palindroom"
   ],
-  "correctIndex": 2
+  "correctIndex": 2,
+  "explanation": "Het volgende jaar met een priemgetal is 2029."
  },
  {
   "id": 1287,
@@ -11735,7 +12350,8 @@
    "1925",
    "1946"
   ],
-  "correctIndex": 0
+  "correctIndex": 0,
+  "explanation": "De eerste bal was van ijzer en hout, met honderd gloeilampen."
  },
  {
   "id": 1289,
@@ -11748,7 +12364,8 @@
    "Fiji",
    "Paaseiland"
   ],
-  "correctIndex": 1
+  "correctIndex": 1,
+  "explanation": "Het ligt vlak bij Samoa, maar daar is het een hele dag later."
  },
  {
   "id": 1290,
@@ -11817,7 +12434,8 @@
    "D66",
    "GroenLinks-PvdA"
   ],
-  "correctIndex": 2
+  "correctIndex": 2,
+  "explanation": "Jetten was eerder minister voor Klimaat en Energie."
  },
  {
   "id": 1295,
@@ -11871,7 +12489,8 @@
    "Koeltekaart",
    "Graaiflatie"
   ],
-  "correctIndex": 2
+  "correctIndex": 2,
+  "explanation": "Een kaart waarop je ziet waar je tijdens een hittegolf verkoeling vindt."
  },
  {
   "id": 1299,
@@ -11925,7 +12544,8 @@
    "Italië",
    "Oostenrijk"
   ],
-  "correctIndex": 2
+  "correctIndex": 2,
+  "explanation": "In Milaan en Cortina, steden die honderden kilometers uit elkaar liggen."
  },
  {
   "id": 1303,
@@ -11951,7 +12571,8 @@
    "40",
    "64"
   ],
-  "correctIndex": 0
+  "correctIndex": 0,
+  "explanation": "Het was voor het eerst zo groot. Daarvoor waren het er 32."
  },
  {
   "id": 1305,
@@ -12043,7 +12664,8 @@
    "Fix You",
    "Jolene"
   ],
-  "correctIndex": 3
+  "correctIndex": 3,
+  "explanation": "Dolly Parton bracht het nummer uit in 1973."
  },
  {
   "id": 1312,
@@ -12096,7 +12718,8 @@
    "Tequila",
    "Rum"
   ],
-  "correctIndex": 3
+  "correctIndex": 3,
+  "explanation": "Hemingway wordt vaak genoemd als groot liefhebber, maar daar is weinig bewijs voor."
  },
  {
   "id": 1316,
@@ -12109,7 +12732,8 @@
    "Erwten",
    "Broccoli"
   ],
-  "correctIndex": 0
+  "correctIndex": 0,
+  "explanation": "De avocado is botanisch gezien een bes."
  },
  {
   "id": 1317,
@@ -12122,7 +12746,8 @@
    "Groen",
    "Paars"
   ],
-  "correctIndex": 1
+  "correctIndex": 1,
+  "explanation": "Aperol komt uit Padua en bestaat sinds 1919."
  },
  {
   "id": 1318,
@@ -12148,7 +12773,8 @@
    "Bavaria",
    "Heineken"
   ],
-  "correctIndex": 3
+  "correctIndex": 3,
+  "explanation": "De 'e' in het logo staat een beetje scheef, zodat het lijkt alsof hij lacht."
  },
  {
   "id": 1320,
@@ -12161,7 +12787,8 @@
    "Engeland",
    "Wales"
   ],
-  "correctIndex": 0
+  "correctIndex": 0,
+  "explanation": "In 1759 tekende Arthur Guinness een huurcontract voor negenduizend jaar."
  },
  {
   "id": 1321,
@@ -12174,7 +12801,8 @@
    "Sinaasappelsap",
    "Ginger ale"
   ],
-  "correctIndex": 1
+  "correctIndex": 1,
+  "explanation": "De naam betekent 'vrij Cuba' en verwijst naar de onafhankelijkheid van Spanje."
  },
  {
   "id": 1322,
@@ -12187,7 +12815,8 @@
    "Gouda",
    "Zwolle"
   ],
-  "correctIndex": 2
+  "correctIndex": 2,
+  "explanation": "Ooit gemaakt van bakkersresten: kruimels, met stroop aan elkaar geplakt."
  },
  {
   "id": 1323,
@@ -12200,7 +12829,8 @@
    "Prei",
    "Witte kool"
   ],
-  "correctIndex": 3
+  "correctIndex": 3,
+  "explanation": "Zeelui namen het mee tegen scheurbuik, want er zit vitamine C in."
  },
  {
   "id": 1324,
@@ -12227,7 +12857,8 @@
    "Anijs",
    "Komkommer"
   ],
-  "correctIndex": 1
+  "correctIndex": 1,
+  "explanation": "Ook het woord 'gin' komt van jenever."
  },
  {
   "id": 1326,
@@ -12254,7 +12885,8 @@
    "Fabriek Eerste Boterhammen",
    "De Ferdinand Bolstraat"
   ],
-  "correctIndex": 3
+  "correctIndex": 3,
+  "explanation": "Oprichter Johan de Borst wilde zijn bakkerij daar openen. Het werd een andere straat, de naam bleef."
  },
  {
   "id": 1328,
@@ -12295,7 +12927,8 @@
    "September",
    "November"
   ],
-  "correctIndex": 2
+  "correctIndex": 2,
+  "explanation": "Op de eerste zaterdag na 15 september. Het feest eindigt pas in oktober."
  },
  {
   "id": 1331,
@@ -12308,7 +12941,8 @@
    "Pruimen",
    "Rijst"
   ],
-  "correctIndex": 3
+  "correctIndex": 3,
+  "explanation": "Het wordt gebrouwen, dus eigenlijk lijkt het meer op bier dan op wijn."
  },
  {
   "id": 1332,
@@ -12321,7 +12955,8 @@
    "Zaden van een boom",
    "Knollen"
   ],
-  "correctIndex": 0
+  "correctIndex": 0,
+  "explanation": "Familie van erwten en bonen. Ze groeien bovendien onder de grond."
  },
  {
   "id": 1333,
@@ -12334,7 +12969,8 @@
    "Limoensap",
    "Triple sec"
   ],
-  "correctIndex": 1
+  "correctIndex": 1,
+  "explanation": "'Margarita' is ook het Spaanse woord voor madeliefje."
  },
  {
   "id": 1334,
@@ -12347,7 +12983,8 @@
    "Saffraan",
    "Kaneel"
   ],
-  "correctIndex": 2
+  "correctIndex": 2,
+  "explanation": "Elke krokus levert maar drie draadjes op, die met de hand geplukt worden."
  },
  {
   "id": 1335,
@@ -12360,7 +12997,8 @@
    "Frankrijk",
    "Spanje"
   ],
-  "correctIndex": 3
+  "correctIndex": 3,
+  "explanation": "'Cava' is Catalaans voor kelder."
  },
  {
   "id": 1336,
@@ -12373,7 +13011,8 @@
    "Licor 43",
    "Kahlúa"
   ],
-  "correctIndex": 0
+  "correctIndex": 0,
+  "explanation": "Het hert verwijst naar Sint-Hubertus, beschermheilige van de jagers."
  },
  {
   "id": 1337,
@@ -12386,7 +13025,8 @@
    "33 cl",
    "50 cl"
   ],
-  "correctIndex": 1
+  "correctIndex": 1,
+  "explanation": "Het buitenlandse flesje is meestal 33 cl. Nederland is hier de uitzondering."
  },
  {
   "id": 1338,
@@ -12399,7 +13039,8 @@
    "Watertje",
    "Winter"
   ],
-  "correctIndex": 2
+  "correctIndex": 2,
+  "explanation": "'Voda' is water, 'vodka' is het verkleinwoord."
  },
  {
   "id": 1339,
@@ -12426,7 +13067,8 @@
    "België",
    "Ierland"
   ],
-  "correctIndex": 0
+  "correctIndex": 0,
+  "explanation": "Al tientallen jaren onafgebroken. De stad Pilsen gaf zijn naam aan pils."
  },
  {
   "id": 1341,
@@ -12453,7 +13095,8 @@
    "Banaan",
    "Braam"
   ],
-  "correctIndex": 2
+  "correctIndex": 2,
+  "explanation": "En een aardbei is het juist niet. Botanici zijn geen leuke mensen op een feestje."
  },
  {
   "id": 1343,
@@ -12466,7 +13109,8 @@
    "Midori",
    "Absint"
   ],
-  "correctIndex": 3
+  "correctIndex": 3,
+  "explanation": "Het was in Nederland bijna honderd jaar verboden, tot 2005."
  },
  {
   "id": 1344,
@@ -12479,7 +13123,8 @@
    "Den Bosch",
    "Venlo"
   ],
-  "correctIndex": 0
+  "correctIndex": 0,
+  "explanation": "Hertog Jan zelf leefde in de dertiende eeuw en zou dol zijn geweest op bier."
  },
  {
   "id": 1345,
@@ -12520,7 +13165,8 @@
    "Mosterd met spinazie",
    "Mierikswortel met kleurstof"
   ],
-  "correctIndex": 3
+  "correctIndex": 3,
+  "explanation": "Echte wasabi is duur en verliest binnen een kwartier zijn smaak."
  },
  {
   "id": 1348,
@@ -12533,7 +13179,8 @@
    "5 jaar",
    "10 jaar"
   ],
-  "correctIndex": 0
+  "correctIndex": 0,
+  "explanation": "Wat onderweg uit het vat verdampt, heet 'the angel's share'."
  },
  {
   "id": 1349,
@@ -12546,7 +13193,8 @@
    "43",
    "99"
   ],
-  "correctIndex": 1
+  "correctIndex": 1,
+  "explanation": "Het precieze recept is geheim."
  },
  {
   "id": 1350,
@@ -12573,7 +13221,8 @@
    "1922",
    "1864"
   ],
-  "correctIndex": 3
+  "correctIndex": 3,
+  "explanation": "Hij was toen 22 jaar oud."
  },
  {
   "id": 1352,
@@ -12586,7 +13235,8 @@
    "Groen",
    "Zwart en wit"
   ],
-  "correctIndex": 0
+  "correctIndex": 0,
+  "explanation": "Oranje wortels werden vooral in Nederland populair."
  },
  {
   "id": 1353,
@@ -12612,7 +13262,8 @@
    "12",
    "14"
   ],
-  "correctIndex": 2
+  "correctIndex": 2,
+  "explanation": "Flevoland kwam er in 1986 als laatste bij."
  },
  {
   "id": 1355,
@@ -12625,7 +13276,8 @@
    "26 april",
    "27 april"
   ],
-  "correctIndex": 3
+  "correctIndex": 3,
+  "explanation": "Valt het op een zondag, dan vieren we het een dag eerder."
  },
  {
   "id": 1356,
@@ -12638,7 +13290,8 @@
    "Eindhoven",
    "Maastricht"
   ],
-  "correctIndex": 0
+  "correctIndex": 0,
+  "explanation": "De carnavalsvierders dragen er een boerenkiel."
  },
  {
   "id": 1357,
@@ -12651,7 +13304,8 @@
    "Marten Toonder",
    "Fiep Westendorp"
   ],
-  "correctIndex": 1
+  "correctIndex": 1,
+  "explanation": "Ze is ook in Japan razend populair."
  },
  {
   "id": 1358,
@@ -12690,7 +13344,8 @@
    "Ameland",
    "Vlieland"
   ],
-  "correctIndex": 0
+  "correctIndex": 0,
+  "explanation": "Het enige waddeneiland dat bij Noord-Holland hoort."
  },
  {
   "id": 1361,
@@ -12703,7 +13358,8 @@
    "De Hef",
    "Van Brienenoordbrug"
   ],
-  "correctIndex": 1
+  "correctIndex": 1,
+  "explanation": "De brug ging kort na de opening weer dicht, omdat hij bij wind en regen begon te trillen."
  },
  {
   "id": 1362,
@@ -12716,7 +13372,8 @@
    "André Hazes",
    "Lee Towers"
   ],
-  "correctIndex": 2
+  "correctIndex": 2,
+  "explanation": "Er staat een standbeeld van hem op de Albert Cuypmarkt."
  },
  {
   "id": 1363,
@@ -12729,7 +13386,8 @@
    "2012",
    "1997"
   ],
-  "correctIndex": 3
+  "correctIndex": 3,
+  "explanation": "Op 4 januari, met ruim zestienduizend deelnemers."
  },
  {
   "id": 1364,
@@ -12742,7 +13400,8 @@
    "Alkmaar",
    "Hoorn"
   ],
-  "correctIndex": 0
+  "correctIndex": 0,
+  "explanation": "Amsterdam is de hoofdstad van het land, maar niet van de provincie."
  },
  {
   "id": 1365,
@@ -12755,7 +13414,8 @@
    "Zeeland",
    "Drenthe"
   ],
-  "correctIndex": 1
+  "correctIndex": 1,
+  "explanation": "Daarvoor was het voor het grootste deel nog gewoon zee."
  },
  {
   "id": 1366,
@@ -12768,7 +13428,8 @@
    "Golden Earring",
    "Normaal"
   ],
-  "correctIndex": 2
+  "correctIndex": 2,
+  "explanation": "Het nummer werd honderden keren gecoverd, onder meer door U2 en R.E.M."
  },
  {
   "id": 1367,
@@ -12781,7 +13442,8 @@
    "Bokkenrijders",
    "Blauwvingers"
   ],
-  "correctIndex": 3
+  "correctIndex": 3,
+  "explanation": "Volgens het verhaal telden ze een enorme berg kleingeld na, betaald door Kampen, tot hun vingers blauw zagen."
  },
  {
   "id": 1368,
@@ -12807,7 +13469,8 @@
    "Helmond",
    "Oss"
   ],
-  "correctIndex": 1
+  "correctIndex": 1,
+  "explanation": "Vanwege Philips, dat er met gloeilampen begon."
  },
  {
   "id": 1370,
@@ -12820,7 +13483,8 @@
    "112 meter",
    "150 meter"
   ],
-  "correctIndex": 2
+  "correctIndex": 2,
+  "explanation": "Het schip tussen de toren en de kerk stortte in 1674 in bij een storm."
  },
  {
   "id": 1371,
@@ -12860,7 +13524,8 @@
    "25 kilometer",
    "50 kilometer"
   ],
-  "correctIndex": 1
+  "correctIndex": 1,
+  "explanation": "De dijk maakte van de Zuiderzee het IJsselmeer."
  },
  {
   "id": 1374,
@@ -12873,7 +13538,8 @@
    "John Frostbrug",
    "Pegasusbrug"
   ],
-  "correctIndex": 2
+  "correctIndex": 2,
+  "explanation": "De film werd niet in Arnhem opgenomen, maar in Deventer."
  },
  {
   "id": 1375,
@@ -12899,7 +13565,8 @@
    "Noord-Brabant",
    "Gelderland"
   ],
-  "correctIndex": 0
+  "correctIndex": 0,
+  "explanation": "Ruim 3,8 miljoen mensen."
  },
  {
   "id": 1377,
@@ -12912,7 +13579,8 @@
    "512 meter",
    "877 meter"
   ],
-  "correctIndex": 1
+  "correctIndex": 1,
+  "explanation": "Op de top raken Nederland, België en Duitsland elkaar."
  },
  {
   "id": 1378,
@@ -12952,7 +13620,8 @@
    "10",
    "21"
   ],
-  "correctIndex": 0
+  "correctIndex": 0,
+  "explanation": "De melodie geldt als een van de oudste volksliederen ter wereld."
  },
  {
   "id": 1381,
@@ -12965,7 +13634,8 @@
    "Venezuela",
    "Verenigde Staten"
   ],
-  "correctIndex": 1
+  "correctIndex": 1,
+  "explanation": "De enige landgrens tussen Nederland en Frankrijk."
  },
  {
   "id": 1382,
@@ -12991,7 +13661,8 @@
    "Idols",
    "Big Brother"
   ],
-  "correctIndex": 3
+  "correctIndex": 3,
+  "explanation": "Het programma is bedacht door het bedrijf van John de Mol."
  },
  {
   "id": 1384,
@@ -13004,7 +13675,8 @@
    "1964",
    "1971"
   ],
-  "correctIndex": 0
+  "correctIndex": 0,
+  "explanation": "De sprookjes werden getekend door Anton Pieck."
  },
  {
   "id": 1385,
@@ -13017,7 +13689,8 @@
    "De Christoffelberg op Curaçao",
    "De Euromast"
   ],
-  "correctIndex": 1
+  "correctIndex": 1,
+  "explanation": "Een slapende vulkaan van bijna negenhonderd meter."
  },
  {
   "id": 1386,
@@ -13030,7 +13703,8 @@
    "Tilburg",
    "Bergen op Zoom"
   ],
-  "correctIndex": 2
+  "correctIndex": 2,
+  "explanation": "Wevers bewaarden urine in kruiken. Die was nodig om wol te bewerken."
  },
  {
   "id": 1387,
@@ -13043,7 +13717,8 @@
    "220 meter",
    "185 meter"
   ],
-  "correctIndex": 3
+  "correctIndex": 3,
+  "explanation": "Eerst was hij 101 meter. De rest kwam er in 1970 bovenop."
  },
  {
   "id": 1388,
@@ -13056,7 +13731,8 @@
    "21 keer",
    "9 keer"
   ],
-  "correctIndex": 0
+  "correctIndex": 0,
+  "explanation": "De eerste officiële tocht was in 1909."
  },
  {
   "id": 1389,
@@ -13096,7 +13772,8 @@
    "Wilhelmus Rex",
    "Willem van Nassov"
   ],
-  "correctIndex": 3
+  "correctIndex": 3,
+  "explanation": "Zo'n verstopte naam heet een acrostichon."
  },
  {
   "id": 1392,
@@ -13109,7 +13786,8 @@
    "Kikker",
    "Giraffe"
   ],
-  "correctIndex": 0
+  "correctIndex": 0,
+  "explanation": "Twee voor de kieuwen en één voor de rest van het lichaam. Die laatste stopt als hij zwemt."
  },
  {
   "id": 1393,
@@ -13122,7 +13800,8 @@
    "Kangoeroe",
    "Dolfijn"
   ],
-  "correctIndex": 1
+  "correctIndex": 1,
+  "explanation": "Hij kan meer dan duizend jongen in één keer krijgen."
  },
  {
   "id": 1394,
@@ -13149,7 +13828,8 @@
    "Uil",
    "Kolibrie"
   ],
-  "correctIndex": 3
+  "correctIndex": 3,
+  "explanation": "Zijn vleugels slaan tot tachtig keer per seconde."
  },
  {
   "id": 1396,
@@ -13162,7 +13842,8 @@
    "Roze",
    "Grijs"
   ],
-  "correctIndex": 0
+  "correctIndex": 0,
+  "explanation": "En de haren zijn eigenlijk doorzichtig."
  },
  {
   "id": 1397,
@@ -13175,7 +13856,8 @@
    "Nessie",
    "De griffioen"
   ],
-  "correctIndex": 1
+  "correctIndex": 1,
+  "explanation": "Op het koninklijke wapen ligt hij aan een ketting."
  },
  {
   "id": 1398,
@@ -13188,7 +13870,8 @@
    "Speelkaarten",
    "Fietsen"
   ],
-  "correctIndex": 2
+  "correctIndex": 2,
+  "explanation": "Later probeerde het bedrijf ook een taxidienst en instantrijst."
  },
  {
   "id": 1399,
@@ -13215,7 +13898,8 @@
    "Slapeloosheid",
    "Hooikoorts"
   ],
-  "correctIndex": 0
+  "correctIndex": 0,
+  "explanation": "Mannen in het onderzoek wilden hun pillen opvallend vaak niet teruggeven."
  },
  {
   "id": 1401,
@@ -13228,7 +13912,8 @@
    "Regenkleding",
    "Isolatie voor ruimteschepen"
   ],
-  "correctIndex": 1
+  "correctIndex": 1,
+  "explanation": "Als isolatie voor broeikassen mislukte het ook. Pas als verpakking werd het een succes."
  },
  {
   "id": 1402,
@@ -13269,7 +13954,8 @@
    "Stembanden",
    "Oren"
   ],
-  "correctIndex": 0
+  "correctIndex": 0,
+  "explanation": "Zelfs onder een microscoop zijn ze lastig van de onze te onderscheiden."
  },
  {
   "id": 1405,
@@ -13282,7 +13968,8 @@
    "Trappen",
    "Driehoeken"
   ],
-  "correctIndex": 1
+  "correctIndex": 1,
+  "explanation": "Sommige hotels en flats slaan daarom de dertiende verdieping over."
  },
  {
   "id": 1406,
@@ -13295,7 +13982,8 @@
    "Zijn oog",
    "Zijn hart"
   ],
-  "correctIndex": 2
+  "correctIndex": 2,
+  "explanation": "Zo'n vijf centimeter groot. Het grootste oog van alle landdieren."
  },
  {
   "id": 1407,
@@ -13308,7 +13996,8 @@
    "J",
    "Q"
   ],
-  "correctIndex": 3
+  "correctIndex": 3,
+  "explanation": "Alle andere letters komen wel ergens voor. De Z zit bijvoorbeeld in Arizona."
  },
  {
   "id": 1408,
@@ -13321,7 +14010,8 @@
    "In zijn poten",
    "Hij heeft er geen"
   ],
-  "correctIndex": 0
+  "correctIndex": 0,
+  "explanation": "Of eigenlijk net erachter, in het kopborststuk."
  },
  {
   "id": 1409,
@@ -13334,7 +14024,8 @@
    "Snurken",
    "Ze slapen nooit"
   ],
-  "correctIndex": 1
+  "correctIndex": 1,
+  "explanation": "Ze houden er ook één oog bij open."
  },
  {
   "id": 1410,
@@ -13347,7 +14038,8 @@
    "Blauw",
    "Paars"
   ],
-  "correctIndex": 2
+  "correctIndex": 2,
+  "explanation": "Dat komt door koper in het bloed. Bij ons is het ijzer."
  },
  {
   "id": 1411,
@@ -13360,7 +14052,8 @@
    "Een gratis scheiding",
    "Het gewicht van je vrouw in bier"
   ],
-  "correctIndex": 3
+  "correctIndex": 3,
+  "explanation": "De populairste draagstijl heet de Estse: de vrouw hangt ondersteboven op de rug."
  },
  {
   "id": 1412,
@@ -13387,7 +14080,8 @@
    "Jupiter",
    "Neptunus"
   ],
-  "correctIndex": 1
+  "correctIndex": 1,
+  "explanation": "Venus draait ook nog eens de andere kant op."
  },
  {
   "id": 1414,
@@ -13400,7 +14094,8 @@
    "Ongeveer 40 minuten",
    "Een week"
   ],
-  "correctIndex": 2
+  "correctIndex": 2,
+  "explanation": "Zanzibar capituleerde al voor tien uur 's ochtends."
  },
  {
   "id": 1415,
@@ -13427,7 +14122,8 @@
    "Precies even oud",
    "Het Azteekse Rijk, met 500 jaar"
   ],
-  "correctIndex": 0
+  "correctIndex": 0,
+  "explanation": "In Oxford werd al rond 1096 lesgegeven. De Azteekse hoofdstad werd gesticht in 1325."
  },
  {
   "id": 1417,
@@ -13440,7 +14136,8 @@
    "In een aardappelveld",
    "In een tennisballenkoker"
   ],
-  "correctIndex": 1
+  "correctIndex": 1,
+  "explanation": "Zijn kinderen kochten de bus onderweg naar de uitvaart. Het werd de originele smaak."
  },
  {
   "id": 1418,
@@ -13453,7 +14150,8 @@
    "Schoonmaakmiddel voor behang",
    "Raamkit"
   ],
-  "correctIndex": 2
+  "correctIndex": 2,
+  "explanation": "Kleuters in een klas bleken er veel leukere dingen mee te doen."
  },
  {
   "id": 1419,
@@ -13494,7 +14192,8 @@
    "A storm of crows",
    "A bucket of crows"
   ],
-  "correctIndex": 1
+  "correctIndex": 1,
+  "explanation": "Uilen hebben het beter: 'a parliament of owls'."
  },
  {
   "id": 1422,
@@ -13507,7 +14206,8 @@
    "Een kaas",
    "Een strobaal"
   ],
-  "correctIndex": 2
+  "correctIndex": 2,
+  "explanation": "De kaas haalt snelheden van rond de honderd kilometer per uur. De deelnemers vooral blauwe plekken."
  },
  {
   "id": 1423,
@@ -13520,7 +14220,8 @@
    "Vlinders",
    "Pindakaas aan je gehemelte"
   ],
-  "correctIndex": 3
+  "correctIndex": 3,
+  "explanation": "De term is ooit half als grap bedacht, maar staat inmiddels in allerlei lijsten met angsten."
  },
  {
   "id": 1424,
@@ -13561,7 +14262,8 @@
    "Bij de maanlanding",
    "Ze zag de bouw zelf nog"
   ],
-  "correctIndex": 2
+  "correctIndex": 2,
+  "explanation": "De piramide was al zo'n 2.500 jaar oud toen zij regeerde."
  },
  {
   "id": 1427,
@@ -13574,7 +14276,8 @@
    "30,5 dagen",
    "29,5 dagen"
   ],
-  "correctIndex": 3
+  "correctIndex": 3,
+  "explanation": "Daarom heeft een jaar soms dertien volle manen in plaats van twaalf."
  },
  {
   "id": 1428,
@@ -13600,7 +14303,8 @@
    "24",
    "36"
   ],
-  "correctIndex": 1
+  "correctIndex": 1,
+  "explanation": "Tegenoverliggende kanten zijn samen altijd zeven."
  },
  {
   "id": 1430,
@@ -13613,7 +14317,8 @@
    "52",
    "56"
   ],
-  "correctIndex": 2
+  "correctIndex": 2,
+  "explanation": "Evenveel als er weken in een jaar zitten."
  },
  {
   "id": 1431,
@@ -13626,7 +14331,8 @@
    "24",
    "36"
   ],
-  "correctIndex": 3
+  "correctIndex": 3,
+  "explanation": "Samen met 52 witte toetsen kom je op 88."
  },
  {
   "id": 1432,
@@ -13679,7 +14385,8 @@
    "10100",
    "5050"
   ],
-  "correctIndex": 3
+  "correctIndex": 3,
+  "explanation": "De wiskundige Gauss zou dit als schooljongen in een paar tellen hebben opgelost: 50 keer 101."
  },
  {
   "id": 1436,
@@ -13692,7 +14399,8 @@
    "5",
    "4"
   ],
-  "correctIndex": 0
+  "correctIndex": 0,
+  "explanation": "Het land is breed genoeg voor vijf. In het westen komt de zon daardoor pas laat op."
  },
  {
   "id": 1437,
@@ -13705,6 +14413,7 @@
    "26",
    "30"
   ],
-  "correctIndex": 1
+  "correctIndex": 1,
+  "explanation": "Vijf klinkers, zeven medeklinkers en de okina, een soort hapering in de keel."
  }
 ]

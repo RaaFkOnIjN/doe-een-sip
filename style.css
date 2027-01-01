@@ -188,7 +188,8 @@ input::placeholder { color: #8f96bd; }
 .recap-q { color: var(--muted); font-size: 16px; }
 .recap-a { font-size: 20px; font-weight: 750; color: var(--good); }
 .recap-x { color: var(--bad); }
-.recap-e { font-size: 16px; }
+.fact { margin-top: 7px; padding-top: 11px; border-top: 1px solid var(--line); font-size: 17px; line-height: 1.4; }
+.fact strong { display: block; font-size: 15px; color: var(--accent-soft); }
 .deal { display: grid; gap: 10px; }
 .deal .lead { color: var(--text); font-weight: 750; font-size: 20px; }
 .deal .link { justify-self: center; }
