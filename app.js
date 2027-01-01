@@ -457,7 +457,11 @@ const unitText = n => ({
 function explain(q) {
   const block = (title, text) => h("p", { class: "fact" }, h("strong", {}, title), text);
   if (!q.explanation) return q.fact ? block("💡 Weetje", q.fact) : null;
-  const more = q.fact && h("button", { class: "link more", type: "button", onclick: () => more.replaceWith(block("💡 Weetje", q.fact)) }, "💡 Nog een weetje");
+  const more = q.fact && h("button", { class: "link more", type: "button", onclick: () => {
+    const text = block("💡 Weetje", q.fact);
+    more.replaceWith(text);
+    text.scrollIntoView({ block: "nearest" });
+  } }, "💡 Nog een weetje");
   return [block("Uitleg", q.explanation), more];
 }
 
