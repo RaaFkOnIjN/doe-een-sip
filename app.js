@@ -453,7 +453,13 @@ const unitText = n => ({
   custom: "de opdracht"
 })[game.settings.straf];
 
-const fact = q => q.explanation ? h("p", { class: "fact" }, h("strong", {}, "💡 Weetje"), q.explanation) : null;
+/* de uitleg staat meteen in beeld; een los weetje komt pas als je erom vraagt */
+function explain(q) {
+  const block = (title, text) => h("p", { class: "fact" }, h("strong", {}, title), text);
+  if (!q.explanation) return q.fact ? block("💡 Weetje", q.fact) : null;
+  const more = q.fact && h("button", { class: "link more", type: "button", onclick: () => more.replaceWith(block("💡 Weetje", q.fact)) }, "💡 Nog een weetje");
+  return [block("Uitleg", q.explanation), more];
+}
 
 /* wie pakt hoeveel, groot in beeld; gelijke aantallen staan samen op één kaart */
 function drinkCards(entries) {
@@ -648,7 +654,7 @@ function resolve(unit, q, level, index) {
   const recap = h("div", { class: "recap" }, h("p", { class: "recap-q" }, q.question),
     h("p", { class: "recap-a" }, h("span", { "aria-hidden": "true" }, "✓ "), answer),
     !right && index >= 0 && h("p", { class: "recap-x" }, h("span", { "aria-hidden": "true" }, "✗ "), q.options[index].text),
-    fact(q));
+    explain(q));
 
   const targets = others(unit);
   if (deal && targets.length) {
@@ -913,7 +919,7 @@ function duel(a, b) {
     punishPlayers(losers.map(p => p.id), amt);
     stage("event", h("h2", {}, title), winner && h("p", { class: "gain" }, "+1 punt"),
       drinkCards(losers.map(p => ({ name: p.name, n: amt }))),
-      h("div", { class: "recap" }, h("p", { class: "recap-q" }, q.question), h("p", { class: "recap-a" }, `✓ ${q.options.find(o => o.ok).text}`), fact(q)),
+      h("div", { class: "recap" }, h("p", { class: "recap-q" }, q.question), h("p", { class: "recap-a" }, `✓ ${q.options.find(o => o.ok).text}`), explain(q)),
       dock(primary("Verder", handover)));
   };
   const hit = (who, other) => {

@@ -23,7 +23,8 @@ Gewone HTML, CSS en JavaScript, zonder bouwstap of externe pakketten.
      "question": "Hoe worden inwoners van Zwolle genoemd?",
      "options": ["Blauwvingers", "Kruikenzeikers", "Maneblussers", "Bokkenrijders"],
      "correctIndex": 0,
-     "explanation": "Optioneel: een weetje dat na het antwoord verschijnt."
+     "explanation": "Waarom dit klopt, liefst ook waarom de andere antwoorden fout zijn.",
+     "fact": "Optioneel: een los weetje, zichtbaar na een tik."
     }
 
 `difficulty` is `Easy`, `Medium`, `Hard` of `Brutal`. `correctIndex` telt vanaf 0. Een nieuwe categorie verschijnt vanzelf in het spel, als hij vragen heeft op alle vier de niveaus.

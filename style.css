@@ -189,6 +189,7 @@ input::placeholder { color: #8f96bd; }
 .recap-a { font-size: 20px; font-weight: 750; color: var(--good); }
 .recap-x { color: var(--bad); }
 .fact { margin-top: 7px; padding-top: 11px; border-top: 1px solid var(--line); font-size: 17px; line-height: 1.4; }
+.more { justify-self: start; padding: 8px 0 0; min-height: 40px; }
 .fact strong { display: block; font-size: 15px; color: var(--accent-soft); }
 .deal { display: grid; gap: 10px; }
 .deal .lead { color: var(--text); font-weight: 750; font-size: 20px; }

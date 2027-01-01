@@ -25,7 +25,7 @@ for (const q of questions) {
   if (!levels.includes(q.difficulty)) errors.push(`${name}: onbekend niveau ${q.difficulty}`);
   if (!Array.isArray(q.options) || q.options.length !== 4 || new Set(q.options).size !== 4) errors.push(`${name}: heeft geen vier verschillende antwoorden`);
   if (!Number.isInteger(q.correctIndex) || !q.options?.[q.correctIndex]) errors.push(`${name}: ongeldige correctIndex`);
-  if (q.explanation !== undefined && (!q.explanation.trim() || q.explanation.length > 140)) errors.push(`${name}: weetje is leeg of te lang`);
+  for (const key of ["explanation", "fact"]) if (q[key] !== undefined && (!q[key].trim() || q[key].length > 140)) errors.push(`${name}: ${key} is leeg of te lang`);
   const text = q.question.trim().toLowerCase();
   if (texts.has(text)) errors.push(`${name}: deze vraag staat er al in (${q.question})`);
   texts.add(text);
@@ -45,4 +45,4 @@ if (errors.length) {
   console.error(errors.join("\n"));
   process.exit(1);
 }
-console.log(`SipArena-controle geslaagd: ${questions.length} unieke vragen, ${questions.filter(q => q.explanation).length} weetjes, ${EVENTS.length} groepsmomenten, ${Object.values(PROMPTS).flat().length} opdrachten.`);
+console.log(`SipArena-controle geslaagd: ${questions.length} unieke vragen, ${questions.filter(q => q.explanation).length} met uitleg, ${questions.filter(q => q.fact).length} met weetje, ${EVENTS.length} groepsmomenten, ${Object.values(PROMPTS).flat().length} opdrachten.`);
