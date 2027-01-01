@@ -175,7 +175,14 @@ input::placeholder { color: #8f96bd; }
 .stage[data-kind="result good"] h2 { color: var(--good); }
 .stage[data-kind="result bad"] h2 { color: var(--bad); }
 .gain { font-size: 24px; font-weight: 800; }
-.penalty { font-size: 26px; font-weight: 800; line-height: 1.2; }
+.drinks { display: grid; gap: 10px; }
+.drinks li { display: grid; gap: 2px; padding: 14px 18px; border-radius: var(--radius); background: #332b16; border: 1px solid #7a6320; }
+.drink-who { font-size: clamp(24px, 7vw, 32px); font-weight: 850; line-height: 1.15; overflow-wrap: anywhere; }
+.drink-n { font-size: 22px; font-weight: 750; color: #ffe19a; }
+.drink-n b { font-size: 54px; line-height: 1; font-weight: 900; color: var(--warn); vertical-align: -4px; margin-right: 4px; }
+.drink-task { font-size: 22px; font-weight: 700; color: #ffe19a; overflow-wrap: anywhere; }
+.stage[data-kind="drink"] h2 { font-size: clamp(38px, 12vw, 54px); line-height: 1.05; letter-spacing: -.03em; }
+.stage[data-kind="drink"] .drinks { margin: auto 0; }
 .note { color: #ffe19a; font-weight: 650; }
 .recap { display: grid; gap: 5px; padding: 14px 16px; border-radius: var(--radius); background: var(--card); border: 1px solid var(--line); }
 .recap-q { color: var(--muted); font-size: 16px; }

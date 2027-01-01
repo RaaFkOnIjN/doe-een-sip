@@ -453,12 +453,26 @@ const unitText = n => ({
   custom: "de opdracht"
 })[game.settings.straf];
 
-function penaltyText(names, n) {
-  const who = joinNames(names), many = names.length > 1;
-  if (game.settings.straf === "custom") return `${who} ${many ? "zijn" : "is"} de klos: ${game.settings.opdracht}`;
-  if (game.settings.straf === "points") return `${who} ${many ? "krijgen elk" : "krijgt"} ${unitText(n)}`;
-  return `${who} ${many ? "drinken elk" : "drinkt"} ${unitText(n)}`;
+/* wie pakt hoeveel, groot in beeld; gelijke aantallen staan samen op één kaart */
+function drinkCards(entries) {
+  const custom = game.settings.straf === "custom", groups = new Map();
+  for (const { name, n } of entries) groups.set(n, [...(groups.get(n) || []), name]);
+  return h("ul", { class: "drinks" }, [...groups].sort((a, b) => b[0] - a[0]).map(([n, names]) => {
+    const who = names.length > 2 && names.length === game.players.length ? "Iedereen" : joinNames(names);
+    const each = names.length > 1 ? " per persoon" : "";
+    return h("li", {}, h("strong", { class: "drink-who" }, who),
+      custom ? h("span", { class: "drink-task" }, game.settings.opdracht)
+        : h("span", { class: "drink-n" }, h("b", {}, `${n}`), ` ${unitText(n).replace(/^\d+ /, "")}${each}`));
+  }));
 }
+/* blijft staan tot iedereen gedronken heeft */
+function drinkScreen(entries, onDone) {
+  saveGame();
+  const sips = game.settings.straf === "sips";
+  stage("drink", h("h2", {}, sips ? "Drinken!" : game.settings.straf === "points" ? "Strafpunten" : "Aan de bak!"), drinkCards(entries),
+    dock(primary(sips ? "Gedronken, verder" : "Verder", onDone)));
+}
+const named = (ids, n) => ids.map(id => ({ name: player(id).name, n }));
 
 function punishPlayers(ids, n) {
   for (const id of ids) {
@@ -623,7 +637,7 @@ function resolve(unit, q, level, index) {
     if (buddy) { punishPlayers([buddy.id], n); names.push(buddy.name); }
     sound.bad();
     nodes.push(h("h2", {}, index < 0 ? "Tijd is op!" : level === "Easy" ? "En dat was een makkelijke…" : pickOne(["Fout!", "Helaas!", "Mis!", "Nee, joh!"])),
-      h("p", { class: "penalty" }, penaltyText(names, n)));
+      drinkCards(names.map(name => ({ name, n }))));
   }
   game.mod = null;
   game.klaar = true;
@@ -649,12 +663,14 @@ function dealer(n, targets, unit, onDone = nextTurn) {
     class: "chip big", type: "button",
     onclick: () => { if (picks.length >= n) picks = []; picks.push(p.id); draw(); }
   }));
-  const button = primary("Volgende", () => {
+  const single = targets.length === 1;
+  const button = primary(single ? "Verder" : "Deel uit", () => {
     const totals = new Map();
     picks.forEach(id => totals.set(id, (totals.get(id) || 0) + 1));
     totals.forEach((c, id) => punishPlayers([id], c));
     unit.dealt += n;
-    onDone();
+    if (single) return onDone();
+    drinkScreen([...totals].map(([id, c]) => ({ name: player(id).name, n: c })), onDone);
   });
   const draw = () => {
     const left = n - picks.length;
@@ -665,21 +681,25 @@ function dealer(n, targets, unit, onDone = nextTurn) {
     });
     label.textContent = game.settings.straf === "custom"
       ? (left ? `Wie is de klos? ${game.settings.opdracht}` : "Sterkte ermee.")
-      : left ? `Deel ${picks.length ? "nog " : ""}${unitText(left)} uit` : "Uitgedeeld. Proost!";
+      : left ? `Deel ${picks.length ? "nog " : ""}${unitText(left)} uit` : "Verdeeld. Klopt het zo?";
     button.disabled = left > 0;
   };
-  if (targets.length === 1) picks = Array(n).fill(targets[0].id);
+  if (single) {
+    picks = Array(n).fill(targets[0].id);
+    return { button, el: drinkCards([{ name: targets[0].name, n }]) };
+  }
   draw();
   return {
     button,
     el: h("div", { class: "deal" }, label, h("div", { class: "chips" }, chips),
-      targets.length > 1 && h("button", { class: "link", type: "button", onclick: () => { picks = Array.from({ length: n }, () => pickOne(targets).id); draw(); } }, "🎲 Laat het lot beslissen"))
+      h("button", { class: "link", type: "button", onclick: () => { picks = Array.from({ length: n }, () => pickOne(targets).id); draw(); } }, "🎲 Laat het lot beslissen"))
   };
 }
 
 /* --- beurtverloop --- */
 
 function nextTurn() {
+  game.klaar = false;
   game.answered++;
   game.quiet++;
   game.sinceWater++;
@@ -801,7 +821,7 @@ function showEvent(e, revealed) {
     h("p", { class: "ev-text" }, fill(e.tekst)),
   ];
   const skip = h("button", { class: "link", type: "button", onclick: handover }, "Overslaan");
-  const punish = (ids, amt = n) => { punishPlayers(ids, amt); handover(); };
+  const punish = ids => { punishPlayers(ids, n); drinkScreen(named(ids, n), handover); };
   const picker = (people, multi, none) => {
     const chosen = new Set();
     const ok = primary("Kies iemand", () => punish([...chosen]), { disabled: true });
@@ -825,7 +845,11 @@ function showEvent(e, revealed) {
       return stage("event", head, dock(primary("Kom maar op", handover)));
     }
     case "alle":
-      return stage("event", head, dock(primary(e.knop || (game.settings.straf === "custom" ? "Gedaan" : "Proost!"), () => punish(e.n && game.settings.straf === "sips" ? game.players.map(p => p.id) : [], 1)), e.n ? skip : null));
+{
+      const all = e.n && game.settings.straf === "sips" ? game.players.map(p => p.id) : [];
+      return stage("event", head, all.length > 0 && drinkCards(named(all, 1)),
+        dock(primary(e.knop || (game.settings.straf === "custom" ? "Gedaan" : "Proost!"), () => { punishPlayers(all, 1); handover(); }), e.n ? skip : null));
+    }
     case "kies":
       return stage("event", head, h("p", { class: "hint" }, [e.hint, cost].filter(Boolean).join(". ").replace("..", ".")), picker(game.players, e.meer, e.geen));
     case "tweestrijd":
@@ -869,7 +893,7 @@ function showEvent(e, revealed) {
       return stage("event", head, box.el, dock(box.button));
     }
     case "auto":
-      return stage("event", head, h("p", { class: "penalty" }, penaltyText([a.name], n)), dock(primary("Zo hoort het", () => { punishUnit(a, n); handover(); })));
+      return stage("event", head, drinkCards([{ name: a.name, n }]), dock(primary("Zo hoort het", () => { punishUnit(a, n); handover(); })));
     case "duel":
       return stage("event", head, h("p", { class: "hint" }, `De verliezer pakt ${unitText(amount(2))}. Te vroeg slaan en het fout hebben is ook verliezen.`),
         dock(primary("Start het duel", () => duel(a, b)), skip));
@@ -886,7 +910,7 @@ function duel(a, b) {
     if (winner) { unitOf(winner.id).points += 1; sound.good(); } else sound.bad();
     punishPlayers(losers.map(p => p.id), amt);
     stage("event", h("h2", {}, title), winner && h("p", { class: "gain" }, "+1 punt"),
-      h("p", { class: "penalty" }, penaltyText(losers.map(p => p.name), amt)),
+      drinkCards(losers.map(p => ({ name: p.name, n: amt }))),
       h("div", { class: "recap" }, h("p", { class: "recap-q" }, q.question), h("p", { class: "recap-a" }, `✓ ${q.options.find(o => o.ok).text}`), q.explanation && h("p", { class: "recap-e" }, q.explanation)),
       dock(primary("Verder", handover)));
   };
@@ -1141,7 +1165,11 @@ $("shareBtn").addEventListener("click", async () => {
 $("ruleChip").addEventListener("click", () => {
   if (!game?.rule) return;
   openSheet("Wie overtrad de regel?", h("p", {}, game.rule.tekst), h("div", { class: "chips" }, game.players.map(p =>
-    h("button", { class: "chip big", type: "button", onclick: () => { punishPlayers([p.id], 1); saveGame(); closeSheet(); toast(penaltyText([p.name], 1)); } }, p.name))),
+    h("button", { class: "chip big", type: "button", onclick: () => { 
+      punishPlayers([p.id], 1);
+      saveGame();
+      openSheet("Betrapt!", drinkCards(named([p.id], 1)), h("button", { class: "btn primary big", type: "button", onclick: closeSheet }, "Verder spelen"));
+    } }, p.name))),
     h("p", { class: "hint" }, `Kost ${unitText(1)}.`));
 });
 
@@ -1156,7 +1184,7 @@ $("sheet").addEventListener("close", () => {
     if (game.tie && game.tie.i >= game.tie.queue.length) game.tie.i = 0;
     if (game.rounds && !game.tie && game.round >= game.rounds) return settle();
     // na een antwoord is de beurt al gespeeld, anders begint hij opnieuw
-    return $("stage").dataset.kind.startsWith("result") ? nextTurn() : handover();
+    return game.klaar ? nextTurn() : handover();
   }
   timer.resume();
 });
